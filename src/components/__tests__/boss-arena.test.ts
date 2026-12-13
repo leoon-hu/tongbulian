@@ -56,9 +56,9 @@ afterEach(() => {
 })
 
 describe('打怪兽：设置页（M5）', () => {
-  it('顶上两个玩法页签；打怪兽页签四张卡（一个人打在第一张），和机器人 / 两人一台才有「一起打 / 各打各的」；选了记进偏好', async () => {
+  it('顶上三个玩法页签（英雄对决在中间，B75）；打怪兽页签四张卡（一个人打在第一张），和机器人 / 两人一台才有「一起打 / 各打各的」；选了记进偏好', async () => {
     const w = await mountAt(`/battle/new/${KP}`)
-    expect(w.findAll('.format').map((f) => f.attributes('data-format'))).toEqual(['battle', 'boss'])
+    expect(w.findAll('.format').map((f) => f.attributes('data-format'))).toEqual(['battle', 'duel', 'boss'])
     expect(w.find('.format.on').attributes('data-format')).toBe('battle')
     expect(w.findAll('.mode[data-mode]')).toHaveLength(4)
     await w.find('.format[data-format="boss"]').trigger('click')

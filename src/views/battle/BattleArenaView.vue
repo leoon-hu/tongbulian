@@ -6,6 +6,7 @@ import { onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { hasGenerator } from '@/engine'
 import { courseOfKp, mapPathOf, practicePathOf } from '@/engine/catalog'
+import { DUEL_SKIN, isDuel } from '@/battle/skins'
 import { useBattleStore, type LocalMode } from '@/stores/battle'
 import Arena from '@/components/battle/Arena.vue'
 
@@ -37,10 +38,11 @@ function practice(kpId: string): void {
   router.push(to)
 }
 
-/** 下一章（B9）：换知识点重新开一局（游戏按那一章排到的），地址跟着换但不重挂载 */
+/** 下一章（B9）：换知识点重新开一局（游戏按那一章排到的；正在打英雄对决就接着英雄对决，B74），地址跟着换但不重挂载 */
 function nextChapter(next: string): void {
-  store.startLocal({ kpId: next, mode })
-  void router.replace({ path: `/battle/local/${next}`, query: { mode } })
+  const duel = isDuel(store.state?.skin)
+  store.startLocal({ kpId: next, mode, skin: duel ? DUEL_SKIN : undefined })
+  void router.replace({ path: `/battle/local/${next}`, query: duel ? { mode, skin: DUEL_SKIN } : { mode } })
 }
 
 onBeforeUnmount(() => store.leave())

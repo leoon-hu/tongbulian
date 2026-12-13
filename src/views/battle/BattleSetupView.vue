@@ -3,7 +3,8 @@
 // 默认选着上次开始时选的那张卡（偏好 mode）。机器人快慢、选游戏、名字与小动物都在页头「⚙️ 配置」的面板里，页面默认不展示；
 // 点「开始」直接开始、不问名字（B17：没自定义的用随机点选的，两边不一样）。「各用各的」（B19 / B20）：建房间 → 二维码页，别人扫码进来（输口令进房的「🔑 加入对战」在全局顶栏，不在这里）。
 // 选中哪张「怎么练」的卡，卡下面出一行对应的说明（B27）；页面打开读「怎么练？」+ 当前那张卡的说明，换卡读那张的说明，建房出错读错误提示（B39a）
-// 页面顶上两个玩法页签（M5）：⚔️ 对战（上面这四张卡）/ 🥊 打怪兽（一个人打 / 和机器人 / 两人一台 / 各用各的 + 「一起打 / 各打各的」开关）；
+// 页面顶上三个玩法页签（M5 / B75）：⚔️ 对战（上面这四张卡）/ ⚡ 英雄对决（打机器人 / 两人一台 / 各用各的 + 选英雄面板，规则同对战、画面是英雄对招）/
+// 🥊 打怪兽（一个人打 / 和机器人 / 两人一台 / 各用各的 + 「一起打 / 各打各的」开关）；
 // 页签、卡、开关都记进偏好，下次进来默认选着；打怪兽点「开始」进 /boss/local/<kpId>（一个人打不锁横屏）
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -13,8 +14,8 @@ import { kpTitleKey, lang, ui } from '@/engine/i18n'
 import { hush, sayKeys } from '@/engine/voice'
 import { enterArenaFullscreen } from '@/battle/fullscreen'
 import { AUTOCREATE_KEY, remember, takeIntent } from '@/engine/update'
-import { chapterSkin, resolveSkin } from '@/battle/skins'
-import { SETUP_MODES, useBattleStore, type LocalMode, type PlayFormat, type SetupMode } from '@/stores/battle'
+import { DUEL_SKIN, chapterSkin, resolveSkin } from '@/battle/skins'
+import { DUEL_MODES, PLAY_FORMATS, SETUP_MODES, useBattleStore, type DuelMode, type LocalMode, type PlayFormat, type SetupMode } from '@/stores/battle'
 import { useBossStore } from '@/stores/boss'
 import { BOSS_MODES, bestKey, resolveBoss, type BossMode, type LocalBossMode } from '@/battle/boss'
 import type { TimedVariant } from '@/battle/timed'
@@ -25,6 +26,7 @@ import BigButton from '@/components/ui/BigButton.vue'
 import ConfigSheet from '@/components/battle/ConfigSheet.vue'
 import NameSheet from '@/components/battle/NameSheet.vue'
 import ModeIcon from '@/components/battle/ModeIcon.vue'
+import HeroSelect from '@/components/battle/duel/HeroSelect.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -42,9 +44,12 @@ const mapPath = mapPathOf(kpId)
 const online = computed(() => room.available)
 /** 选着哪张卡：上次开始时选的，从来没开始过是自己练（B27）；上次是各用各的而这里没有对战服务也回到自己练 */
 const mode = ref<SetupMode>(store.prefs.mode === 'online' && !online.value ? 'practice' : store.prefs.mode)
-/** 玩法页签（M5）：上次开始时选的，从来没开始过是对战 */
-const FORMATS: readonly PlayFormat[] = ['battle', 'boss']
+/** 玩法页签（M5 / B75）：上次开始时选的，从来没开始过是对战 */
+const FORMATS = PLAY_FORMATS
+const FORMAT_ICONS: Record<PlayFormat, string> = { battle: '⚔️', duel: '⚡', boss: '🥊' }
 const format = ref<PlayFormat>(store.prefs.format)
+/** 英雄对决选着哪张卡（B75）：上次开始时选的；上次是各用各的而这里没有对战服务就回到打机器人 */
+const duelMode = ref<DuelMode>(store.prefs.duelMode === 'online' && !online.value ? 'ai' : store.prefs.duelMode)
 /** 打怪兽选着哪张卡：上次开始时选的；上次是各用各的而这里没有对战服务就回到一个人打 */
 const bossMode = ref<BossMode>(store.prefs.boss.mode === 'online' && !online.value ? 'solo' : store.prefs.boss.mode)
 const variant = ref<TimedVariant>(store.prefs.boss.variant)
@@ -58,11 +63,12 @@ function bossLabel(m: BossMode): string {
 /** 卡片下面那行说明（B27 / M5）：对战按卡；打怪兽的和机器人 / 两人一台 / 各用各的还分一起打、各打各的 */
 const descKey = computed(() => {
   if (format.value === 'battle') return `battle.mode.${mode.value}.desc`
+  if (format.value === 'duel') return `battle.duel.${duelMode.value}.desc`
   const m = bossMode.value
   return m === 'solo' ? 'boss.mode.solo.desc' : `boss.mode.${m}.${variant.value}.desc`
 })
-/** 开始键要建房间（多设备）：对战的「各用各的」或打怪兽的「各用各的」 */
-const makingRoom = computed(() => (format.value === 'battle' ? mode.value : bossMode.value) === 'online')
+/** 开始键要建房间（多设备）：对战、英雄对决或打怪兽的「各用各的」 */
+const makingRoom = computed(() => (format.value === 'battle' ? mode.value : format.value === 'duel' ? duelMode.value : bossMode.value) === 'online')
 /** 正在改谁的名字（「⚙️ 配置」里点了名字，NameSheet 打开时） */
 const asking = ref<'me' | 'right' | null>(null)
 const names = computed(() => store.prefs.names)
@@ -133,7 +139,9 @@ onMounted(() => {
   if (takeIntent(AUTOCREATE_KEY) === kpId && online.value) {
     // 建的是哪种房间：开始前已经记进了偏好（玩法页签、打怪兽的卡）
     if (format.value === 'boss' && bossMode.value === 'online') createRoom(true)
+    else if (format.value === 'duel' && duelMode.value === 'online') createRoom()
     else {
+      format.value = 'battle'
       mode.value = 'online'
       createRoom()
     }
@@ -155,7 +163,8 @@ function createRoom(boss = false): void {
   roomError.value = null
   creating.value = true
   const bossOpts = boss ? { variant: variant.value, durationS: store.prefs.boss.durationS, boss: resolveBoss(undefined) } : undefined
-  room.create(kpId, resolveSkin(skin.value, createRng()), bossOpts)
+  // 英雄对决的房间（B75）：皮肤就是它，不按章节、不随机
+  room.create(kpId, format.value === 'duel' ? DUEL_SKIN : resolveSkin(skin.value, createRng()), bossOpts)
   createTimer = setTimeout(() => {
     if (!creating.value) return
     stopCreating()
@@ -177,6 +186,10 @@ function start(): void {
     startBoss()
     return
   }
+  if (format.value === 'duel') {
+    startDuel()
+    return
+  }
   store.prefs.mode = mode.value
   // 自己练（B26）：进这个知识点的练习页，不试全屏
   if (mode.value === 'practice') {
@@ -191,6 +204,19 @@ function start(): void {
   // 在这个手势里试着全屏 + 横屏锁（B30）：只有触屏设备，电脑不自动全屏
   enterArenaFullscreen()
   router.push({ path: `/battle/local/${kpId}`, query: { mode: mode.value } })
+}
+
+/** 英雄对决（B75）：记住卡，开一局同样规则的对战，画面是英雄对决；地址带上 skin，刷新也还是它 */
+function startDuel(): void {
+  store.prefs.duelMode = duelMode.value
+  if (duelMode.value === 'online') {
+    createRoom()
+    return
+  }
+  const m = duelMode.value as LocalMode
+  store.startLocal({ kpId, mode: m, skin: DUEL_SKIN })
+  enterArenaFullscreen()
+  router.push({ path: `/battle/local/${kpId}`, query: { mode: m, skin: DUEL_SKIN } })
 }
 
 /** 打怪兽（M5 / M6）：记住卡与开关，开一局，进竞技场；一个人打不锁横屏（手机竖着也能玩） */
@@ -236,7 +262,7 @@ function startBoss(): void {
           :aria-selected="format === f"
           @click="format = f"
         >
-          <span class="format-icon" aria-hidden="true">{{ f === 'battle' ? '⚔️' : '🥊' }}</span>
+          <span class="format-icon" aria-hidden="true">{{ FORMAT_ICONS[f] }}</span>
           <RubyText :text="{ k: `boss.tab.${f}` }" />
         </button>
       </div>
@@ -251,6 +277,22 @@ function startBoss(): void {
           :data-mode="m"
           :disabled="m === 'online' && !online"
           @click="mode = m"
+        >
+          <ModeIcon :mode="m" />
+          <RubyText :text="{ k: `battle.mode.${m}` }" />
+          <small v-if="m === 'online' && !online">{{ ui('room.unavailable') }}</small>
+        </button>
+      </div>
+      <div v-else-if="format === 'duel'" class="modes duel-modes">
+        <button
+          v-for="m in DUEL_MODES"
+          :key="m"
+          type="button"
+          class="mode"
+          :class="{ on: duelMode === m, soon: m === 'online' && !online }"
+          :data-duel-mode="m"
+          :disabled="m === 'online' && !online"
+          @click="duelMode = m"
         >
           <ModeIcon :mode="m" />
           <RubyText :text="{ k: `battle.mode.${m}` }" />
@@ -290,11 +332,15 @@ function startBoss(): void {
         </button>
       </div>
       <p class="mode-desc" :key="descKey"><RubyText :text="{ k: descKey }" /></p>
+      <HeroSelect v-if="format === 'duel'" :mode="duelMode" />
     </section>
 
-    <div class="start">
-      <BigButton color="green" class="start-btn" :disabled="creating" @click="start">
-        <RubyText :text="{ k: makingRoom ? (creating ? (room.updating ? 'room.updating' : 'room.connecting') : 'room.create') : 'battle.start' }" />
+    <div class="start" :class="{ 'duel-start': format === 'duel' }">
+      <BigButton color="green" class="start-btn" :class="{ duel: format === 'duel' }" :disabled="creating" @click="start">
+        <span v-if="format === 'duel' && !makingRoom" class="start-icon" aria-hidden="true">⚔️</span>
+        <RubyText
+          :text="{ k: makingRoom ? (creating ? (room.updating ? 'room.updating' : 'room.connecting') : 'room.create') : format === 'duel' ? 'battle.duel.fight' : 'battle.start' }"
+        />
       </BigButton>
       <p v-if="roomError" class="room-error" role="alert">
         <RubyText :text="{ k: roomError === 'connect' ? 'room.connect.slow' : `room.error.${roomError}` }" />
@@ -343,12 +389,16 @@ function startBoss(): void {
 .config-btn {
   margin-right: 8px;
 }
-/* 玩法页签（M5）：两个大药丸，选中的橙底 */
+/* 玩法页签（M5 / B75）：三个大药丸，选中的橙底 */
 .formats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   margin-bottom: 14px;
+}
+/* 英雄对决的三张卡（没有「自己练」）排成三列 */
+.modes.duel-modes {
+  grid-template-columns: repeat(3, 1fr);
 }
 .format {
   display: flex;
@@ -505,9 +555,23 @@ function startBoss(): void {
 /* 手机竖屏：四张卡两排各两张（一排四张每张不到 90px，示意图和注音都挤）；卡片收矮一点，「开始」留在第一屏。
    要写在 .mode 的规则后面，同样的选择器后写的才盖得住 */
 @media (max-width: 640px) {
+  .formats {
+    gap: 6px;
+  }
+  .format {
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 4px;
+    border-radius: 18px;
+    font-size: var(--fs-sm);
+  }
   .modes {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+  .modes.duel-modes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
   .mode {
     gap: 2px;
@@ -525,5 +589,36 @@ function startBoss(): void {
 .start-btn {
   min-width: 220px;
   font-size: var(--fs-xl);
+}
+/* 英雄对决的「开战」：金色的大键 */
+.start-btn.duel {
+  min-width: 260px;
+  border: 2px solid #fff3c4;
+  background: linear-gradient(180deg, #ffe27a, #ffb22e 55%, #ff8a1f);
+  box-shadow:
+    0 6px 0 #b85a00,
+    0 0 22px rgba(255, 180, 50, 0.75);
+  color: #4a2400;
+  font-style: italic;
+  letter-spacing: 2px;
+}
+.start-btn.duel:not(:disabled):active {
+  box-shadow:
+    0 2px 0 #b85a00,
+    0 0 14px rgba(255, 180, 50, 0.75);
+}
+.start-icon {
+  margin-right: 6px;
+  font-style: normal;
+}
+/* 手机竖屏：选英雄的面板比一屏高，「开战」贴在屏幕底边，不用划到底才找得到 */
+@media (max-width: 640px) {
+  .start.duel-start {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, transparent, var(--c-bg) 34%);
+  }
 }
 </style>

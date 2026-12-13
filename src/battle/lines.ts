@@ -6,9 +6,9 @@
 import type { RNG } from '@/engine'
 import type { Team } from './protocol'
 
-export type CharacterId = 'tortoise' | 'hare' | 'driver' | 'engineer' | 'rocket' | 'balloon' | 'frog' | 'duck' | 'climber' | 'mole' | 'badger' | 'cat' | 'bear' | 'builder' | 'flower' | 'hen' | 'blower' | 'picker' | 'starkid' | 'puzzlekid' | 'puller' | 'rider' | 'flagkid' | 'penguin' | 'guard'
+export type CharacterId = 'tortoise' | 'hare' | 'driver' | 'engineer' | 'rocket' | 'balloon' | 'frog' | 'duck' | 'climber' | 'mole' | 'badger' | 'cat' | 'bear' | 'builder' | 'flower' | 'hen' | 'blower' | 'picker' | 'starkid' | 'puzzlekid' | 'puller' | 'rider' | 'flagkid' | 'penguin' | 'guard' | 'hero'
 
-export const CHARACTER_IDS: readonly CharacterId[] = ['tortoise', 'hare', 'driver', 'engineer', 'rocket', 'balloon', 'frog', 'duck', 'climber', 'mole', 'badger', 'cat', 'bear', 'builder', 'flower', 'hen', 'blower', 'picker', 'starkid', 'puzzlekid', 'puller', 'rider', 'flagkid', 'penguin', 'guard']
+export const CHARACTER_IDS: readonly CharacterId[] = ['tortoise', 'hare', 'driver', 'engineer', 'rocket', 'balloon', 'frog', 'duck', 'climber', 'mole', 'badger', 'cat', 'bear', 'builder', 'flower', 'hen', 'blower', 'picker', 'starkid', 'puzzlekid', 'puller', 'rider', 'flagkid', 'penguin', 'guard', 'hero']
 
 /** 每种游戏两队各是谁 */
 export const CHARACTERS: Record<string, { red: CharacterId; blue: CharacterId }> = {
@@ -33,6 +33,8 @@ export const CHARACTERS: Record<string, { red: CharacterId; blue: CharacterId }>
   flag: { red: 'flagkid', blue: 'flagkid' },
   ice: { red: 'penguin', blue: 'penguin' },
   castle: { red: 'guard', blue: 'guard' },
+  // 英雄对决（B74）：两边的英雄共用一组台词
+  duel: { red: 'hero', blue: 'hero' },
 }
 
 /** 播放速率 = 音色：< 1 慢而低，> 1 快而高 */
@@ -62,6 +64,7 @@ export const CHARACTER_RATE: Record<CharacterId, number> = {
   flagkid: 1.15,
   penguin: 1.05,
   guard: 0.9,
+  hero: 1.1,
 }
 
 export const LINES_PER_CHARACTER = 3

@@ -3,6 +3,7 @@
 // 快慢、名字、小动物改了立刻记进偏好；游戏是这一次的（默认按章节排到的那个，由设置页持有），不记偏好。
 // 名字那一格显示现在用的名字与小动物（没自定义的是随机点选的，带 🎲，B17）
 // 打怪兽页签下（format = boss，M5）：多「打多久」（60 / 90 / 120 秒，记进偏好）与「打哪个怪兽」（现在只有捣蛋龙），没有选游戏
+// 英雄对决页签下（format = duel，B75）：没有选游戏（画面就是英雄对决）；小动物就是英雄，这里选和设置页的选英雄面板选是同一个
 import { computed } from 'vue'
 import { AI_LEVELS, type AiLevel } from '@/battle/ai'
 import { avatarEmoji } from '@/battle/avatars'
@@ -74,7 +75,7 @@ const ids = computed(() => store.identities())
         </div>
       </section>
 
-      <section v-if="format !== 'boss'" class="part">
+      <section v-if="format !== 'boss' && format !== 'duel'" class="part">
         <h3 class="label"><RubyText :text="{ k: 'battle.pickSkin' }" /></h3>
         <p class="hint"><RubyText :text="{ k: 'battle.skin.once' }" /></p>
         <SkinPicker :model-value="skin" @update:model-value="(id) => emit('update:skin', id)" />

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
  * 竞技场（需求 B28–B33）：横向三块（左红队、右蓝队、游戏画面）+ 倒数 / 弹出提示 / 胜利 / 结果页 / 退出确认 / 横屏提示。
+ * 英雄对决（B74–B81）是同一个竞技场换一身：上方一整块舞台（皮肤的 slot = stage）叠着血条那一层，根元素带 theme-duel 换暗色主题。
  * 只读 stores/battle 的状态，不知道自己在单设备还是多设备模式下（B41）：状态怎么来、操作发到哪里都在 store 里。
  * 路由页 BattleArenaView（单设备）与 BattleRoomView（房间）各自负责开局，然后把这个组件放上去。
  */
@@ -12,7 +13,7 @@ import { TEAMS, type Team } from '@/battle/protocol'
 import { teamAvatars } from '@/battle/avatars'
 import { setMusicSprint, startMusic, stopMusic } from '@/battle/music'
 import { elapsedMs, formatElapsed, teamPlayers } from '@/battle/match'
-import { chapterSkin, finishKey, ruleKey, skinById } from '@/battle/skins'
+import { chapterSkin, finishKey, isDuel, nextSkin, ruleKey, skinById } from '@/battle/skins'
 import { nextKp } from '@/engine/catalog'
 import { useBattleStore } from '@/stores/battle'
 import { useSettingsStore } from '@/stores/settings'
@@ -31,6 +32,7 @@ import VictoryOverlay from '@/components/battle/VictoryOverlay.vue'
 import EmoteBar from '@/components/battle/EmoteBar.vue'
 import EmoteLayer from '@/components/battle/EmoteLayer.vue'
 import CharBubble from '@/components/battle/CharBubble.vue'
+import DuelHud from '@/components/battle/duel/DuelHud.vue'
 import BigButton from '@/components/ui/BigButton.vue'
 import RubyText from '@/components/ui/RubyText.vue'
 
@@ -55,6 +57,8 @@ const state = computed(() => store.state)
 const phase = computed(() => state.value?.phase)
 /** 皮肤 id 来自建房者（服务器只透传）：不认识的就用这一章排到的游戏，别让竞技场没有画面 */
 const skin = computed(() => (state.value ? (skinById(state.value.skin) ?? skinById(chapterSkin(state.value.kpId))) : undefined))
+/** 英雄对决（B74）：暗色主题、舞台上叠血条、终局特写由游戏自己在画布里推近 */
+const duel = computed(() => isDuel(skin.value?.id))
 /** 游戏只拿这份快照（B34）：与皮肤 props 同一个类型 */
 // 每队正在按的内容拼在一起（B72）：游戏的角色看它变没变做「有主意了、蓄力」的表演
 const teamInputOf = (team: Team) =>
@@ -136,7 +140,7 @@ const finaleOrigin = ref('50% 50%')
 /** 游戏没报位置时的兜底：横条对准赢的那条道、竖条对准赢的那一列 */
 function fallbackOrigin(): string {
   const w = state.value?.winner ?? 'red'
-  if (skin.value?.slot === 'center') return w === 'red' ? '20% 50%' : '80% 50%'
+  if (skin.value?.slot !== 'top') return w === 'red' ? '20% 50%' : '80% 50%'
   return w === 'red' ? '50% 20%' : '50% 80%'
 }
 let camFrame = 0
@@ -193,7 +197,8 @@ function goNext(): void {
   const id = nextKpId.value
   if (!id) return
   // 线上发给服务器（谁先点算谁的）；单设备由路由页换知识点接着打（竞技场不重开、全屏不退）
-  if (store.mode === 'online') store.nextChapter(id, chapterSkin(id))
+  // 英雄对决接着英雄对决，其它按那一章排到的游戏（B9）
+  if (store.mode === 'online') store.nextChapter(id, nextSkin(state.value?.skin, id))
   else emit('next', id)
 }
 /** 结果页的「再练一遍」（B69）：退出竞技场去这个知识点的练习页，由路由页决定怎么离开 */
@@ -306,7 +311,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="state" class="arena" :class="[`slot-${skin?.slot ?? 'top'}`, { compact, deuce, finale, rotated }]" :style="rotated ? ROTATED_STYLE : undefined">
+  <div
+    v-if="state"
+    class="arena"
+    :class="[`slot-${skin?.slot ?? 'top'}`, { compact, deuce, finale, rotated, 'theme-duel': duel }]"
+    :style="rotated ? ROTATED_STYLE : undefined"
+  >
     <header class="bar">
       <div class="bar-side">
         <button type="button" class="bar-btn" :aria-label="ui('battle.exit')" @click="confirming = true">✕</button>
@@ -335,8 +345,10 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
-    <div v-if="skin && skin.slot === 'top' && skinProps" class="strip top" :style="{ '--finale-origin': finaleOrigin }">
+    <!-- 上方的游戏盒子：横条（top）或英雄对决的大舞台（stage，上面叠着血条那一层） -->
+    <div v-if="skin && skin.slot !== 'center' && skinProps" class="strip" :class="skin.slot" :style="{ '--finale-origin': finaleOrigin }">
       <GameSlot ref="slotRef" :meta="skin" :state="skinProps" :events="store.events" :compact="compact" @poke="(t, x, y) => store.poke(t, x, y)" />
+      <DuelHud v-if="duel" :state="state" :events="store.events" :elapsed="elapsed" :compact="compact" :quiet="showResult" />
       <CharBubble v-if="store.charLine" :line="store.charLine" />
     </div>
 
@@ -535,6 +547,11 @@ onBeforeUnmount(() => {
   height: auto;
   min-height: 0;
 }
+/* 英雄对决的大舞台（B77）：高度按竞技场的高算；颜色、顶栏怎么叠上去都在 duel/theme.css */
+.strip.stage {
+  height: clamp(196px, 35cqh, 330px);
+  margin: 0 8px 8px;
+}
 .field {
   flex: 1;
   min-height: 0;
@@ -606,6 +623,10 @@ onBeforeUnmount(() => {
   height: 56px;
   margin: 0 6px 4px;
 }
+.arena.compact .strip.stage {
+  height: clamp(92px, 30cqh, 122px);
+  margin: 0 6px 4px;
+}
 .arena.compact.slot-center .field {
   grid-template-columns: 1fr 96px 1fr;
 }
@@ -638,3 +659,6 @@ onBeforeUnmount(() => {
   padding: 4px;
 }
 </style>
+
+<!-- 英雄对决的暗色主题（B77）：全局样式，选择器都以 .arena.theme-duel 开头 -->
+<style src="./duel/theme.css"></style>

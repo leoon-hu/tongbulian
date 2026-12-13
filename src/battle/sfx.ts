@@ -98,6 +98,9 @@ export type Sfx =
   | 'toss' // Boss 扔果冻球：出手「嗖」
   | 'splat' // 果冻球落地：「啪」+ 抖两下
   | 'jingle' // 打倒一只：一小段胜利短句（M11）
+  // ── 英雄对决（B80）：时刻对着画面——出手 0.14 秒、飞 0.3 秒后打中；大招先蓄力 0.5 秒再三连发 ──
+  | 'zap' // 出一招：能量球「嗖」地飞出去，0.44 秒时「嘭」地打中
+  | 'ultra' // 大招：蓄力的上滑嗡鸣 → 三连发 → 一声大轰
 
 interface Note {
   /** 频率（Hz） */
@@ -441,6 +444,31 @@ const PATTERNS: Record<Sfx, Pattern> = {
     noise: [{ at: 0.2, d: 0.5, gain: 0.08, f: 2500, q: 4 }],
   },
   charge: { notes: [{ f: 440, at: 0, d: 0.06, type: 'triangle', gain: 0.22, to: 700 }] },
+  zap: {
+    notes: [
+      { f: 320, at: 0.1, d: 0.32, type: 'triangle', gain: 0.28, to: 1150 },
+      { f: 150, at: 0.44, d: 0.24, type: 'sine', gain: 0.9, to: 52 },
+      { f: 1320, at: 0.44, d: 0.12, type: 'sine', gain: 0.2, to: 1980 },
+    ],
+    noise: [
+      { at: 0.12, d: 0.3, gain: 0.26, f: 1900, q: 1 },
+      { at: 0.44, d: 0.1, gain: 0.5, f: 900, q: 0.6 },
+    ],
+  },
+  ultra: {
+    notes: [
+      { f: 110, at: 0, d: 0.5, type: 'sawtooth', gain: 0.12, to: 520 },
+      { f: 660, at: 0.08, d: 0.42, type: 'sine', gain: 0.16, to: 1760 },
+      ...[0, 1, 2].map((n) => ({ f: 170 + n * 20, at: 0.8 + n * 0.12, d: 0.2, type: 'sine' as const, gain: 0.8, to: 60 })),
+      { f: 120, at: 1.06, d: 0.5, type: 'sine', gain: 1, to: 40 },
+      ...[1320, 1660, 1980, 2640].map((f, i) => ({ f, at: 1.1 + i * 0.05, d: 0.16, type: 'sine' as const, gain: 0.22 })),
+    ],
+    noise: [
+      { at: 0.5, d: 0.5, gain: 0.3, f: 2000, q: 0.8 },
+      ...[0, 1, 2].map((n) => ({ at: 0.8 + n * 0.12, d: 0.08, gain: 0.5, f: 800, q: 0.6 })),
+      { at: 1.06, d: 0.5, gain: 0.25, f: 2400, q: 0.5 },
+    ],
+  },
   clap: {
     noise: [
       { at: 0, d: 0.05, gain: 0.6, f: 1600, q: 0.9 },
@@ -497,6 +525,8 @@ export interface SkinSounds {
   wrong: Sfx[]
   go: Sfx[]
   key: Sfx[]
+  /** 大招（只有英雄对决有，B80）：这一分是大招时代替得分声 */
+  ult?: Sfx[]
 }
 
 const KIND_SOUNDS: Record<SkinKind, SkinSounds> = {
@@ -529,6 +559,8 @@ const SKIN_SOUNDS: Record<string, Partial<SkinSounds>> = {
   flag: { score: ['hup'], win: ['fireworks', 'cheer'], wrong: ['trip'], go: ['bugle'] },
   ice: { score: ['crack', 'drip'], win: ['splash', 'cheer'], wrong: ['skid'], go: ['crack'], key: ['tink'] },
   castle: { score: ['boom'], win: ['thud', 'fireworks', 'cheer'], wrong: ['poof'], go: ['horn'] },
+  // ⚡ 英雄对决（B80）：出招嗖—嘭、大招蓄力三连发、答错能量球噗地散了、开打一声锣、按键是蓄力的上滑音
+  duel: { score: ['zap'], ult: ['ultra'], win: ['smash', 'fireworks', 'cheer'], wrong: ['pff'], go: ['gong'], key: ['charge'] },
 }
 
 /** 按键的声音音量（很轻）与最密的间隔（毫秒） */

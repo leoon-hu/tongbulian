@@ -1,0 +1,480 @@
+/*
+ * 英雄对决的暗色主题（需求 B77）：竞技场根元素带 .theme-duel 时生效，全部选择器都以它开头，别的玩法一条也碰不到。
+ * 只换颜色、描边、光效，不改各组件的布局与尺寸（题干缩放、作答栏缩放都按原来的盒子量）：
+ * 队区深色底 + 队色霓虹描边；题干留在一张浅色的卡上（课本的图和注音在深色底上看不清）；
+ * 选项卡还是浅色的（选项里会有图形、钟面），数字键是深色的；对错 / 选中的颜色不变。
+ * 竞技场里不用 vw / vh / @media（B30）：尺寸一律 cqw / cqh 与 @container arena。
+ */
+.arena.theme-duel {
+  --duel-stage-h: clamp(196px, 35cqh, 330px);
+  --duel-ink: #0b0a26;
+  --duel-panel: #15133f;
+  --duel-panel-2: #0e0c2e;
+  --duel-text: #f1eeff;
+  --duel-dim: #b6b0e6;
+  --duel-card: #fdf8ee;
+  background:
+    radial-gradient(120% 70% at 50% 0%, #2a2176 0%, rgba(42, 33, 118, 0) 60%),
+    linear-gradient(180deg, #0f0d33, #07061c);
+}
+.arena.theme-duel.compact {
+  --duel-stage-h: clamp(92px, 30cqh, 122px);
+}
+
+/* 顶栏叠在舞台上：✕ 在左上、🔊（和 🎤）在右上，表情排落到舞台左下 / 右下角；中间的用时由舞台上的 VS 牌显示 */
+.arena.theme-duel .bar {
+  position: absolute;
+  z-index: 6;
+  top: var(--sa-top);
+  left: var(--sa-left);
+  right: var(--sa-right);
+  height: var(--duel-stage-h);
+  padding: 8px;
+  align-items: stretch;
+  pointer-events: none;
+}
+.arena.theme-duel .bar-side {
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.arena.theme-duel .bar-side:last-child {
+  align-items: flex-end;
+}
+.arena.theme-duel .bar-side > *,
+.arena.theme-duel .bar-mid > * {
+  pointer-events: auto;
+}
+.arena.theme-duel .bar-side .emotes {
+  order: 3;
+  margin-top: auto;
+}
+.arena.theme-duel .bar-side:last-child > :not(.bar-btn):not(.emotes) {
+  order: 1;
+}
+/* 只观战的设备：「观战中」落到舞台左下角、表情排落到右下角——中间留给 VS 牌、大招的光带和弹出提示 */
+.arena.theme-duel .bar-mid {
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.arena.theme-duel .bar .clock {
+  display: none;
+}
+.arena.theme-duel .bar-btn {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: rgba(16, 14, 52, 0.82);
+  box-shadow: 0 0 12px rgba(130, 110, 255, 0.55);
+  color: #fff;
+}
+.arena.theme-duel .watching {
+  background: rgba(16, 14, 52, 0.8);
+  color: var(--duel-text);
+}
+.arena.theme-duel .emotes {
+  background: rgba(16, 14, 52, 0.6);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+}
+.arena.theme-duel .emotes.side-red {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 110, 80, 0.8);
+}
+.arena.theme-duel .emotes.side-blue {
+  box-shadow: inset 0 0 0 1.5px rgba(90, 160, 255, 0.8);
+}
+.arena.theme-duel .emotes .emote-btn {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+/* 深色底上的注音：全站的 rt 是深色的（--c-text），这些地方跟着所在那行字的颜色走 */
+.arena.theme-duel .callout,
+.arena.theme-duel .countdown,
+.arena.theme-duel .victory .banner,
+.arena.theme-duel .confirm-ask,
+.arena.theme-duel .team-head,
+.arena.theme-duel .row-head,
+.arena.theme-duel .row .feedback,
+.arena.theme-duel .row .waiting,
+.arena.theme-duel .row .mask-tag,
+.arena.theme-duel .row .watch .thinking,
+.arena.theme-duel .watching {
+  --c-text: currentColor;
+}
+
+/* 舞台：贴着顶边的一整块，下面两个圆角，底边一道亮线 */
+.arena.theme-duel .strip.stage {
+  height: var(--duel-stage-h);
+  margin: 0 0 8px;
+  border-radius: 0 0 20px 20px;
+  background: var(--duel-ink);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.55),
+    0 2px 0 rgba(170, 150, 255, 0.75);
+}
+.arena.theme-duel.compact .strip.stage {
+  margin: 0 0 5px;
+  border-radius: 0 0 14px 14px;
+}
+/* 终局特写（B63）：舞台自己在画布里把镜头推近，盒子不放大（放大会盖住血条和队区） */
+.arena.theme-duel.finale .strip.stage {
+  transform: none;
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.55),
+    0 2px 0 rgba(255, 220, 120, 0.9),
+    0 0 40px rgba(255, 190, 80, 0.45);
+}
+.arena.theme-duel .strip.stage .char-bubble {
+  border-width: 2px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* 队区 */
+.arena.theme-duel .team {
+  border: 2px solid var(--team);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--duel-panel), var(--duel-panel-2));
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--team) 55%, transparent),
+    inset 0 0 26px color-mix(in srgb, var(--team) 14%, transparent);
+}
+.arena.theme-duel .team.red,
+.arena.theme-duel .row.red {
+  --team: #ff5a3c;
+  --team-dark: #b3261a;
+  --team-soft: rgba(255, 90, 60, 0.07);
+  --team-line: rgba(255, 130, 100, 0.5);
+}
+.arena.theme-duel .team.blue,
+.arena.theme-duel .row.blue {
+  --team: #3d8bff;
+  --team-dark: #1b3fae;
+  --team-soft: rgba(61, 139, 255, 0.07);
+  --team-line: rgba(120, 180, 255, 0.5);
+}
+.arena.theme-duel .team .flash {
+  mix-blend-mode: screen;
+}
+.arena.theme-duel .team-head {
+  background: linear-gradient(90deg, var(--team-dark), color-mix(in srgb, var(--team) 80%, #fff 0%) 55%, var(--team-dark));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  font-style: italic;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.arena.theme-duel .team.blue .team-head {
+  background: linear-gradient(270deg, var(--team-dark), var(--team) 55%, var(--team-dark));
+}
+/* 队名前的圆点换成一颗发光的菱形 */
+.arena.theme-duel .team-head .dot {
+  width: 11px;
+  height: 11px;
+  margin: 0 3px;
+  overflow: hidden;
+  border: 1.5px solid #fff;
+  background: #ffe27a;
+  box-shadow: 0 0 8px #ffe27a;
+  font-size: 0;
+  transform: rotate(45deg);
+}
+.arena.theme-duel .team-head .me-tag {
+  background: #ffe27a;
+  color: #4a2a00;
+  font-style: normal;
+}
+/* 进度点：体力条已经在舞台上了，这里的 8 个点画成一排小菱形 */
+.arena.theme-duel .team-head .progress i {
+  border-radius: 1px;
+  background: rgba(10, 8, 36, 0.45);
+  transform: rotate(45deg) scale(0.8);
+}
+.arena.theme-duel .team-head .progress i.on {
+  background: #ffe27a;
+  box-shadow: 0 0 6px #ffc93c;
+  transform: rotate(45deg) scale(1);
+}
+
+/* 成员行 */
+.arena.theme-duel .row {
+  border: 1px solid var(--team-line);
+  background: var(--team-soft);
+}
+.arena.theme-duel .row.operable {
+  border-color: var(--team-line);
+  box-shadow: none;
+}
+.arena.theme-duel .row-head {
+  margin-bottom: 4px;
+  color: var(--duel-dim);
+}
+.arena.theme-duel .row-head .name {
+  color: var(--duel-text);
+}
+.arena.theme-duel .row-head .streak {
+  color: #ffd24a;
+  text-shadow: 0 0 8px rgba(255, 160, 0, 0.8);
+}
+.arena.theme-duel .row-head .off {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--duel-dim);
+}
+.arena.theme-duel .row .waiting {
+  color: var(--duel-dim);
+}
+/* 题干：一张浅色的卡（阴影往外扩一圈当卡边，不占布局） */
+.arena.theme-duel .row .q {
+  background: var(--duel-card);
+  box-shadow:
+    0 0 0 4px var(--duel-card),
+    0 0 0 6px var(--team),
+    0 0 16px 6px color-mix(in srgb, var(--team) 45%, transparent);
+}
+.arena.theme-duel .row .a {
+  padding-top: 8px;
+}
+.arena.theme-duel.compact .row .a {
+  padding-top: 0;
+  padding-left: 4px;
+}
+/* 选项卡：浅色卡，队色霓虹描边与厚底边 */
+.arena.theme-duel .row .cards .card:not(.correct):not(.wrong):not(.picked) {
+  border: 2px solid var(--team);
+  background: linear-gradient(180deg, #ffffff, #f1edff);
+  box-shadow:
+    0 4px 0 var(--team-dark),
+    0 0 14px color-mix(in srgb, var(--team) 55%, transparent);
+}
+.arena.theme-duel .row .cards .card:not(:disabled):active {
+  box-shadow: 0 1px 0 var(--team-dark);
+}
+.arena.theme-duel .row .cards .card.correct {
+  box-shadow: 0 0 18px rgba(62, 207, 142, 0.9);
+}
+.arena.theme-duel .row .cards .card.wrong {
+  box-shadow: 0 0 18px rgba(255, 107, 107, 0.9);
+}
+/* 数字键：深色键、白字，队色描边 */
+.arena.theme-duel .row .numpad .key:not(.ok) {
+  border: 2px solid var(--team-line);
+  background: linear-gradient(180deg, #2c2a78, #1b1952);
+  box-shadow:
+    0 4px 0 #0a0926,
+    0 0 10px color-mix(in srgb, var(--team) 35%, transparent);
+  color: #fff;
+}
+.arena.theme-duel .row .numpad .key.func {
+  color: #ff9d8a;
+}
+.arena.theme-duel .row .numpad .key:not(.ok):active {
+  box-shadow: 0 1px 0 #0a0926;
+}
+.arena.theme-duel .row .numpad .key.ok {
+  border: 2px solid #7dffc4;
+  background: linear-gradient(180deg, #3ee0a0, #1fa56c);
+  box-shadow:
+    0 4px 0 #0d6b43,
+    0 0 14px rgba(62, 224, 160, 0.7);
+}
+.arena.theme-duel .row .numpad .key.ok:disabled {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: #3a3866;
+  box-shadow: 0 4px 0 #0a0926;
+  color: rgba(255, 255, 255, 0.45);
+}
+.arena.theme-duel .row .numpad .display,
+.arena.theme-duel .row .typed,
+.arena.theme-duel .row .watch .display {
+  border-color: #ffd24a;
+  background: rgba(10, 8, 36, 0.75);
+  color: #ffe27a;
+  text-shadow: 0 0 10px rgba(255, 190, 60, 0.7);
+}
+/* 紧凑版的显示框画在浅色的题干卡上：底色用实的，半透明叠在米色上发灰 */
+.arena.theme-duel .row .typed {
+  background: #171446;
+}
+.arena.theme-duel .row .numpad .display.empty,
+.arena.theme-duel .row .typed.empty,
+.arena.theme-duel .row .watch .display.empty {
+  color: rgba(255, 255, 255, 0.35);
+  text-shadow: none;
+}
+.arena.theme-duel .row .watch .thinking {
+  color: var(--duel-dim);
+}
+/* 对错 */
+.arena.theme-duel .row .feedback .answer {
+  color: var(--duel-text);
+}
+.arena.theme-duel .row .feedback .answer strong {
+  color: #5cf0b0;
+  text-shadow: 0 0 10px rgba(62, 224, 160, 0.6);
+}
+.arena.theme-duel .row .mask {
+  background: rgba(8, 7, 30, 0.42);
+}
+.arena.theme-duel .row .mask-tag {
+  background: rgba(255, 255, 255, 0.2);
+}
+.arena.theme-duel .row .robot-say {
+  border-color: var(--team);
+  color: var(--c-text);
+}
+
+/* 终局：队区退后 */
+.arena.theme-duel.finale .team {
+  opacity: 0.4;
+}
+
+/* 弹出提示：深色牌子、队色霓虹边 */
+.arena.theme-duel .callout {
+  top: calc(var(--duel-stage-h) * 0.63);
+  border-width: 2px;
+  background: rgba(14, 12, 46, 0.94);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+    0 0 22px rgba(255, 200, 90, 0.75);
+  border-color: #ffd24a;
+  color: #ffe27a;
+  font-style: italic;
+}
+.arena.theme-duel .callout.red {
+  border-color: #ff6a4c;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+    0 0 22px rgba(255, 90, 60, 0.85);
+  color: #ffb9a6;
+}
+.arena.theme-duel .callout.blue {
+  border-color: #5aa0ff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+    0 0 22px rgba(61, 139, 255, 0.85);
+  color: #b6d6ff;
+}
+.arena.theme-duel .callout.both {
+  background:
+    linear-gradient(rgba(14, 12, 46, 0.96), rgba(14, 12, 46, 0.96)) padding-box,
+    linear-gradient(90deg, #ff5a3c, #3d8bff) border-box;
+  color: #ffe27a;
+}
+
+/* 倒数：压暗的幕、发光的大数字、深色的规则卡 */
+.arena.theme-duel .countdown {
+  background: radial-gradient(circle at 50% 40%, rgba(40, 30, 120, 0.55), rgba(5, 4, 22, 0.86));
+}
+.arena.theme-duel .countdown .num,
+.arena.theme-duel .countdown .go,
+.arena.theme-duel .countdown .ready {
+  color: #ffe27a;
+  font-style: italic;
+  -webkit-text-stroke: 3px #5a1206;
+  paint-order: stroke fill;
+  text-shadow:
+    0 6px 0 #5a1206,
+    0 0 34px rgba(255, 150, 40, 0.95);
+}
+.arena.theme-duel .countdown .rule {
+  border: 2px solid #8f7bff;
+  background: linear-gradient(180deg, #221d66, #100d38);
+  box-shadow:
+    0 0 30px rgba(130, 110, 255, 0.7),
+    inset 0 0 30px rgba(130, 110, 255, 0.18);
+  color: var(--duel-text);
+}
+.arena.theme-duel .countdown .rule-skip,
+.arena.theme-duel .countdown .rule-close {
+  color: var(--duel-dim);
+}
+
+/* 胜利的横幅：深色牌子、金边 */
+.arena.theme-duel .victory .banner {
+  top: calc(var(--duel-stage-h) + 12cqh);
+  border-width: 3px;
+  background: linear-gradient(180deg, #2a2378, #120f3c);
+  box-shadow:
+    0 0 36px rgba(255, 200, 90, 0.75),
+    inset 0 0 20px rgba(255, 255, 255, 0.12);
+}
+.arena.theme-duel .victory.red .banner {
+  border-color: #ffd24a;
+  color: #ffb9a6;
+}
+.arena.theme-duel .victory.blue .banner {
+  border-color: #ffd24a;
+  color: #b6d6ff;
+}
+.arena.theme-duel .victory .banner .text {
+  font-style: italic;
+  text-shadow: 0 0 16px currentColor;
+}
+
+/* 结果页：深色的幕布，战报卡与下面两块仍是浅色的（字多，要看得清），卡片一圈胜方色的光 */
+.arena.theme-duel .result {
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(74, 58, 190, 0.55), transparent 70%),
+    rgba(8, 7, 30, 0.93);
+}
+.arena.theme-duel .result .card {
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.5),
+    0 0 34px var(--win, #8f7bff);
+}
+.arena.theme-duel .result .panel {
+  background: rgba(250, 247, 255, 0.96);
+}
+
+/* 退出确认：深色的框（按钮还是原来的） */
+.arena.theme-duel .confirm-mask {
+  background: rgba(5, 4, 22, 0.72);
+}
+.arena.theme-duel .confirm {
+  border: 2px solid #8f7bff;
+  background: linear-gradient(180deg, #221d66, #100d38);
+  box-shadow: 0 0 30px rgba(130, 110, 255, 0.6);
+}
+.arena.theme-duel .confirm-ask {
+  color: var(--duel-text);
+}
+
+/* 手机横屏紧凑版 */
+.arena.theme-duel.compact .bar {
+  /* 竞技场自己的紧凑样式把顶栏收成 36px 高：这里仍占满舞台，表情排才落得到舞台的下角 */
+  height: var(--duel-stage-h);
+  padding: 4px;
+}
+.arena.theme-duel.compact .emotes .emote-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+/* 舞台只有一百来像素高，大招的光带和「连对 3 题」叠在一起：提示落到两个队区之间 */
+.arena.theme-duel.compact .callout {
+  top: calc(var(--duel-stage-h) + 34px);
+}
+.arena.theme-duel.compact .bar-btn {
+  width: 34px;
+  height: 34px;
+}
+/* 观战的设备：舞台下半截只有四十来像素，「观战中」收小一号才不顶到能量格 */
+.arena.theme-duel.compact .watching {
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.arena.theme-duel.compact .team {
+  border-radius: 12px;
+}
+.arena.theme-duel.compact .team-head .dot {
+  width: 8px;
+  height: 8px;
+}
+.arena.theme-duel.compact .row .q {
+  box-shadow:
+    0 0 0 3px var(--duel-card),
+    0 0 0 4.5px var(--team);
+}
+.arena.theme-duel.compact .row-head {
+  margin-bottom: 3px;
+}

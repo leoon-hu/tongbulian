@@ -3,6 +3,7 @@
  * slot：top = 竞技场上方横条（跑道、拔河这类横向的）；center = 左右两区之间的竖条（火箭、盖楼这类竖向的）。
  * 每种皮肤就是一个实时绘图的游戏模块（独立 chunk），竞技场在盒子里放 GameHost 跑它。
  * 新游戏 = games/<id>/ 一个目录 + 这里加一行 + 词条 skin.<id>。
+ * 「英雄对决」（B74）是另一种画面：stage = 上方一整块舞台（英雄、血条），不排进按章节的 21 种里，由设置页的玩法页签选。
  */
 import type { RNG } from '@/engine'
 import { chapterIndex } from '@/engine/catalog'
@@ -11,7 +12,8 @@ import type { GameLoader, GameState } from '../game/contract'
 /** 所有皮肤组件的 props = 游戏的比分快照（同一份类型） */
 export type SkinProps = GameState
 
-export type SkinSlot = 'top' | 'center'
+/** stage：上方一整块大舞台（英雄对决，B77），队区在下面 */
+export type SkinSlot = 'top' | 'center' | 'stage'
 /** race 并行推进 / tug 拉锯 / consume 消耗对方 / grow 成长、建造、收集 */
 export type SkinKind = 'race' | 'tug' | 'consume' | 'grow'
 
@@ -25,7 +27,7 @@ export interface SkinMeta {
 }
 
 /** 有专属开场规则句 / 结束语的皮肤（B39）；没有的用 default */
-const PHRASED = new Set(['race', 'car', 'train', 'rocket', 'balloon', 'swim', 'ladder', 'dig', 'fish', 'tower', 'flower', 'egg', 'bubble', 'fruit', 'stars', 'puzzle', 'tug', 'seesaw', 'flag', 'ice', 'castle'])
+const PHRASED = new Set(['duel', 'race', 'car', 'train', 'rocket', 'balloon', 'swim', 'ladder', 'dig', 'fish', 'tower', 'flower', 'egg', 'bubble', 'fruit', 'stars', 'puzzle', 'tug', 'seesaw', 'flag', 'ice', 'castle'])
 
 export function phraseSkin(id: string): string {
   return PHRASED.has(id) ? id : 'default'
@@ -194,8 +196,37 @@ export const SKINS: readonly SkinMeta[] = [
   },
 ]
 
+/** 英雄对决（B74）的皮肤 id：规则还是先答对 8 题，画面换成暗色竞技场里两个英雄对招 */
+export const DUEL_SKIN = 'duel'
+
+/**
+ * 不排进章节的特别画面（B74）：不在 SKINS 里——按章节排游戏、「随机」、选游戏、「21 种游戏」的说法都只数 SKINS，
+ * skinById 两边都认
+ */
+export const FEATURED_SKINS: readonly SkinMeta[] = [
+  {
+    id: DUEL_SKIN,
+    icon: '⚡',
+    slot: 'stage',
+    kind: 'consume',
+    game: () => import('../games/duel').then((m) => m.createDuelGame),
+  },
+]
+
 export function skinById(id: string): SkinMeta | undefined {
-  return SKINS.find((s) => s.id === id)
+  return SKINS.find((s) => s.id === id) ?? FEATURED_SKINS.find((s) => s.id === id)
+}
+
+/** 是不是英雄对决（B74）：竞技场按它换暗色主题与大舞台 */
+export function isDuel(id: string | null | undefined): boolean {
+  return id === DUEL_SKIN
+}
+
+/**
+ * 「下一章」用哪个画面（B9 / B74）：正在打英雄对决就接着英雄对决，其它按那一章排到的游戏
+ */
+export function nextSkin(current: string | null | undefined, nextKpId: string): string {
+  return isDuel(current) ? DUEL_SKIN : chapterSkin(nextKpId)
 }
 
 

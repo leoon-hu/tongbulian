@@ -101,6 +101,10 @@ export function helpSections(lang: Lang): HelpSection[] {
           },
           {
             kind: 'p',
+            text: '⚡ Hero Duel (same rules, game-style look): on a topic\'s Practice page switch to the "⚡ Hero Duel" tab, choose vs robot, two on one device, or one device each, pick a hero (Flame Bear, Frost Bunny, Thunder Cat, Gale Monkey, Leaf Panda, Wave Piggy), and tap "Fight!". It is still first to 8 right answers: each side has 800 energy, every right answer makes your hero cast a spell that takes 100 off the other side, and three right in a row unleashes a super move (same damage, just flashier). A wrong answer costs nothing.',
+          },
+          {
+            kind: 'p',
             text: '🥊 Monster Punch (another way to play): on a topic\'s Practice page switch to the "🥊 Monster Punch" tab. Instead of racing each other, kids punch Rascal Rex together (or each their own): 90 seconds (60 or 120 in ⚙️ Settings), every right answer is a punch, from the 3rd right answer in a row each punch scores 1 more, and in the last 10 seconds 1 more again; knock one out and a bigger one comes in — each knockout is a star. Play solo, with the robot, two on one device, or each on their own device (scan the codes into one room; "Together" starts once two players are in, and players off the ring throw glowing power punches from the stands); with two players choose "Together" (same monster, see who scores most) or "Each their own" (separate monsters, compare scores). A wrong answer costs nothing — the punch just misses. ⏸ at the top pauses the game (the questions are covered while paused); solo games keep this device\'s best score for each topic, and beating it shows "New record!".',
           },
         ],
@@ -251,6 +255,10 @@ export function helpSections(lang: Lang): HelpSection[] {
         {
           kind: 'p',
           text: '更多玩法：顶栏有自己队的一排表情 🔥 😆 😱 😎，点了飞到对方那边，机器人会回应，「各用各的」时观战的人也能发；点游戏画面里自己队的角色它会有反应（火车鸣笛、乌龟跳一下……），还会冒个对话框说一句自己的台词。机器人快慢默认「跟着你」，还会说话。7 : 7 是决胜题；到 8 分画面会放大、镜头跟着赢的那个角色。「⚙️ 配置」里可以选自己的小动物、关背景音乐；同一个知识点连着打，结果页记本章战绩；机器人还记得你上次在这一章的节奏，一开局就按它来。',
+        },
+        {
+          kind: 'p',
+          text: '⚡ 英雄对决（同样的规则，游戏风的画面）：在知识点的「练习」页顶上切到「⚡ 英雄对决」页签，选「打机器人」「两人一台」或「各用各的」，再给自己挑一个英雄（火焰小熊、冰雪小兔、闪电小猫、旋风小猴、竹叶熊猫、水波小猪），点「开战」。还是先答对 8 题的赢：每边 800 体力，答对一题你的英雄就出一招、对方掉 100；连着答对 3 题放一次大招（伤害一样，只是更好看）。答错不掉体力。',
         },
         {
           kind: 'p',

@@ -29,6 +29,7 @@ import { AVATAR_IDS, LEGACY_AVATARS, isAvatarId, pickIdentity, type AvatarId, ty
 import { KEY_GAIN, KEY_GAP_MS, calloutSfx, panOf, playSfx, skinSfx, streakPitch } from '@/battle/sfx'
 import { chapterSkin, finishKey, resolveSkin, ruleKey, skinById } from '@/battle/skins'
 import { pickLine } from '@/battle/lines'
+import { isUlt } from '@/battle/duel'
 import { DEFAULT_DURATION_S, isDurationS, type DurationS, type TimedVariant } from '@/battle/timed'
 import { BEST_MAX, isBestKey, isBossMode, type BossMode } from '@/battle/boss'
 
@@ -88,16 +89,25 @@ export interface BattlePrefs {
   music: boolean
   /** 设置页上次选的「怎么练」（B27）：下次进来默认选着它；从来没开始过是自己练 */
   mode: SetupMode
-  /** 设置页上次选的玩法页签（M5）：⚔️ 对战 / 🥊 打怪兽 */
+  /** 设置页上次选的玩法页签（M5 / B75）：⚔️ 对战 / ⚡ 英雄对决 / 🥊 打怪兽 */
   format: PlayFormat
+  /** 英雄对决上次选的「怎么打」（B75）：打机器人 / 两人一台 / 各用各的；从来没开始过是打机器人 */
+  duelMode: DuelMode
   /** 打怪兽上次选的（M5）：谁来玩、一起打还是各打各的、时长（秒，M1） */
   boss: { mode: BossMode; variant: TimedVariant; durationS: DurationS }
   /** 打怪兽一个人打的本机最好成绩（M7）：键是 battle/boss 的 bestKey（知识点 @ 时长），最多 BEST_MAX 个 */
   bossBest: Record<string, number>
 }
 
-/** 两种玩法（M5）：battle = 先答对 8 题（第 8 章），boss = 限时打怪兽（第 10 章） */
-export type PlayFormat = 'battle' | 'boss'
+/**
+ * 设置页的三个玩法页签（M5 / B75）：battle = 先答对 8 题（第 8 章），duel = 英雄对决（规则同 battle，换成英雄对招的画面，B74），
+ * boss = 限时打怪兽（第 10 章）
+ */
+export type PlayFormat = 'battle' | 'duel' | 'boss'
+export const PLAY_FORMATS: readonly PlayFormat[] = ['battle', 'duel', 'boss']
+/** 英雄对决怎么打（B75）：没有「自己练」 */
+export type DuelMode = LocalMode | 'online'
+export const DUEL_MODES: readonly DuelMode[] = ['ai', 'duo', 'online']
 
 
 /** 同一个游戏隔多久再讲一次开场规则句 */
@@ -151,6 +161,7 @@ function loadPrefs(): BattlePrefs {
     music: true,
     mode: 'practice',
     format: 'battle',
+    duelMode: 'ai',
     boss: { mode: 'solo', variant: 'coop', durationS: DEFAULT_DURATION_S },
     bossBest: {},
   }
@@ -178,7 +189,8 @@ function loadPrefs(): BattlePrefs {
       ),
       music: typeof p.music === 'boolean' ? p.music : true,
       mode: SETUP_MODES.includes(p.mode as SetupMode) ? (p.mode as SetupMode) : base.mode,
-      format: p.format === 'boss' ? 'boss' : 'battle',
+      format: PLAY_FORMATS.includes(p.format as PlayFormat) ? (p.format as PlayFormat) : base.format,
+      duelMode: DUEL_MODES.includes(p.duelMode as DuelMode) ? (p.duelMode as DuelMode) : base.duelMode,
       boss: bossPref(p.boss, base.boss),
       bossBest: Object.fromEntries(
         Object.entries(typeof p.bossBest === 'object' && p.bossBest !== null ? (p.bossBest as Record<string, unknown>) : {})
@@ -522,7 +534,8 @@ export const useBattleStore = defineStore('battle', () => {
       if (e.type === 'point') {
         // 得分音红队偏左、蓝队偏右（B70）
         playSfx('ding', streakPitch(e.streak), 1, panOf(e.team))
-        for (const x of sounds.score) playSfx(x, 1, 1, panOf(e.team))
+        // 英雄对决（B77）：连对满三题的这一分是大招，换成大招的声音
+        for (const x of sounds.ult && isUlt(e.streak) ? sounds.ult : sounds.score) playSfx(x, 1, 1, panOf(e.team))
         // 比分走势（B69）：按事件自己累加（线上事件先于快照到，不能看 state 里的比分）
         const last = timeline.value.at(-1) ?? { red: 0, blue: 0 }
         const started = state.value?.startedAt ?? now()
