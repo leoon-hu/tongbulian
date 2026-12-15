@@ -68,6 +68,24 @@ function end(v: HTMLVideoElement): void {
 }
 
 describe('首页宣传片', () => {
+  it('点「玩法演示」定位到同一个视频并从头播，遵守全站静音', async () => {
+    reduceMotion = true
+    soundOn.value = false
+    const w = mount(PromoVideo)
+    const v = videoOf(w)
+    const scroll = vi.spyOn(w.element, 'scrollIntoView')
+    w.vm.showDemo()
+    await flushPromises()
+    expect(scroll).toHaveBeenCalledWith({ block: 'center' })
+    expect(v.getAttribute('src')).toBe(zhVideo)
+    expect(v.paused).toBe(false)
+    expect(v.muted).toBe(true)
+    v.currentTime = 5
+    w.vm.showDemo()
+    expect(v.currentTime).toBe(0)
+    w.unmount()
+  })
+
   it('进到画面里才给 src、带声音播；离开画面就暂停，回来接着播', async () => {
     const w = mount(PromoVideo)
     const v = videoOf(w)

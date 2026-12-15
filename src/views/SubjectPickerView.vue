@@ -9,22 +9,23 @@ import ContactSheet from '@/components/ui/ContactSheet.vue'
 import InstallBar from '@/components/ui/InstallBar.vue'
 import PromoVideo from '@/components/ui/PromoVideo.vue'
 import RubyText from '@/components/ui/RubyText.vue'
+import SubjectArt from '@/components/ui/SubjectArt.vue'
+import UiIcon from '@/components/ui/UiIcon.vue'
 import { REPO_URL, SISTER_SITES } from '@/engine/sites'
 import { useShareStore } from '@/stores/share'
 
-// 顶层选择页：选学科。soon 学科显示占位「敬请期待」，不可进入。
-// 标题上方一条对战 hero（F1）：宣传片（PromoVideo，带声音放一遍再静音循环，点一下开 / 关声音；2026-10-17 替换了原来那排游戏图标）
-// + 一句带拼音的话。
-// 卡片下面给家长（也给搜索引擎）的说明、帮助入口与各上线课程的知识点清单链接：清单是构建时生成的静态页
-// <学科>/<年级>/（见 src/seo），普通链接、不走路由。
-// 再下面是页脚（F1，排版三个静态站统一）：版本卡片（当前版本 + 检查更新，AppVersion）→ 一句「开源」说明（免费 / 无广告 /
-// 不收集个人信息 / 代码开源）→ 三个给家长的动作：GitHub 源码（新窗口）、分享给朋友（系统分享面板或复制一段话）、
-// 联系站长（弹站长微信二维码）→「更多应用」链到同一作者的另外三个站（标题单独一行，手机上一个站一行）。
-// 都是家长自己点开的，不出声不注音。
 const router = useRouter()
 const courses = liveCourses()
+const subjects = SUBJECTS.map((sub) => {
+  const books = courses.filter((c) => c.subject.id === sub.id)
+  // 年级按目录顺序，从实际开课年级取范围（英语从三年级起）。
+  const grades = books.map(({ grade }) => grade.id.slice(1))
+  const range = grades.length ? { first: grades[0]!, last: grades[grades.length - 1]! } : null
+  return { sub, books, range }
+})
 const contactOpen = ref(false)
 const shareStore = useShareStore()
+const promo = ref<InstanceType<typeof PromoVideo>>()
 
 function tapSubject(sub: SubjectMeta): void {
   if (sub.status === 'live') router.push(`/s/${sub.id}`)
@@ -32,36 +33,72 @@ function tapSubject(sub: SubjectMeta): void {
 </script>
 
 <template>
-  <div class="picker">
-    <!-- 安装提示条（F16）：没装到主屏幕时从第一次打开就在首页顶上，标题之上 -->
+  <div class="picker page-width">
     <InstallBar />
     <section class="hero" :aria-label="ui('battle.title')">
-      <PromoVideo />
-      <p class="hero-line"><RubyText :text="{ k: 'battle.hero' }" /></p>
-    </section>
-    <h2 class="picker-title">{{ ui('chooser.pickSubject') }}</h2>
-    <div class="grid">
-      <button
-        v-for="sub in SUBJECTS"
-        :key="sub.id"
-        class="card"
-        :class="[sub.theme, sub.status]"
-        :disabled="sub.status === 'soon'"
-        @click="tapSubject(sub)"
-      >
-        <span class="card-icon">{{ sub.icon }}</span>
-        <span class="card-title">{{ t(sub.title) }}</span>
-        <span v-if="sub.status === 'soon'" class="soon-tag">{{ ui('chooser.soon') }}</span>
-      </button>
-    </div>
-    <section class="about">
-      <p>{{ ui('home.about') }}</p>
-      <p class="about-help"><RouterLink to="/help">{{ ui('help.link') }}</RouterLink></p>
-      <p class="about-links">
-        <a v-for="c in courses" :key="c.course.id" :href="`./${c.course.subjectId}/${c.course.gradeId}/`">
-          {{ ui('home.topics', { name: ui('course.name', { grade: c.grade.title, subject: c.subject.title }) }) }}
-        </a>
+      <h2 class="invite">{{ ui('home.invite') }}</h2>
+      <p class="hero-line">
+        <RubyText :text="{ k: 'battle.hero' }" /><RubyText :text="{ k: 'battle.heroWin' }" />
       </p>
+      <button class="demo" type="button" @click="promo?.showDemo()">
+        <UiIcon name="play" />{{ ui('home.demo') }}
+      </button>
+    </section>
+
+    <section aria-labelledby="pick-heading">
+      <div class="section-heading">
+        <h2 id="pick-heading" class="picker-title">
+          <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true" fill="#ffbf37" stroke="#593d2c" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M4 32l3-10L25 4q2-2 4 0l4 4q2 2 0 4L15 30Z" />
+            <path d="m22 7 3-3q2-2 4 0l4 4q2 2 0 4l-3 3Z" fill="#ff7862" />
+            <path d="m4 32 3-10 8 8Z" fill="#fff8da" />
+            <path d="m4 32 1-4 3 3Zm15-22 8 8M11 26l12-12" />
+          </svg>
+          {{ ui('chooser.pickSubject') }}
+        </h2>
+        <span class="edition"><UiIcon name="book" />{{ ui('home.edition') }}</span>
+      </div>
+      <div class="grid">
+        <button
+          v-for="{ sub, range } in subjects"
+          :key="sub.id"
+          class="card"
+          :class="[sub.theme, sub.status]"
+          :data-subject="sub.theme"
+          :disabled="sub.status === 'soon'"
+          @click="tapSubject(sub)"
+        >
+          <SubjectArt class="card-icon" :subject="sub.theme" />
+          <span class="card-info">
+            <span class="card-title">{{ t(sub.title) }}</span>
+            <span v-if="sub.status === 'soon'" class="range">{{ ui('chooser.soon') }}</span>
+            <span v-else-if="range" class="range">{{ ui('home.grades', range) }}</span>
+          </span>
+          <span class="go"><UiIcon name="arrow" /></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="guide">
+        <PromoVideo ref="promo" />
+        <div>
+          <h2 class="picker-title">{{ ui('home.guide') }}</h2>
+          <p class="intro">{{ ui('home.about') }}</p>
+          <p class="about-help">
+            <RouterLink to="/help"><UiIcon name="help" />{{ ui('help.title') }}<UiIcon name="next" /></RouterLink>
+          </p>
+        </div>
+      </div>
+      <details class="catalog">
+        <summary>{{ ui('home.catalog') }}<UiIcon name="next" /></summary>
+        <div v-for="{ sub, books } in subjects" :key="sub.id" class="about-links" :data-subject="sub.theme">
+          <strong>{{ t(sub.title) }}</strong>
+          <a v-for="c in books" :key="c.course.id" :href="`./${c.course.subjectId}/${c.course.gradeId}/`">
+            {{ ui('home.topics', { name: ui('course.name', { grade: c.grade.title, subject: c.subject.title }) }) }}
+          </a>
+        </div>
+      </details>
     </section>
     <footer class="foot">
       <AppVersion />
@@ -83,103 +120,286 @@ function tapSubject(sub: SubjectMeta): void {
 </template>
 
 <style scoped>
+.picker {
+  padding-block: clamp(14px, 2.1vw, 28px) 36px;
+}
 .hero {
-  margin: 12px 0 4px;
-  padding: 8px 8px 12px;
-  border-radius: var(--radius-lg);
-  background: var(--c-card);
-  box-shadow: var(--shadow-card);
-  border: 2px solid var(--c-primary);
-  text-align: center;
+  border-radius: clamp(18px, 2.4vw, 28px);
+  background: #bce6fc url('@/assets/school/meadow.webp') center 52% / cover no-repeat;
+  aspect-ratio: 3.5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(10px, 1.25vw, 18px);
+  padding: 0 0 1.5% 5.4%;
+}
+.invite, .picker-title, .card-title {
+  font-family: var(--font-display);
+}
+.invite {
+  position: relative;
+  color: #19395e;
+  font-size: clamp(38px, 5.15vw, 66px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  -webkit-text-stroke: .022em;
+  filter: drop-shadow(0 3px 0 #4982a237);
+}
+.invite::before {
+  content: '';
+  position: absolute;
+  width: .11em;
+  height: .34em;
+  background: #ff9b16;
+  border-radius: 60%;
+  top: -.06em;
+  left: -.26em;
+  transform: rotate(-40deg);
+  box-shadow: -.2em .08em #ff9b16, .2em .08em #ff9b16;
 }
 .hero-line {
-  margin: 10px auto 0;
-  padding: 0 8px;
-  max-width: 24em;
-  font-size: var(--fs-md);
-  font-weight: 800;
-  color: var(--c-primary-dark);
-  /* 手机上折成两行时让两行均分（不要「赢！」单独一行） */
+  color: #224265;
+  font-size: clamp(14px, 1.72vw, 21px);
+  line-height: 1.5;
+  max-width: 50%;
   text-wrap: balance;
-}
-.about-help {
-  margin: 4px 0 8px;
-}
-.about-help a {
-  color: var(--c-primary-dark);
   font-weight: 700;
-  text-decoration: none;
 }
-.picker {
-  max-width: 840px;
-  margin: 0 auto;
-  padding: 8px 16px 24px;
+.hero-line :deep(rt) {
+  opacity: .85;
+}
+.demo {
+  min-height: 44px;
+  padding: 0 19px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 24px;
+  background: white;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #33526e26;
+}
+.demo svg {
+  width: 24px;
+  height: 24px;
+  background: #f66923;
+  color: white;
+  fill: white;
+  border-radius: 50%;
+}
+.section-heading, .edition, .picker-title {
+  display: flex;
+  align-items: center;
+}
+.section-heading {
+  justify-content: space-between;
+  margin: clamp(24px, 3vw, 36px) 2px 17px;
+}
+.edition {
+  color: var(--c-text-light);
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.edition svg {
+  width: 19px;
 }
 .picker-title {
-  font-size: var(--fs-lg);
-  color: var(--c-primary-dark);
-  margin: 16px 0 20px;
-  text-align: center;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 900;
+  letter-spacing: .02em;
+  line-height: 1.4;
+  gap: 10px;
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.7vw, 22px);
 }
 .card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
   align-items: center;
-  gap: 10px;
-  padding: 28px 18px;
-  border-radius: var(--radius-lg);
-  background: var(--c-card);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.1s ease;
-}
-.card.live:active {
-  transform: scale(0.96);
-}
-.card.soon {
-  opacity: 0.55;
-  cursor: not-allowed;
-  border: 2px dashed var(--c-locked);
-  box-shadow: none;
-  background: var(--c-bg);
+  gap: 12px 2px;
+  padding: clamp(16px, 1.8vw, 22px);
+  border-radius: 24px;
+  background: var(--c-paper);
+  border: 2px solid var(--c-edge);
+  box-shadow: 0 4px 0 var(--c-edge);
+  text-align: left;
+  transition: transform .18s ease, box-shadow .18s ease;
 }
 .card-icon {
-  font-size: 52px;
+  width: 82%;
+  max-width: 178px;
+  grid-column: 1 / -1;
+  justify-self: center;
+  transition: transform .2s;
+}
+.card-info {
+  display: grid;
+  align-self: start;
+  gap: 4px;
 }
 .card-title {
-  font-size: var(--fs-lg);
-  font-weight: 800;
+  font-size: clamp(21px, 2.35vw, 28px);
+  font-weight: 900;
+  line-height: 1.25;
 }
-.soon-tag {
-  font-size: var(--fs-sm);
-  color: var(--c-text-light);
+.range {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--c-primary-dark);
+}
+.go {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: #fff;
+}
+.go svg {
+  stroke-width: 2.7;
+}
+.card.soon {
+  opacity: .65;
+  cursor: not-allowed;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card.live:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0 var(--c-edge), 0 12px 18px #2337500b;
+  }
+  .card.live:hover .card-icon { transform: rotate(-4deg) scale(1.06); }
+  .demo:hover { transform: translateY(-2px); }
+}
+.card.live:active, .demo:active {
+  transform: translateY(3px);
+  box-shadow: var(--shadow-press);
 }
 .about {
-  margin-top: 36px;
-  text-align: center;
-  font-size: var(--fs-sm);
-  color: var(--c-text-light);
+  margin-top: clamp(34px, 4vw, 52px);
 }
-.about-links {
+.guide {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  align-items: center;
+  gap: clamp(24px, 3.8vw, 50px);
+  padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--c-line);
+  border-radius: 24px;
+  background: white;
+}
+.intro {
+  font-size: 16px;
+  color: var(--c-text-light);
+  line-height: 1.85;
+  margin: 10px 0;
+}
+.about-help a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  color: var(--c-primary-dark);
+  font-size: 16px;
+  font-weight: 700;
+}
+.about-help svg { width: 19px; }
+.catalog { margin-top: 24px; }
+.catalog summary {
+  cursor: pointer;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 18px;
-  margin-top: 6px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.catalog summary::-webkit-details-marker { display: none; }
+.catalog summary svg { transform: rotate(90deg); }
+.catalog[open] summary svg { transform: rotate(-90deg); }
+.about-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 14px 0;
+  border-top: 1px dashed var(--c-line);
+  font-size: 15px;
+  gap: 4px 12px;
+}
+.about-links strong {
+  grid-column: 1 / -1;
+  color: var(--c-primary-dark);
+  font-size: 17px;
 }
 .about-links a {
-  color: var(--c-primary-dark);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  /* 家长用的小链接，但也别小于常规点击目标的高度 */
-  padding: 8px 4px;
+  padding: 7px 0;
+  line-height: 1.45;
 }
-/* 页脚（三个静态站同一套排版）：和上面的内容用一条细线隔开，版本卡片在最上面 */
+.about a:hover, .foot a:hover, .foot button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.card-title:lang(en) { font-size: clamp(16px, 1.81vw, 23px); }
+@media (max-width: 950px) {
+  .go { width: 30px; height: 30px; }
+  .go svg { width: 20px; }
+  .card { padding: 14px; border-radius: 18px; }
+  .hero { aspect-ratio: 3.15; }
+  .range { font-size: 14px; }
+  .hero-line { max-width: 48%; }
+}
+@media (max-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+  .hero { aspect-ratio: 2.42; background-position: 64% center; }
+  .hero-line { max-width: 45%; }
+  .hero-line:lang(zh) .ruby-text { display: block; }
+  .guide { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
+  .about-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-icon { width: 75%; }
+  .card-title:lang(en) { font-size: clamp(16px, 4.1vw, 23px); }
+  .card { gap: 7px 0; }
+  .invite { font-size: 5.4vw; }
+  .card-info { gap: 3px; }
+  .demo { font-size: 14px; padding: 0 14px 0 9px; min-height: 38px; }
+  .demo svg { width: 20px; height: 20px; }
+}
+@media (max-width: 560px) {
+  .hero {
+    aspect-ratio: 1.95;
+    background-position: 68% center;
+    padding: 0 0 1% 4.5%;
+    gap: 6px;
+  }
+  .invite { font-size: 5.7vw; }
+  .invite::before { left: -.18em; }
+  .hero-line { font-size: clamp(12px, 3.3vw, 15px); max-width: 47%; }
+  .hero-line :deep(rt) { font-size: .61em; padding-inline: .11em; }
+  .demo { font-size: 13px; }
+  .section-heading { margin: 22px 0 12px; }
+  .picker-title { gap: 6px; }
+  .picker-title svg { width: 26px; }
+  .edition { font-size: 14px; }
+  .card-title { font-size: clamp(17px, 5.2vw, 23px); }
+  .card { padding: 12px; }
+  .card-icon { width: 85%; }
+  .intro { font-size: 15px; }
+  .about-links { font-size: 14px; }
+}
+@media (max-width: 384px) {
+  .card { padding: 10px; }
+  .hero-line :deep(rt) { font-size: .57em; }
+  .demo:lang(en) { font-size: 12px; gap: 4px; padding-inline: 7px; }
+  .go:lang(en) { width: 22px; height: 22px; }
+  .go { width: 25px; height: 25px; }
+  .go svg { width: 16px; }
+}
 .foot {
   display: flex;
   flex-direction: column;

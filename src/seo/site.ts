@@ -823,41 +823,43 @@ export function questionText(q: Question): SampleText {
 
 const STYLE = `
 * { box-sizing: border-box; }
-body { margin: 0; padding: 0 16px 48px; background: #fdf6ec; color: #3d2c1e; font: 17px/1.7 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif; }
+body { margin: 0; padding: 0 16px 48px; background: #fffcf5; color: #233750; font: 17px/1.7 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif; }
 header, main, footer { max-width: 860px; margin: 0 auto; }
-header { padding: 20px 0 8px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: inherit; text-decoration: none; }
+header { padding: 24px 0 16px; border-bottom: 1px solid #e5e3dc; margin-bottom: 24px; }
+h1, h2, .brand { font-family: 'Yuanti SC', 'YouYuan', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+a:focus-visible { outline: 3px solid #1766b7; outline-offset: 3px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: clamp(16px, 4.35vw, 20px); color: inherit; text-decoration: none; text-wrap: balance; }
 .brand img { width: 36px; height: 36px; border-radius: 9px; }
-.crumbs { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 14px; color: #8a7a6d; }
+.crumbs { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 14px; color: #59697a; }
 .crumbs li + li::before { content: '›'; margin-right: 6px; }
 .crumbs a { color: inherit; }
-h1 { font-size: 30px; line-height: 1.3; margin: 8px 0 10px; }
+h1 { font-size: clamp(24px, 6vw, 30px); text-wrap: balance; line-height: 1.35; margin: 8px 0 10px; }
 h2 { font-size: 22px; margin: 32px 0 12px; }
 h3 { font-size: 18px; margin: 20px 0 8px; }
 p { margin: 0 0 10px; }
-.lead { color: #5c4a3a; }
-.cta { display: inline-block; margin: 8px 0 4px; padding: 14px 28px; border-radius: 999px; background: #ff8a3d; color: #fff; font-weight: 800; font-size: 18px; text-decoration: none; box-shadow: 0 4px 12px rgba(61, 44, 30, 0.12); }
+.lead { color: #42566c; }
+.cta { display: inline-block; margin: 8px 0 4px; padding: 14px 28px; border-radius: 14px; background: #e65d18; color: #fff; font-weight: 800; font-size: 18px; text-decoration: none; box-shadow: 0 3px 0 #b3460c; }
 .cta:active { transform: scale(0.97); }
-.cta.secondary { background: #fff; color: #f2691d; box-shadow: inset 0 0 0 2px #ffb27a; margin-left: 10px; }
-.note { font-size: 14px; color: #8a7a6d; }
+.cta.secondary { background: #fff; color: #ab430e; box-shadow: inset 0 0 0 2px #f3bc81; margin-left: 10px; }
+.note { margin-top: 10px; font-size: 14px; color: #59697a; }
 ul.topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
-ul.topics li a, ul.topics li span { display: block; padding: 10px 14px; border-radius: 14px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 2px 8px rgba(61, 44, 30, 0.06); }
-ul.topics li span { background: #fff3e6; font-weight: 700; }
-ul.topics li a:hover { background: #fff3e6; }
+ul.topics li a, ul.topics li span { display: block; padding: 12px 16px; border-radius: 14px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 0 0 1px #e5e3dc, 0 3px 0 #e5e3dc; }
+ul.topics li span { background: #ffe9c9; font-weight: 700; }
+ul.topics li a:hover { background: #ffe9c9; color: #ab430e; }
 ol.samples { margin: 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 10px; }
-ol.samples > li { counter-increment: q; padding: 14px 16px 12px 52px; border-radius: 16px; background: #fff; position: relative; box-shadow: 0 2px 8px rgba(61, 44, 30, 0.06); }
-ol.samples > li::before { content: counter(q); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: #ffd9a8; color: #3d2c1e; font-weight: 800; text-align: center; line-height: 28px; font-size: 15px; }
+ol.samples > li { counter-increment: q; padding: 14px 16px 12px 52px; border-radius: 16px; background: #fff; position: relative; box-shadow: 0 0 0 1px #e5e3dc, 0 3px 0 #e5e3dc; }
+ol.samples > li::before { content: counter(q); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: #ffe3ac; color: #233750; font-weight: 800; text-align: center; line-height: 28px; font-size: 15px; }
 .stem { white-space: pre-line; font-weight: 700; font-size: 19px; }
-.choices { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; color: #5c4a3a; }
-.answer { margin: 6px 0 0; font-size: 15px; color: #8a7a6d; }
-.answer b { color: #f2691d; }
+.choices { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; color: #42566c; }
+.answer { margin: 6px 0 0; font-size: 15px; color: #59697a; }
+.answer b { color: #ab430e; }
 .sem { margin-top: 28px; }
-.unit { margin: 14px 0; padding: 14px 16px; border-radius: 18px; background: #fff8ee; }
-.unit h3 { margin: 0 0 8px; }
-.unit .no { color: #f2691d; margin-right: 6px; }
+.unit { margin: 24px 0; padding: 4px 0 0; }
+.unit h3 { margin: 0 0 12px; border-left: 5px solid #f29a24; padding-left: 10px; }
+.unit .no { color: #ab430e; margin-right: 6px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.links a { color: #f2691d; font-weight: 700; text-decoration: none; }
-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #f0e6d8; font-size: 14px; color: #8a7a6d; }
+.links a { color: #ab430e; font-weight: 700; text-decoration: none; }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e3dc; font-size: 14px; color: #59697a; }
 footer a { color: inherit; }
 .contact summary { cursor: pointer; font-weight: 700; }
 .contact img { display: block; max-width: 100%; height: auto; margin-top: 8px; border-radius: 12px; background: #fff; }
@@ -955,7 +957,7 @@ function page(meta: PageMeta, siteUrl: string, crumbs: { href?: string; text: st
     <meta name="author" content="${AUTHOR.name}" />
     <meta name="applicable-device" content="pc,mobile" />
     <meta http-equiv="Cache-Control" content="no-transform" />
-    <meta name="theme-color" content="#ff8a3d" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="${root}favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="${root}icon-192.png" />
     <link rel="apple-touch-icon" href="${root}apple-touch-icon.png" />

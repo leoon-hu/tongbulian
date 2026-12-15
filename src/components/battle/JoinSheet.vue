@@ -116,14 +116,15 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="sheet-mask" @click.self="emit('close')">
-    <form class="join-sheet" @submit.prevent="submit">
+    <form class="join-sheet" role="dialog" aria-modal="true" aria-labelledby="join-title" @submit.prevent="submit" @keydown.esc="emit('close')">
       <button type="button" class="close" :aria-label="ui('room.join.close')" @click="emit('close')">✕</button>
-      <h2 class="ask"><RubyText :text="{ k: 'room.join.title' }" /></h2>
+      <h2 id="join-title" class="ask"><RubyText :text="{ k: 'room.join.title' }" /></h2>
       <p class="hint"><RubyText :text="{ k: 'room.join.hint' }" /></p>
       <input
         ref="input"
         class="input"
         type="text"
+        :aria-label="ui('room.join.title')"
         inputmode="numeric"
         pattern="[0-9]*"
         maxlength="6"
@@ -147,7 +148,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(61, 44, 30, 0.35);
+  background: #172e49a1;
   padding: 16px;
 }
 .join-sheet {
@@ -159,10 +160,14 @@ onBeforeUnmount(() => {
   width: min(480px, 100%);
   max-height: 100%;
   overflow: auto;
-  padding: 20px 20px 24px;
+  padding: 28px 20px 24px;
   border-radius: var(--radius-lg);
   background: var(--c-card);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 14px 50px #0d1e342b;
+}
+.join-sheet .big-btn {
+  width: 100%;
+  border-radius: var(--radius-md);
 }
 .close {
   position: absolute;
@@ -177,11 +182,14 @@ onBeforeUnmount(() => {
   color: var(--c-text-light);
 }
 .ask {
+  text-align: center;
+  margin-inline: 26px;
   font-size: var(--fs-lg);
 }
 .hint {
   margin: 0;
   text-align: center;
+  text-wrap: balance;
   font-size: var(--fs-sm);
   color: var(--c-text-light);
 }

@@ -18,7 +18,11 @@ const emit = defineEmits<{ next: []; retry: []; home: [] }>()
 <template>
   <div class="summary">
     <h2 class="title"><RubyText :text="{ k: 'summary.success' }" /></h2>
-    <div class="done-badge">✅</div>
+    <svg class="done-badge" viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
+      <circle cx="40" cy="40" r="37" fill="var(--c-paper)" />
+      <circle cx="40" cy="40" r="30" fill="var(--c-green)" />
+      <path d="m25 41 10 10 20-22" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
     <p class="score">
       <RubyText :text="{ k: 'summary.scorePre' }" /><strong>{{ correct }}</strong> / {{ total }}
       <RubyText :text="{ k: 'summary.scorePost' }" />
@@ -41,14 +45,16 @@ const emit = defineEmits<{ next: []; retry: []; home: [] }>()
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding: 24px 16px;
+  margin: 18px 16px;
+  padding: 24px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  background: white;
 }
 .title {
   font-size: var(--fs-xl);
 }
 .done-badge {
-  font-size: 64px;
-  line-height: 1;
   animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 @keyframes pop {
@@ -90,10 +96,17 @@ const emit = defineEmits<{ next: []; retry: []; home: [] }>()
   gap: 12px;
 }
 .actions .big-btn {
-  padding: 0 10px;
+  padding: 0 6px;
+  font-size: clamp(18px, 5vw, var(--fs-lg));
   white-space: nowrap;
 }
 .actions .next-btn {
   grid-column: 1 / -1;
+}
+@media (max-width: 370px) {
+  .actions .big-btn:lang(en) { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .done-badge { animation: none; }
 }
 </style>

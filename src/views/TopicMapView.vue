@@ -6,6 +6,9 @@ import { ROUND_SIZE, hasGenerator } from '@/engine'
 import { getCourse, getSubject, kpsOfUnit } from '@/engine/catalog'
 import { kpTitle, ui, unitTitle } from '@/engine/i18n'
 import { useProgressStore } from '@/stores/progress'
+import PageHeader from '@/components/ui/PageHeader.vue'
+import SubjectArt from '@/components/ui/SubjectArt.vue'
+import UiIcon from '@/components/ui/UiIcon.vue'
 import { videoOf } from '@/content/videos'
 
 // 某「学科×年级」的知识点地图。无效课程回顶层。
@@ -89,26 +92,28 @@ function tapNode(kp: KnowledgePoint): void {
 </script>
 
 <template>
-  <div v-if="course && subject" class="home">
-    <header class="topbar">
-      <button class="back" @click="router.push(`/s/${subjectId}`)" :aria-label="ui('chooser.back')">←</button>
-      <div class="ctx">
-        <h1 class="ctx-title">{{ subject.icon }} {{ ui('grade.' + gradeId) }}</h1>
+  <div v-if="course && subject" class="home page-width">
+    <div class="topbar">
+      <PageHeader :back="`/s/${subjectId}`">
+        <template #title>
+          <SubjectArt class="subject" :subject="subject.theme" />
+          {{ ui('course.name', { grade: { k: 'grade.' + gradeId }, subject: subject.title }) }}
+        </template>
         <span class="ctx-sub">{{ ui('home.lit', { n: doneCount }) }}</span>
-      </div>
-    </header>
-
-    <nav v-if="semesters.length > 1" class="tabs">
-      <button
-        v-for="sem in semesters"
-        :key="sem.semester"
-        class="tab"
-        :class="{ active: sem.semester === activeSem }"
-        @click="switchSem(sem.semester)"
-      >
-        {{ ui('sem.' + sem.semester) }}
-      </button>
-    </nav>
+      </PageHeader>
+      <nav v-if="semesters.length > 1" class="tabs">
+        <button
+          v-for="sem in semesters"
+          :key="sem.semester"
+          class="tab"
+          :class="{ active: sem.semester === activeSem }"
+          :aria-pressed="sem.semester === activeSem"
+          @click="switchSem(sem.semester)"
+        >
+          {{ ui('sem.' + sem.semester) }}
+        </button>
+      </nav>
+    </div>
 
     <section class="map">
       <div v-for="unit in activeUnits" :key="unit.id" class="unit">
@@ -121,9 +126,10 @@ function tapNode(kp: KnowledgePoint): void {
               :disabled="statusOf(kp) === 'soon'"
               @click="tapNode(kp)"
             >
-              <span class="node-icon">{{ kp.icon }}</span>
+              <span class="node-icon" aria-hidden="true">{{ kp.icon }}</span>
+              <span class="node-title">{{ kpTitle(kp) }}</span>
+              <UiIcon v-if="statusOf(kp) === 'open'" name="next" />
             </button>
-            <span class="node-title">{{ kpTitle(kp) }}</span>
             <!-- 完成状态 + 这一节在国家中小学智慧教育平台的视频（新窗口打开，F2） -->
             <div v-if="statusOf(kp) === 'open'" class="status-row">
               <button
@@ -131,6 +137,7 @@ function tapNode(kp: KnowledgePoint): void {
                 class="status"
                 :class="progress.isCompleted(kp.id) ? 'done' : 'todo'"
                 :title="ui('status.toggleHint')"
+                :aria-pressed="progress.isCompleted(kp.id)"
                 @click="progress.toggleCompleted(kp.id)"
               >
                 {{ ui(progress.isCompleted(kp.id) ? 'status.done' : 'status.todo') }}
@@ -153,6 +160,7 @@ function tapNode(kp: KnowledgePoint): void {
               v-if="statusOf(kp) === 'open' && !progress.isCompleted(kp.id)"
               class="round"
               role="progressbar"
+              :aria-label="kpTitle(kp)"
               :aria-valuenow="progress.answeredOf(kp.id)"
               :aria-valuemax="ROUND_SIZE"
               :title="ui('status.roundProgress', { n: progress.answeredOf(kp.id), total: ROUND_SIZE })"
@@ -179,201 +187,182 @@ function tapNode(kp: KnowledgePoint): void {
 </template>
 
 <style scoped>
-.home {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 16px 16px;
-}
-.topbar {
+.home { padding-bottom: 32px; }
+.topbar, .tabs, .node, .status-row, .video, .stats {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 0 4px;
 }
-.back {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--c-card);
-  box-shadow: var(--shadow-card);
-  font-size: 22px;
+.topbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0 28px;
 }
-.ctx {
-  display: flex;
-  flex-direction: column;
-}
-.ctx-title {
-  font-size: var(--fs-lg);
-  font-weight: 800;
-}
+.topbar :deep(.page-header) { padding: 0; }
+.topbar :deep(.body) { gap: 2px; }
+.topbar :deep(.title) { font: 800 clamp(21px, 2.4vw, 28px)/1.4 var(--font-display); }
+.subject { width: 52px; }
 .ctx-sub {
-  font-size: var(--fs-sm);
+  font-size: 15px;
   color: var(--c-text-light);
 }
 .tabs {
-  display: flex;
-  gap: 8px;
-  margin: 16px 0 14px;
+  gap: 6px;
+  padding: 4px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--c-line);
 }
 .tab {
   flex: 1;
-  max-width: 200px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--c-card);
-  box-shadow: var(--shadow-card);
-  font-size: var(--fs-md);
+  min-width: 112px;
+  min-height: 44px;
+  padding: 4px 15px;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 17px;
   font-weight: 700;
   color: var(--c-text-light);
-  transition: transform 0.08s ease, background 0.15s ease, color 0.15s ease;
 }
-.tab:active {
-  transform: scale(0.96);
-}
+.tab:hover { background: var(--c-paper); }
 .tab.active {
-  background: var(--grad-node);
-  color: var(--c-text);
+  background: var(--c-primary);
+  color: white;
 }
-.unit {
-  background: var(--c-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  padding: 16px 20px;
-  margin-bottom: 14px;
-}
+.unit { margin: 0 0 30px; }
 .unit-title {
-  font-size: var(--fs-md);
-  color: var(--c-text-light);
-  margin-bottom: 12px;
+  padding-left: 12px;
+  border-left: 5px solid var(--c-accent);
+  font-size: 20px;
+  margin-bottom: 14px;
+  line-height: 1.35;
 }
 .nodes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 .node-wrap {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 124px;
+  padding: 0 14px 12px;
+  gap: 6px;
+  background: white;
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  box-shadow: 0 3px 0 var(--c-line);
 }
 .node {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  font-size: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.1s ease;
+  flex: 1;
+  padding: 14px;
+  margin: 0 -14px;
+  min-height: 82px;
+  gap: 10px;
+  background: none;
+  border-radius: 18px;
+  text-align: left;
 }
-.node.open {
-  background: var(--grad-node);
-  box-shadow: var(--shadow-card);
+.node.open:hover { color: var(--c-primary-dark); }
+.node.open:hover .node-icon { transform: rotate(-5deg); }
+.node.open:active { transform: scale(.97); }
+.node svg {
+  flex: none;
+  color: var(--c-primary);
+  width: 17px;
 }
-.node.open:active {
-  transform: scale(0.92);
-}
-.node.soon {
-  background: var(--c-bg);
-  border: 2px dashed var(--c-locked);
-  opacity: 0.6;
-  cursor: not-allowed;
+.node-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  font-size: 27px;
+  background: var(--c-paper);
+  border-radius: var(--radius-md);
 }
 .node-title {
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  text-align: center;
-}
-.soon-tag {
-  font-size: 12px;
-  color: var(--c-text-light);
-}
-.status-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-}
-.status {
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  padding: 3px 8px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: transform 0.08s ease, background 0.15s ease;
-}
-.status:active {
-  transform: scale(0.92);
-}
-.status.done {
-  color: var(--c-green);
-  background: rgba(62, 207, 142, 0.16);
-}
-.status.todo {
-  color: var(--c-text-light);
-  background: var(--c-bg);
-}
-/* 同步课视频：和状态药丸一样大小，主色字，点了新窗口打开平台的课时页 */
-.video {
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  padding: 3px 7px;
-  border-radius: 999px;
-  color: var(--c-primary-dark);
-  background: var(--c-bg);
-  text-decoration: none;
-  transition: transform 0.08s ease;
-}
-.video:active {
-  transform: scale(0.92);
-}
-/* 替代视频（平台上还没有这一节新教材的同步课）：虚线框，大小不变 */
-.video.alt {
-  padding: 2px 6px;
-  border: 1px dashed currentColor;
-}
-.round {
-  display: flex;
-  gap: 3px;
-  padding: 2px 0;
-}
-.seg {
-  width: 10px;
-  height: 7px;
-  border-radius: 3px;
-  background: var(--c-line);
-}
-.seg.right {
-  background: var(--c-green);
-}
-.seg.wrong {
-  background: var(--c-red);
-}
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2px 6px;
-  max-width: 100%;
-  font-size: 12px;
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.4;
 }
-.stat {
-  white-space: nowrap;
+.node.soon { opacity: .6; cursor: not-allowed; }
+.soon-tag { color: var(--c-text-light); font-size: 14px; }
+.status-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px dashed var(--c-line);
+  padding-top: 4px;
+  gap: 2px;
 }
-.stat.total {
+.status, .video {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  min-height: 36px;
+  background: none;
   color: var(--c-text-light);
+  padding: 0 4px;
 }
-.stat.right {
-  color: var(--c-green);
+.status.done { color: #087449; }
+.video { color: var(--c-primary-dark); }
+.video.alt {
+  border-radius: 8px;
+  border: 1px dashed currentColor;
+  min-height: 30px;
 }
-.stat.wrong {
-  color: var(--c-red);
+.status:hover, .video:hover { text-decoration: underline; }
+.round {
+  display: flex;
+  gap: 4px;
+}
+.seg {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--c-line);
+}
+.seg.right { background: var(--c-green); }
+.seg.wrong { background: var(--c-red); }
+.stats {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.stat { white-space: nowrap; }
+.stat.total { color: var(--c-text-light); }
+.stat.right { color: var(--c-green); }
+.stat.wrong { color: var(--c-red); }
+@media (max-width: 1040px) {
+  .nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .unit-title { font-size: 18px; margin-bottom: 12px; }
+  .unit { margin-bottom: 24px; }
+  .tab { min-width: 84px; }
+}
+@media (max-width: 560px) {
+  .topbar { margin: 16px 0 22px; }
+  .tabs { width: 100%; }
+  .node-wrap { padding: 0 9px 10px; gap: 4px; }
+  .node {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 8px 6px;
+    margin: 0 -9px;
+    text-align: center;
+  }
+  .node svg { display: none; }
+  .node-icon { width: 44px; height: 44px; font-size: 25px; }
+  .node-title { flex: none; font-size: 16px; }
+  .status, .video { font-size: 13px; padding: 0 2px; }
+  .status-row:lang(en) { justify-content: space-around; }
+  .stats { font-size: 12px; gap: 1px 5px; }
 }
 </style>

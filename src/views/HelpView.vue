@@ -21,14 +21,16 @@ watch(() => route.hash, jump)
 </script>
 
 <template>
-  <div class="help">
+  <div class="help page-width">
     <PageHeader back="/" :title="HELP_TITLE[lang]" />
     <p class="lead">{{ HELP_LEAD[lang] }}</p>
     <nav class="toc" :aria-label="HELP_TITLE[lang]">
-      <a v-for="s in sections" :key="s.id" :href="`#/help#${s.id}`">{{ s.icon }} {{ s.title }}</a>
+      <a v-for="(s, i) in sections" :key="s.id" :href="`#/help#${s.id}`" :aria-current="route.hash === '#' + s.id ? 'location' : undefined">
+        <span aria-hidden="true">0{{ i + 1 }}</span> {{ s.title }}
+      </a>
     </nav>
-    <section v-for="s in sections" :id="`help-${s.id}`" :key="s.id" class="sec">
-      <h2><span class="icon" aria-hidden="true">{{ s.icon }}</span>{{ s.title }}</h2>
+    <section v-for="(s, n) in sections" :id="`help-${s.id}`" :key="s.id" class="sec">
+      <h2><span class="number" aria-hidden="true">0{{ n + 1 }}</span>{{ s.title }}</h2>
       <template v-for="(b, i) in s.blocks" :key="i">
         <p v-if="b.kind === 'p'">{{ b.text }}</p>
         <ul v-else-if="b.kind === 'list'">
@@ -57,103 +59,102 @@ watch(() => route.hash, jump)
 
 <style scoped>
 .help {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 16px 48px;
-  font-size: var(--fs-md);
-  line-height: 1.7;
-  /* 给家长看的说明页：可以选中复制（整站默认不让选，见 base.css） */
+  padding: 24px 0 48px;
+  font-size: 17px;
+  line-height: 1.85;
   -webkit-user-select: text;
   user-select: text;
 }
+.help :deep(.page-header) { padding: 0; }
+.help :deep(.title) { font: 800 28px/1.4 var(--font-display); }
 .lead {
   color: var(--c-text-light);
-  margin: 4px 0 12px;
+  margin: 16px 0 24px;
 }
 .toc {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: 6px 14px;
+  align-content: start;
 }
 .toc a {
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--c-card);
-  box-shadow: var(--shadow-card);
-  color: var(--c-text);
-  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  font-size: 16px;
   font-weight: 700;
 }
+.toc span, .number {
+  color: var(--c-primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+.toc a:hover, .toc a[aria-current] { color: var(--c-primary-dark); }
 .sec {
-  margin-top: 24px;
-  padding: 16px 18px;
-  border-radius: var(--radius-lg);
-  background: var(--c-card);
-  box-shadow: var(--shadow-card);
+  scroll-margin-top: 16px;
+  border-top: 1px solid var(--c-line);
+  margin-top: 22px;
+  padding-top: 22px;
 }
 .sec h2 {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 10px;
-  font-size: var(--fs-lg);
+  gap: 12px;
+  margin-bottom: 14px;
+  font: 800 var(--fs-lg)/1.4 var(--font-display);
 }
-.sec p {
-  margin: 0 0 10px;
+.number {
+  padding: 5px 9px;
+  font-size: 16px;
+  background: var(--c-paper);
+  border-radius: 10px;
 }
-.sec ul,
-.sec ol {
-  margin: 0 0 10px;
-  padding-left: 1.4em;
-}
-.sec li {
-  margin: 4px 0;
-}
+.sec p { margin-bottom: 12px; }
+.sec ul, .sec ol { margin: 0 0 12px; padding-left: 1.5em; }
+.sec li { margin: 8px 0; }
+.sec li::marker { color: var(--c-primary-dark); font-weight: bold; }
 .games {
-  display: grid;
-  gap: 8px;
-  margin: 8px 0 4px;
+  padding: 0 18px;
+  background: white;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
 }
 .game {
   display: grid;
   grid-template-columns: minmax(120px, 1fr) 3fr;
-  gap: 4px 12px;
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  background: var(--c-bg);
+  gap: 2px 12px;
+  padding: 14px 0;
 }
-.game-name {
-  font-weight: 800;
-}
-.game-icon {
-  margin-right: 6px;
-}
-.game-rule {
-  color: var(--c-text);
-}
-.faq {
-  margin: 0;
-}
-.faq dt {
-  font-weight: 800;
-  margin-top: 10px;
-}
-.faq dd {
-  margin: 2px 0 0;
-  color: var(--c-text);
-}
-.foot {
-  margin-top: 24px;
-  text-align: center;
-}
-.foot a {
-  color: var(--c-primary-dark);
-  font-weight: 700;
+.game + .game, .faq dd + dt { border-top: 1px dashed var(--c-line); }
+.game-name, .faq dt { font-weight: 800; }
+.game-icon { margin-right: 6px; }
+.faq { margin: 0; }
+.faq dt { padding-top: 10px; }
+.faq dd { margin: 4px 0 12px; }
+.foot { margin-top: 28px; text-align: center; }
+.foot a, .faq a { color: var(--c-primary-dark); font-weight: 700; }
+@media (min-width: 860px) {
+  .help {
+    display: grid;
+    grid-template-columns: minmax(190px, 1fr) minmax(0, 3fr);
+    column-gap: 4%;
+  }
+  .help :deep(.page-header), .lead, .foot { grid-column: 1 / -1; }
+  .lead { padding-bottom: 22px; border-bottom: 1px solid var(--c-line); }
+  .toc {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    flex-direction: column;
+  }
+  .toc a { padding: 8px 14px; border-radius: 10px; }
+  .toc a:hover, .toc a[aria-current] { background: var(--c-paper); }
+  .sec { grid-column: 2; }
+  .sec:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
 }
 @media (max-width: 520px) {
-  .game {
-    grid-template-columns: 1fr;
-  }
+  .help { padding-top: 16px; font-size: 16px; }
+  .lead { margin-bottom: 10px; }
+  .game { grid-template-columns: 1fr; }
 }
 </style>

@@ -83,13 +83,18 @@ describe('App 集成冒烟', () => {
     for (let i = 0; i < 5; i++) await flushPromises()
   }
 
-  it('顶层选择页列出各学科（数学、语文可进，英语占位）', async () => {
+  it('四门课按开课范围标明年级，点英语插画进入选册页', async () => {
     const w = await mountAt('/')
-    expect(shown(w)).toContain('同步练') // 品牌
-    expect(shown(w)).toContain('数学')
-    expect(shown(w)).toContain('语文')
-    expect(shown(w)).toContain('英语')
-    w.unmount()
+    try {
+      const subjects = w.findAll('button.card.live')
+      expect(subjects.map((s) => s.find('.card-title').text())).toEqual(['数学', '语文', '英语', '道德与法治'])
+      expect(subjects.map((s) => s.find('.range').text())).toEqual(['1–6 年级', '1–6 年级', '3–6 年级', '1–6 年级'])
+      await w.find('.english .card-icon').trigger('click')
+      await vi.waitFor(() => expect(w.findAll('button.vol')).toHaveLength(8))
+      expect(router.currentRoute.value.path).toBe('/s/english')
+    } finally {
+      w.unmount()
+    }
   })
 
   it('首页：品牌名是唯一的 <h1>，底部有各上线课程的知识点清单链接（静态页地址）、页脚（版本卡片 → 开源 → 三个动作 → 更多应用）；子页标题跟随页面', async () => {
@@ -307,7 +312,7 @@ describe('App 集成冒烟', () => {
     expect(shown(w)).toContain('十几减 9')
 
     const tapNode = async (title: string): Promise<void> => {
-      await w.findAll('.node-wrap').find((n) => shown(n).includes(title))!.find('.node').trigger('click')
+      await w.findAll('.node-wrap').find((n) => shown(n).includes(title))!.find('.node-title').trigger('click')
       await flushPromises()
     }
     // 点下册的知识点 → 设置页选「自己练」开始 → 练习页的返回键 → 还是下册
@@ -610,10 +615,12 @@ describe('App 集成冒烟', () => {
     expect(w.find('.question[role="button"]').exists()).toBe(true)
     expect(w.find('.question .speaker').exists()).toBe(true)
     const sound = w.find('button.sound')
-    expect(sound.text()).toBe('🔊')
+    expect(sound.attributes('aria-pressed')).toBe('true')
+    expect(sound.attributes('aria-label')).toBe('声音：开')
     await sound.trigger('click')
     await flushPromises()
-    expect(w.find('button.sound').text()).toBe('🔇')
+    expect(sound.attributes('aria-pressed')).toBe('false')
+    expect(sound.attributes('aria-label')).toBe('声音：关')
     expect(JSON.parse(localStorage.getItem('tongbulian:v1')!).settings.soundEnabled).toBe(false)
     w.unmount()
   })
@@ -1655,6 +1662,15 @@ describe('帮助页（F17）', () => {
     expect(shown(w.find('.mode-desc'))).toContain('一台平板横着放')
     await w.find('.mode[data-mode="online"]').trigger('click')
     expect(shown(w.find('.mode-desc'))).toContain('输口令')
+    // 说明在说明框里，尖角按 --i / --n 指着选中的那张（第 4 张，共 4 张）；「怎么练？」在玩法页签上面
+    const detail = w.find('.detail')
+    expect(detail.find('.mode-desc').exists()).toBe(true)
+    expect(detail.attributes('style')).toContain('--i: 3')
+    expect(detail.attributes('style')).toContain('--n: 4')
+    expect(w.find('.label + .formats').exists()).toBe(true)
+    // 页头两个键：图标与文字分开（手机上只留图标），读屏念完整的
+    expect(w.find('.config-btn .act-icon').text()).toBe('⚙️')
+    expect(w.find('.config-btn').attributes('aria-label')).toBe('⚙️ 配置')
     expect(w.find('.page-header .join-btn').exists()).toBe(false)
     expect(w.find('.app-header .nav-btn.join').exists()).toBe(true)
     w.unmount()

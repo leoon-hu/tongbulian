@@ -152,6 +152,21 @@ function tap(): void {
   soundFromStart(v)
 }
 
+/** 首页的演示入口。用同一段视频，按当前声音偏好从头播放，避免与自动播放叠音。 */
+function showDemo(): void {
+  const v = video.value
+  if (!v || !root.value) return
+  unlistenGesture()
+  root.value.focus({ preventScroll: true })
+  root.value.scrollIntoView({ block: 'center' })
+  started.value = true
+  withSound.value = soundOn.value
+  v.currentTime = 0
+  play()
+}
+
+defineExpose({ showDemo })
+
 /** 放完一遍：带声音的那一遍算听过了，之后静音循环 */
 function onEnded(): void {
   const v = video.value

@@ -74,6 +74,9 @@ describe('打怪兽：设置页（M5）', () => {
     expect(shown(w.find('.mode-desc'))).toContain('一个人打捣蛋龙')
     await w.find('.mode[data-boss-mode="duo"]').trigger('click')
     expect(w.findAll('.variant').map((v) => v.attributes('data-variant'))).toEqual(['coop', 'versus'])
+    // 开关在说明框里、说明上面；说明框的尖角指着第 3 张（两人一台）
+    expect(w.find('.detail .variants + .mode-desc').exists()).toBe(true)
+    expect(w.find('.detail').attributes('style')).toContain('--i: 2')
     await w.find('.variant[data-variant="versus"]').trigger('click')
     expect(shown(w.find('.mode-desc'))).toContain('各打各的')
     // ⚙️ 配置：打怪兽页签下有时长（默认 90 秒）与打哪个怪兽，没有选游戏

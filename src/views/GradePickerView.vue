@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import type { GradeMeta, Semester } from '@/types/models'
 import { coverOf, getCourse, getSubject, semestersOf } from '@/engine/catalog'
 import { t, ui } from '@/engine/i18n'
+import SubjectArt from '@/components/ui/SubjectArt.vue'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import RubyText from '@/components/ui/RubyText.vue'
 
@@ -39,9 +40,14 @@ function volumesOf(g: GradeMeta): { sem: Semester; src: string | null; alt: stri
 </script>
 
 <template>
-  <div v-if="subject" class="picker">
-    <PageHeader :title="`${subject.icon} ${t(subject.title)}`" back="/" />
-    <h2 class="picker-title">{{ ui('chooser.pickGrade') }}</h2>
+  <div v-if="subject" class="picker page-width">
+    <PageHeader back="/">
+      <template #title>
+        <SubjectArt class="subject" :subject="subject.theme" />
+        {{ t(subject.title) }}
+      </template>
+      <span class="picker-title">{{ ui('chooser.pickGrade') }}</span>
+    </PageHeader>
     <div class="grid">
       <template v-for="g in subject.grades" :key="g.id">
         <template v-if="g.status === 'live'">
@@ -77,91 +83,89 @@ function volumesOf(g: GradeMeta): { sem: Semester; src: string | null; alt: stri
 
 <style scoped>
 .picker {
-  max-width: 840px;
-  margin: 0 auto;
-  padding-bottom: 24px;
+  padding-bottom: 32px;
 }
+.picker :deep(.page-header) {
+  padding: clamp(18px, 2.5vw, 30px) 0;
+}
+.picker :deep(.body) {
+  align-items: center;
+  flex-flow: row wrap;
+  gap: 2px 18px;
+}
+.picker :deep(.title) {
+  font: 800 clamp(22px, 3.2vw, 30px)/1.25 var(--font-display);
+}
+.subject { width: 62px; }
 .picker-title {
-  font-size: var(--fs-lg);
-  color: var(--c-primary-dark);
-  margin: 8px 0 20px;
-  text-align: center;
+  color: var(--c-text-light);
+  font-weight: 600;
+  font-size: 17px;
 }
-/* 手机上两列：一行正好是一个年级的上册、下册；宽屏一行放两个年级 */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 16px;
-  padding: 0 16px;
+  /* 始终为偶数列，每个年级两册放在一起。 */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px 14px;
 }
-/* 一册一张卡：封面占满卡宽，下面「一年级 上册」 */
-.vol {
+.vol, .soon {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 14px 12px 12px;
+  gap: 14px;
+  padding: 20px 4px 12px;
   border-radius: var(--radius-lg);
-  background: var(--grad-node);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.1s ease;
-}
-.vol:active {
-  transform: scale(0.96);
+  border: 1px solid var(--c-line);
+  background: var(--c-card);
+  box-shadow: 0 3px 0 var(--c-line);
+  transition: transform .14s, background-color .14s;
 }
 .cover {
   display: block;
-  width: 100%;
-  max-width: 200px;
+  width: 78%;
   height: auto;
   aspect-ratio: 240 / 339;
-  border-radius: 5px 10px 10px 5px;
-  box-shadow:
-    0 4px 10px rgba(61, 44, 30, 0.25),
-    inset 4px 0 0 rgba(0, 0, 0, 0.08);
-  background: var(--c-bg);
+  border-radius: 3px 7px 7px 3px;
+  box-shadow: 1px 2px 1px #c9c6b8, 1px 5px 10px #2e3d5421;
+  background: var(--c-paper);
 }
-/*
- * 「一年级 上册」一行：两个词各自不拆开（带拼音时 shàng 这种宽拼音会把词挤成一字一行），字号跟着屏宽走——
- * 手机上两列的卡片里一行放得下，左右两张卡一样高；实在太窄才整词换行
- */
 .vol-title {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: center;
-  gap: 0 5px;
-  font-size: clamp(16px, 4.6vw, 22px);
+  gap: 0 6px;
+  font-size: clamp(16px, 1.55vw, 18px);
   font-weight: 800;
 }
-.vol-title > * {
-  flex: none;
-  white-space: nowrap;
+.vol-title > * { white-space: nowrap; }
+.vol-sem { color: var(--c-primary-dark); }
+@media (hover: hover) {
+  .vol:hover { background: var(--c-paper); border-color: var(--c-edge); transform: translateY(-3px); }
 }
-.vol-sem {
-  color: var(--c-primary-dark);
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.vol:active { transform: translateY(2px); }
+.soon {
   justify-content: center;
-  gap: 8px;
-  padding: 22px 16px;
-  border-radius: var(--radius-lg);
-}
-.card.soon {
-  opacity: 0.55;
   cursor: not-allowed;
-  border: 2px dashed var(--c-locked);
-  background: var(--c-bg);
-}
-.card-title {
-  font-size: var(--fs-lg);
-  font-weight: 800;
-}
-.soon-tag {
-  font-size: var(--fs-sm);
   color: var(--c-text-light);
+  border: 2px dashed var(--c-locked);
+  box-shadow: none;
+  background: transparent;
+  gap: 6px;
+  padding: 14px;
+}
+.card-title { font-size: 19px; font-weight: 700; }
+.soon-tag { font-size: 14px; }
+@media (max-width: 1020px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .vol { padding: 14px 2px 10px; gap: 10px; }
+  .cover { max-width: 148px; }
+  .vol-title { font-size: clamp(14px, 4.3vw, 18px); }
+  .subject { width: 46px; }
+  .picker-title { font-size: 15px; }
+  .picker :deep(.body) { column-gap: 10px; }
 }
 </style>

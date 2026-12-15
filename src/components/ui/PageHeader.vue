@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { ui } from '@/engine/i18n'
+import UiIcon from './UiIcon.vue'
 
 /**
  * 子页标题栏：返回键 + 标题，默认插槽的内容（比如练习页的进度点）放在标题下面一行，
@@ -12,7 +14,9 @@ const router = useRouter()
 
 <template>
   <header class="page-header">
-    <button v-if="back" class="back" @click="router.push(back)">←</button>
+    <button v-if="back" class="back" :aria-label="ui('chooser.back')" @click="router.push(back)">
+      <UiIcon name="back" />
+    </button>
     <div class="body">
       <h1 class="title"><slot name="title">{{ title }}</slot></h1>
       <div v-if="$slots.default" class="extra"><slot /></div>
@@ -32,12 +36,16 @@ const router = useRouter()
   flex: none;
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
   background: var(--c-card);
   box-shadow: var(--shadow-card);
   font-size: var(--fs-lg);
   color: var(--c-text);
 }
+.back:hover { background: var(--c-paper); }
+.back:active { transform: translateY(2px); }
 .body {
   flex: 1;
   min-width: 0;

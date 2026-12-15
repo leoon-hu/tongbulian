@@ -25,6 +25,10 @@ withDefaults(
   box-shadow: var(--shadow-card);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
+.big-btn:not(.ghost) :deep(rt) {
+  color: inherit;
+  opacity: .95;
+}
 .big-btn:active {
   transform: scale(0.95);
   box-shadow: var(--shadow-press);

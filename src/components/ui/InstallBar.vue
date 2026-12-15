@@ -70,13 +70,12 @@ async function primary(): Promise<void> {
   display: flex;
   align-items: center;
   gap: 10px;
-  max-width: 840px;
-  margin: 8px auto 0;
-  padding: 10px 6px 10px 12px;
+  margin: 0 0 14px;
+  padding: 6px 6px 6px 12px;
   background: var(--c-card);
   border: 1px solid var(--c-line);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
+
 }
 .install-icon {
   flex: none;
@@ -129,6 +128,20 @@ async function primary(): Promise<void> {
   transform: scale(0.9);
 }
 
+@media (max-width: 600px) {
+  .install { gap: 6px; padding: 3px 4px 3px 9px; }
+  .install-icon { width: 32px; height: 32px; border-radius: 8px; }
+  .install-title { font-size: 14px; }
+  .install-desc {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .install-btn { min-height: 38px; padding: 0 10px; font-size: 14px; }
+  .install-close { width: 34px; }
+}
 .sheet-mask {
   position: fixed;
   inset: 0;

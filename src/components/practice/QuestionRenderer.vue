@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Question } from '@/types/models'
 import type { BlankFill } from '@/components/practice/blank'
+import UiIcon from '@/components/ui/UiIcon.vue'
 import RubyText from '@/components/ui/RubyText.vue'
 import MathText from '@/components/ui/MathText.vue'
 import TenFrame from '@/components/math/TenFrame.vue'
@@ -121,10 +122,10 @@ withDefaults(defineProps<{ question: Question; withSpeaker?: boolean; fill?: Bla
   <div class="stem">
     <template v-for="(part, i) in question.stem" :key="i">
       <p v-if="part.kind === 'text'" class="stem-text">
-        <span v-if="withSpeaker && i === 0" class="speaker" aria-hidden="true">🔊</span><RubyText :text="part.text" />
+        <UiIcon v-if="withSpeaker && i === 0" class="speaker" name="sound" /><RubyText :text="part.text" />
       </p>
       <div v-else-if="part.kind === 'expr'" class="stem-expr" :class="{ long: part.expr.length > 12 }">
-        <span v-if="withSpeaker && i === 0" class="speaker" aria-hidden="true">🔊</span>
+        <UiIcon v-if="withSpeaker && i === 0" class="speaker" name="sound" />
         <template v-if="fill && part.expr.includes('?')">
           <template v-for="(seg, k) in part.expr.split('?')" :key="k">
             <span v-if="k > 0" class="fill-slot" :class="{ empty: fill.value === '', done: fill.done }">{{ fill.value || '?' }}</span><MathText :text="seg" />
@@ -534,10 +535,11 @@ withDefaults(defineProps<{ question: Question; withSpeaker?: boolean; fill?: Bla
   letter-spacing: 2px;
 }
 .speaker {
-  font-size: 0.75em;
-  margin-right: 0.35em;
-  letter-spacing: 0;
-  vertical-align: 0.08em;
+  width: .82em;
+  height: .82em;
+  margin-right: .26em;
+  color: var(--c-primary);
+  vertical-align: -.05em;
 }
 .angles {
   display: flex;

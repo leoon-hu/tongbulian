@@ -157,8 +157,8 @@ export default defineConfig(({ mode }) => {
           scope: './',
           display: 'standalone',
           orientation: 'any',
-          background_color: '#fdf6ec',
-          theme_color: '#ff8a3d',
+          background_color: '#fffcf5',
+          theme_color: '#ffffff',
           icons: [
             { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
             { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -177,7 +177,7 @@ export default defineConfig(({ mode }) => {
           // 首次安装后页面要再打开一次才被 SW 接管），所以这里显式写上，engine/__tests__/sw.test.ts 查着
           skipWaiting: true,
           clientsClaim: true,
-          globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,json}'],
+          globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,json}', 'assets/{meadow,subjects}-*.webp'],
           // 子目录里的 html 是给搜索引擎的静态页（<学科>/<年级>/…），og.png 是分享图、screenshots/ 是安装对话框的截图，
           // qrcode-*.js 是大厅页的二维码库（多设备本来就要联网），version.json 是「检查更新」要现取的：都不进预缓存
           globIgnores: ['*/**/*.html', '404.html', 'og.png', 'screenshots/**', '**/qrcode-*.js', 'version.json'],

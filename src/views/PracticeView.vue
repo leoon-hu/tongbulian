@@ -174,6 +174,7 @@ function retry(): void {
           }"
         />
       </div>
+      <span class="step">{{ index + 1 }} / {{ questions.length }}</span>
     </PageHeader>
 
     <section v-if="phase !== 'summary' && current" class="stage">
@@ -185,6 +186,7 @@ function retry(): void {
         :aria-label="ui('practice.replay')"
         @click="readQuestion()"
         @keydown.enter.prevent="readQuestion()"
+        @keydown.space.prevent="readQuestion()"
       >
         <QuestionRenderer :key="current.id" :question="current" :fill="fill" with-speaker />
       </div>
@@ -239,7 +241,7 @@ function retry(): void {
 }
 .practice :deep(.page-header) {
   gap: 10px;
-  padding: 2px 16px 4px;
+  padding: 12px 16px 6px;
 }
 .practice :deep(.page-header .body) {
   gap: 2px;
@@ -260,14 +262,21 @@ function retry(): void {
 }
 .dots {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 2px 0;
+  flex: 1;
+  max-width: 250px;
+  gap: 4px;
+}
+.step {
+  color: var(--c-text-light);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
+  flex: 1;
+  height: 8px;
+  border-radius: 5px;
   background: var(--c-line);
 }
 .dot.right {
@@ -276,9 +285,8 @@ function retry(): void {
 .dot.wrong {
   background: var(--c-red);
 }
-.dot.now {
+.dot.now:not(.right, .wrong) {
   background: var(--c-primary);
-  transform: scale(1.2);
 }
 .stage {
   display: flex;
@@ -288,10 +296,28 @@ function retry(): void {
   padding: 8px 16px 0;
 }
 .question {
-  max-width: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding: 12px 0;
+  background: var(--c-card);
+  box-shadow: 0 0 0 1px var(--c-line);
   cursor: pointer;
   border-radius: var(--radius-md);
   transition: transform 0.08s ease;
+}
+@media (min-height: 760px) {
+  .practice :deep(.page-header) { padding-block: 18px 10px; }
+  .stage { gap: 20px; }
+  .question { min-height: 148px; padding-block: 18px; }
+}
+@media (min-height: 900px) {
+  .practice { padding-top: 18px; }
+  .question { min-height: 184px; }
+}
+@media (max-height: 680px) {
+  .question { padding-block: 5px; }
 }
 .question:active {
   transform: scale(0.985);
@@ -360,6 +386,15 @@ function retry(): void {
     zoom: 0.9;
   }
 }
+/* 手机窄于 390px 时，十格阵加上三列蓝点的原宽已经大于题面。 */
+@media (max-width: 389px) {
+  .question :deep(.tenframe) { zoom: .9; }
+  .wrong-panel :deep(.tenframe) { zoom: .82; }
+}
+@media (max-width: 359px) {
+  .question :deep(.tenframe) { zoom: .79; }
+  .wrong-panel :deep(.tenframe) { zoom: .72; }
+}
 .wrong-title {
   font-size: var(--fs-lg);
   line-height: 1.4;
@@ -404,8 +439,19 @@ function retry(): void {
 .stage :deep(.cards) {
   gap: 10px;
 }
+.stage :deep(.cards .card), .stage :deep(.numpad .key) {
+  border-radius: 15px;
+  box-shadow: 0 0 0 1px var(--c-line), 0 4px 0 var(--c-line);
+}
 .stage :deep(.cards .card) {
   min-height: 72px;
   padding: 2px 10px;
+}
+@media (hover: hover) {
+  .stage :deep(.cards .card:not(:disabled):hover),
+  .stage :deep(.numpad .key:not(.ok):hover) {
+    background: var(--c-paper);
+    box-shadow: 0 0 0 1px var(--c-edge), 0 4px 0 var(--c-edge);
+  }
 }
 </style>

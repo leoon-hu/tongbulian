@@ -77,3 +77,27 @@ rt {
   opacity: 0.72;
   user-select: none;
 }
+
+/* 导航、目录等可以用键盘操作。保留题目与拼音原有的字形和行高。 */
+:focus-visible {
+  outline: 3px solid #1766b7;
+  outline-offset: 3px;
+}
+
+button {
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page-width {
+  width: min(var(--page-width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}

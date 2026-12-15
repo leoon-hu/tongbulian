@@ -41,10 +41,10 @@
 
 <p align="center">
   <img src="screenshots/home.png" width="24%" alt="首页：选学科">
-  <img src="screenshots/map.png" width="24%" alt="知识点地图：按单元排的圆形节点，下面是这一轮的进度">
+  <img src="screenshots/map.png" width="24%" alt="知识点按单元排列，可查看视频和本轮练习进度">
   <img src="screenshots/battle-setup.png" width="24%" alt="知识点的「练习」页，问「怎么练？」：自己练、打机器人、两人一台、各用各的（⚙️ 配置里有机器人快慢、选游戏、改名字）">
 </p>
-<p align="center"><sub>手机：首页选学科 → 知识点地图 → 点一个知识点就到它的「练习」页，选「怎么练」（自己练 + 三种对战）</sub></p>
+<p align="center"><sub>手机：首页选学科 → 选年级和上下册 → 知识点地图 → 点一个知识点就到它的「练习」页，选「怎么练」（自己练 + 三种对战）</sub></p>
 
 <p align="center">
   <img src="screenshots/practice.png" width="24%" alt="练习：9 加几（拼音 + 数字键盘）">
