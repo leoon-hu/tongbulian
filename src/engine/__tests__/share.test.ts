@@ -15,10 +15,10 @@ describe('分享给朋友：按环境选做法（F1）', () => {
     expect(shareWay({ ua: mac, canShare: false })).toBe('copy')
   })
   it('分享的是站点根地址：去掉 hash 路由与 index.html，子路径部署也对，file:// 退到公开地址', () => {
-    expect(siteRoot('https://tongbulian.jiaci.app/#/s/math/g/g1', 'x')).toBe('https://tongbulian.jiaci.app/')
+    expect(siteRoot('https://tongbulian.app/#/s/math/g/g1', 'x')).toBe('https://tongbulian.app/')
     expect(siteRoot('https://example.com/apps/tbl/index.html#/help', 'x')).toBe('https://example.com/apps/tbl/')
-    expect(siteRoot('file:///tmp/dist/index.html', 'https://tongbulian.jiaci.app')).toBe('https://tongbulian.jiaci.app')
-    expect(siteRoot('', 'https://tongbulian.jiaci.app')).toBe('https://tongbulian.jiaci.app')
+    expect(siteRoot('file:///tmp/dist/index.html', 'https://tongbulian.app')).toBe('https://tongbulian.app')
+    expect(siteRoot('', 'https://tongbulian.app')).toBe('https://tongbulian.app')
   })
   it('文案 + 换行 + 链接', () => {
     expect(shareMessage('一句话', 'https://a/')).toBe('一句话\nhttps://a/')

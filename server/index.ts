@@ -151,7 +151,7 @@ export interface BattleServerOptions {
   /** 当前版本（B43）：hello 的版本不一致就回 version，页面会自己更新重载；不传 = 不检查（测试） */
   version?: string
   /**
-   * 允许的页面来源（Origin 头，如 https://tongbulian.jiaci.app；B45a）：不在名单里的握手直接拒绝（403），
+   * 允许的页面来源（Origin 头，如 https://tongbulian.app；B45a）：不在名单里的握手直接拒绝（403），
    * 别的网站不能借用这个服务。不传 = 不检查（本机开发、测试）。
    */
   origins?: readonly string[]
@@ -702,7 +702,7 @@ export function createBattleServer(opts: BattleServerOptions = {}): Promise<Batt
 }
 
 // 直接运行（node dist-server/battle.mjs）就起服务；被 import（测试）时不起。
-// 环境变量：PORT / HOST；ALLOWED_ORIGINS = 允许的页面来源，逗号分隔（如 https://tongbulian.jiaci.app），不设就不限；
+// 环境变量：PORT / HOST；ALLOWED_ORIGINS = 允许的页面来源，逗号分隔（如 https://tongbulian.app），不设就不限；
 // TURN_KEY_ID / TURN_KEY_TOKEN = Cloudflare Realtime TURN 的密钥（语音穿透用，B57），两个都设了才向 Cloudflare 取临时凭据，不设只给 STUN
 const entry = process.argv[1] ? pathToFileURL(process.argv[1]).href : ''
 if (import.meta.url === entry) {

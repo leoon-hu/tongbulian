@@ -27,5 +27,5 @@ export const AUTHOR_CONTACT = {
 } as const
 
 /** 本站的公开地址与源码仓库（需求 F1「开源与分享」）：页脚「GitHub 源码」、分享出去的链接兜底（file:// 打开时）都用它 */
-export const SITE_URL = 'https://tongbulian.jiaci.app'
+export const SITE_URL = 'https://tongbulian.app'
 export const REPO_URL = 'https://github.com/leoon-hu/tongbulian'
