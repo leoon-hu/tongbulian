@@ -10,6 +10,8 @@ const paths = {
   next: 'm9 5 7 7-7 7',
   book: 'M12 6C9 4 6 4 2 4v15q6-1 10 1 4-2 10-1V4c-4 0-7 0-10 2Zm0 0v14',
   play: 'M9 7v10l8-5Z',
+  full: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
+  shrink: 'M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5',
   globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z',
 }
 defineProps<{ name: keyof typeof paths }>()

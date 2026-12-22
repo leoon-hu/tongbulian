@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m097" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f8fbef" />
+    <title>数字小学 · 数感乐园</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/4a89f7bb192a.css" />
+    <script defer src="./assets/36454d580130.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
+      <defs>
+        <radialGradient id="ruby" cx=".33" cy=".24" r=".8">
+          <stop stop-color="#ff956a" />
+          <stop offset=".31" stop-color="#ff5943" />
+          <stop offset=".64" stop-color="#f73628" />
+          <stop offset=".87" stop-color="#dd191c" />
+          <stop offset="1" stop-color="#b80f0e" />
+        </radialGradient>
+        <linearGradient id="green" x1=".2" y1=".1" x2=".7" y2=".8">
+          <stop stop-color="#d8fa4e" />
+          <stop offset=".65" stop-color="#8acb1a" />
+          <stop offset="1" stop-color="#468414" />
+        </linearGradient>
+        <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#ffb05e" />
+          <stop offset="1" stop-color="#fc6644" />
+        </linearGradient>
+        <symbol id="apple" viewBox="0 0 100 110">
+          <path
+            d="M50 29C20 14 2 39 7 65c4 22 18 44 38 39q6-2 11 0c20 5 33-18 37-40 6-29-15-50-43-35Z"
+            fill="url(#ruby)"
+            stroke="#ba2617"
+            stroke-width="1.35"
+          />
+          <path
+            d="M28 94q15 10 25 5 17 5 31-17-11 23-29 18-8-2-12 0-8 1-15-6Z"
+            fill="#ffb442"
+            opacity=".43"
+          />
+          <ellipse cx="51" cy="35" rx="12" ry="4.6" fill="#a71810" opacity=".5" />
+          <path d="M51 36Q50 17 39 9q-2-4 6-6 11 11 9 32Z" fill="#6f3318" stroke="#622918" stroke-width="1" />
+          <path d="M45 6q8 10 8 21" stroke="#ed9948" stroke-width="2" fill="none" />
+          <path d="M52 24Q60 -3 90 7 78 33 52 24Z" fill="url(#green)" stroke="#3e8110" stroke-width="1.8" />
+          <path d="M54 24Q63 15 82 10" fill="none" stroke="#4e8f13" stroke-width="2" />
+          <path d="M15 53Q18 35 32 34Q40 34 36 39Q25 44 22 54Q17 59 15 53Z" fill="#fff7df" opacity=".9" />
+          <ellipse cx="18" cy="63" rx="2.5" ry="3.3" fill="#fff9ce" opacity=".75" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="wrap">
+      <h1>
+        <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+          <path fill="#339765" d="M2 57q-3-12 7-16Q14 35 20 48L49 45Q60 34 63 50L61 58Z" />
+          <path fill="#ffd871" d="M7 34h50v22H7z" />
+          <path fill="#ea5a34" d="M9 27h46l6 10H3z" />
+          <path d="M31 16V3" stroke="#44607d" stroke-width="3" stroke-linecap="round" />
+          <path fill="#ff7741" d="M32 2Q38 5 48 4L45 8l4 4q-7 2-17-2Z" />
+          <path fill="#fff2bf" d="M18 56V27l14-12 14 12v29Z" />
+          <path
+            d="M15 31l17-16 17 16"
+            fill="none"
+            stroke="#bd482d"
+            stroke-width="7"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+          <path
+            d="M15 29l17-16 17 16"
+            fill="none"
+            stroke="url(#roof)"
+            stroke-width="6"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+          <path d="M25 56V46a7 7 0 0 1 14 0v10Z" fill="#267dba" />
+          <path d="M32 41v15" stroke="#94e2ff" stroke-width="1.6" />
+          <path d="M10 40h5v9h-5zM49 40h5v9h-5z" fill="#3789b6" />
+          <circle cx="32" cy="30" r="6.5" fill="white" stroke="#2c6965" stroke-width="2.5" />
+          <path d="M32 26v4l3 1" stroke="#2c6965" fill="none" stroke-width="2" stroke-linecap="round" />
+          <rect x="1" y="55" width="62" height="5" rx="2.5" fill="#5bb54f" /></svg
+        ><span>数字<b>小学</b></span>
+      </h1>
+      <nav id="topics" aria-label="练习内容"></nav>
+      <div id="tools"></div>
+    </header>
+    <main class="wrap">
+      <div class="game">
+        <section id="scene">
+          <picture
+            ><source media="(max-width:700px)" srcset="./images/e7908afce6b8.webp" />
+            <img
+              src="./images/960c369f980d.webp"
+              width="1858"
+              height="846"
+              fetchpriority="high"
+              draggable="false"
+              alt=""
+          /></picture>
+          <div id="controls"></div>
+          <div id="prompt"></div>
+          <div id="playfield">
+            <div id="tree">
+              <img
+                src="./images/19437bfe98ad.webp"
+                width="1441"
+                height="1092"
+                fetchpriority="high"
+                draggable="false"
+                alt="苹果树"
+              />
+              <div id="fruits"></div>
+            </div>
+            <div id="lab"></div>
+          </div>
+        </section>
+        <section id="tray" aria-label="答题区"></section>
+      </div>
+    </main>
+    <div id="overlay" hidden>
+      <section id="modal" role="dialog" aria-labelledby="popTitle" aria-modal="true"></section>
+    </div>
+    <div role="status" id="toast"></div>
+    <div id="confetti" aria-hidden="true"></div>
+    <audio id="voice" playsinline preload="none"></audio><audio id="sfx" playsinline preload="none"></audio
+    ><noscript>请用支持 JavaScript 的浏览器打开数字小学。</noscript>
+  </body>
+</html>

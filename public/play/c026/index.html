@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c026" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#85ede7" />
+    <meta name="author" content="play" />
+    <title>汉字组词对对碰 · 小学语文</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./art/field.webp" media="(orientation:landscape)" />
+    <link rel="preload" as="image" href="./art/meadow.webp" media="(orientation:portrait)" />
+    <link rel="stylesheet" href="./assets/style.css?v=1799c336c" />
+    <script defer src="./assets/game.js?v=6bbea34b4"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main id="page">
+      <header>
+        <button data-go="stats" class="stat" aria-label="闯关记录">
+          <i data-icon="star"></i><b id="count">0</b><small>/ 36</small></button
+        ><button data-go="home" id="home" hidden><i data-icon="back"></i>选场景</button>
+        <div class="tools">
+          <button data-go="book" class="book"><i data-icon="book"></i>词语本</button
+          ><button data-go="sound" class="round" aria-label="关闭声音"></button
+          ><button data-go="help" class="round" aria-label="游戏玩法"><i data-icon="help"></i></button>
+        </div>
+      </header>
+      <section id="hall">
+        <h1><img src="./art/logo.webp" fetchpriority="high" draggable="false" alt="汉字组词对对碰" /></h1>
+        <p class="subtitle">选一个场景，找出藏起来的词语吧！</p>
+        <div id="themes"></div>
+      </section>
+      <section id="game" hidden>
+        <div class="rail">
+          <button id="theme" data-go="levels">
+            <img alt="" id="banner" /><span><b id="name"></b><small id="stage"></small></span
+            ><i data-icon="down"></i>
+          </button>
+          <div class="meter">
+            <div><b id="fraction"></b><small id="chain"></small></div>
+            <div class="track"><div id="fill"></div></div>
+          </div>
+        </div>
+        <div class="layout">
+          <div class="board">
+            <div id="tiles"></div>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" id="wire" aria-hidden="true">
+              <line id="line" x1="0" y1="0" x2="0" y2="0" />
+            </svg>
+          </div>
+          <div class="aside">
+            <div class="card results">
+              <div class="label"><i data-icon="bag"></i>我的收获<small>点词语听读音</small></div>
+              <div id="found"></div>
+            </div>
+            <div class="card message" id="message" aria-live="polite"></div>
+            <div class="actions">
+              <button data-go="hint"><i data-icon="bulb"></i>提示</button
+              ><button data-go="py"><span class="ab">ā</span>拼音</button
+              ><button data-go="mix"><i data-icon="shuffle"></i>洗牌</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer style="visibility:hidden">
+        &ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;
+      </footer>
+      <div class="confetti" aria-hidden="true"></div>
+    </main>
+    <dialog aria-labelledby="caption" id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <audio id="fx" playsinline preload="none"></audio><audio id="voice" playsinline preload="none"></audio
+    ><noscript>请使用支持 JavaScript 的浏览器打开。</noscript>
+  </body>
+</html>

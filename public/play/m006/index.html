@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m006" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>测影识节气 · 圭表数学游戏</title>
+    <meta name="theme-color" content="#fcf7e9" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/ae9f3fe518a0.css" />
+    <script defer src="./assets/76250ce3e012.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo">
+          <svg viewBox="0 0 80 74" fill="none" aria-hidden="true">
+            <path d="M9 44a31 31 0 1 1 62 0" stroke="#cf8630" stroke-width="2" stroke-dasharray="1 4" />
+            <circle cx="40" cy="37" r="26" fill="#ffbd47" />
+            <circle cx="40" cy="37" r="22" stroke="#ffecab" stroke-width="1.5" />
+            <path
+              d="M5 49q17-2 28-18l13 10 9-6q10 10 21 13v5H5"
+              fill="#267d73"
+              stroke="#fff4d9"
+              stroke-width="2"
+            />
+            <ellipse cx="40" cy="55" rx="35" ry="12" fill="#164941" stroke="#ab6931" stroke-width="2" />
+            <ellipse cx="40" cy="51" rx="35" ry="11" fill="#247e72" stroke="#fff0b5" stroke-width="3" />
+            <ellipse
+              cx="40"
+              cy="51"
+              rx="30"
+              ry="8"
+              stroke="#f9d58c"
+              stroke-width="3"
+              stroke-dasharray="1.6 3"
+            />
+            <path
+              d="M41 52H26l16-32 3 30 17 2"
+              fill="#ffdc8b"
+              stroke="#8b4b19"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h1>测影识节气</h1>
+          <span>数学</span>
+        </div>
+        <nav id="nav"></nav>
+      </header>
+      <section id="lab" aria-label="圭表观测台">
+        <div id="land">
+          <picture id="scene"
+            ><source media="(max-width: 660px)" srcset="./images/49f4a9f9c10c.webp" />
+            <img draggable="false" fetchpriority="high" alt="" src="./images/9eb57138dc5b.webp"
+          /></picture>
+          <div id="fall" aria-hidden="true"></div>
+          <div id="deck"></div>
+          <svg id="device" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+          <div id="banner"><span id="term">春分</span><b></b></div>
+          <div id="noon"></div>
+          <div id="length"></div>
+          <div id="measure" hidden>
+            <input
+              type="range"
+              id="pointer"
+              min="0"
+              max="150"
+              step="1"
+              aria-label="红色游标，调到影子的末端"
+            />
+          </div>
+        </div>
+        <div class="strip">
+          <button data-go="auto" id="auto"></button
+          ><button class="arr" data-go="back" aria-label="上一个节气"></button>
+          <div id="rail">
+            <div id="ticks"></div>
+            <div id="thumb"></div>
+            <input type="range" aria-label="节气轴" min="0" max="24" step="1" value="0" id="axis" />
+            <div id="labels"></div>
+          </div>
+          <button class="arr" data-go="forward" aria-label="下一个节气"></button
+          ><button id="log" data-go="log"></button>
+        </div>
+      </section>
+      <section id="quiz" aria-label="数学闯关">
+        <div class="intro">
+          <div id="status"></div>
+          <div id="actions"></div>
+        </div>
+        <div id="kid"><img alt="小书童" src="./images/2bd09f0f3bda.webp" width="320" height="399" /></div>
+        <div class="content">
+          <h2 id="ask"></h2>
+          <div id="jump"></div>
+          <div id="choices"></div>
+          <div id="explain" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+    <div id="layer" hidden>
+      <section role="dialog" id="modal" aria-labelledby="dialog-title" aria-modal="true"></section>
+    </div>
+    <div role="status" id="toast"></div>
+    <audio id="fx" preload="none" playsinline></audio><audio id="read" preload="none" playsinline></audio
+    ><noscript>请用支持 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

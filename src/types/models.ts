@@ -1061,6 +1061,8 @@ export interface ProgressState {
   completed: Record<string, boolean>
   /** 每个知识点当前这一轮（没做过的没有键；地图的进度条与对错数都来自它） */
   rounds: Record<string, RoundState>
+  /** 打开过的学习活动（活动 id，需求 P12）：只在卡片上画个记号，不算进度 */
+  played: Record<string, boolean>
 }
 
 export interface Settings {

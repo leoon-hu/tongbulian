@@ -14,6 +14,7 @@ import QuestionRenderer from '@/components/practice/QuestionRenderer.vue'
 import AnswerPanel from '@/components/practice/AnswerPanel.vue'
 import { hasBlank, hasChoiceBlank, type BlankFill } from '@/components/practice/blank'
 import SessionSummary from '@/components/practice/SessionSummary.vue'
+import KpActivities from '@/components/play/KpActivities.vue'
 import CelebrationOverlay from '@/components/ui/CelebrationOverlay.vue'
 import TenFrame from '@/components/math/TenFrame.vue'
 import BigButton from '@/components/ui/BigButton.vue'
@@ -226,6 +227,8 @@ function retry(): void {
       @retry="retry"
       @home="router.push(mapPath)"
     />
+    <!-- 做完一轮：接着可以玩的学习活动（P3） -->
+    <KpActivities v-if="phase === 'summary'" :kp-id="kpId" />
 
     <CelebrationOverlay :show="phase === 'right'" />
   </div>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m031">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#6fdff4" />
+    <title>小学数学 · 积分转盘</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/70f2fc086747.css" />
+    <script defer src="./assets/398852e27fc8.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="sky" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 1/1)" srcset="./images/606ed0815389.webp" />
+      <img alt="" src="./images/95d1412504d7.webp" fetchpriority="high"
+    /></picture>
+    <div class="scene">
+      <header>
+        <button data-act="stats" id="wallet" aria-label="我的积分和练习记录"></button>
+        <h1>
+          <img
+            src="./images/2e26ed7446b5.webp"
+            alt="积分转盘"
+            width="800"
+            height="260"
+            fetchpriority="high"
+          />
+        </h1>
+        <nav id="settings" aria-label="游戏菜单"></nav>
+      </header>
+      <main>
+        <section id="stage" aria-label="奖章转盘">
+          <div class="wheel">
+            <div id="friend"></div>
+            <div class="rim">
+              <div id="lights" aria-hidden="true"></div>
+              <div id="disk" aria-hidden="true"></div>
+              <div id="pin" aria-hidden="true"><i></i></div>
+              <button data-act="spin" id="spin"><b>转一转</b><span>30 积分</span></button>
+            </div>
+            <div id="meter" aria-live="polite"></div>
+          </div>
+        </section>
+        <section id="quiz" aria-label="数学练习">
+          <div class="ribbon"><b>答题赚积分</b></div>
+          <div id="controls">
+            <button id="level" data-act="catalog"></button>
+            <div id="streak"></div>
+          </div>
+          <div id="question">
+            <button data-act="speak" id="speechBtn" aria-label="朗读题目"></button>
+            <div id="expr" aria-live="polite"></div>
+          </div>
+          <div id="choices" aria-label="选择答案"></div>
+          <div id="actions" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+    <div id="shade" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="label"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="fx" preload="none" playsinline></audio><audio id="speech" preload="none" playsinline></audio
+    ><noscript>请在支持 JavaScript 的浏览器里打开积分转盘。</noscript>
+  </body>
+</html>

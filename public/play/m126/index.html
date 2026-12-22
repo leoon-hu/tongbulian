@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m126" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#31b9fa" />
+    <title>星期转盘 · 数学游戏</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/week.css?v=b95846fd9" />
+    <script defer src="./assets/week.js?v=b95846fd9"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="land" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 9/10)" srcset="./assets/sky.webp" />
+      <img src="./assets/fair.webp" alt="" fetchpriority="high"
+    /></picture>
+    <div class="wrap">
+      <header>
+        <h1><img src="./assets/title.webp" alt="星期转盘" fetchpriority="high" /></h1>
+        <div class="hud">
+          <button id="awards" data-act="awards" aria-label="奖章册">
+            <svg viewBox="0 0 42 42" aria-hidden="true">
+              <path
+                d="M12 9H4Q4 22 15 22M30 9h8q0 13-11 13"
+                stroke="#eb8318"
+                stroke-width="4.4"
+                fill="none"
+              />
+              <path
+                d="M10 5h22q1 17-8 20v7h6l2 5H10l2-5h6v-7Q9 23 10 5Z"
+                fill="#ffbc17"
+                stroke="#d87408"
+                stroke-width="2"
+              />
+              <path d="m21 8 2 4 5 .8-3.4 3.5.7 5-4.3-2.5-4.3 2.5.7-5L14 13l5-.8Z" fill="#fff8b9" />
+              <path d="M13 34h16" stroke="#fff398" stroke-width="2" /></svg
+            ><span>奖章册</span></button
+          ><button id="sound" data-act="sound" aria-label="声音"></button
+          ><button id="help" data-act="help" aria-label="玩法说明" title="怎么玩"></button>
+        </div>
+      </header>
+      <main>
+        <div id="station">
+          <div class="plinth" aria-hidden="true">
+            <div></div>
+            <i></i>
+          </div>
+          <div id="wheel" role="group" aria-label="星期转盘，点选星期或沿圆周拖动">
+            <div class="rim"><div id="bulbs"></div></div>
+            <div class="disc">
+              <div id="rotor">
+                <svg viewBox="0 0 1000 1000" id="slices" aria-hidden="true"></svg>
+                <div id="days"></div>
+              </div>
+            </div>
+            <div class="bezel"></div>
+            <button data-act="spin" id="hub"></button>
+            <div class="pin" aria-hidden="true">
+              <svg viewBox="0 0 112 92">
+                <path
+                  d="M14 4h84q10 0 10 12v26q0 12-12 12H76L61 83q-5 9-10 0L36 54H16Q4 54 4 42V16Q4 4 14 4Z"
+                  fill="#ff494c"
+                  stroke="#ffeb91"
+                  stroke-linejoin="round"
+                  stroke-width="5"
+                />
+                <path
+                  d="M12 18q0-6 6-6h76"
+                  stroke="#ff9998"
+                  stroke-linecap="round"
+                  stroke-width="4"
+                  fill="none"
+                /></svg
+              ><span>今天</span>
+            </div>
+          </div>
+        </div>
+        <section class="paper" aria-label="游戏内容">
+          <nav aria-label="游戏模式">
+            <button data-act="quiz" id="quiz"></button><button data-act="free" id="free"></button>
+          </nav>
+          <div id="lesson"></div>
+        </section>
+      </main>
+    </div>
+    <dialog aria-labelledby="caption" id="pop"></dialog>
+    <div role="status" id="toast"></div>
+    <div aria-hidden="true" id="party"></div>
+    <noscript>请在浏览器中启用 JavaScript 后再玩。</noscript>
+  </body>
+</html>

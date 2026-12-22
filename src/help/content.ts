@@ -1,11 +1,13 @@
 /**
  * 帮助页的内容（需求 F17）：对战怎么玩、游戏规则、技巧、学习内容 / 题目说明、常见问题——顺序按对战版的定位
  * （2026-09-21）先讲对战。应用里的帮助页（views/HelpView.vue，随语言切换）和给搜索引擎的静态页（seo/site.ts，
- * 只有中文）用同一份。只依赖目录与皮肤注册表（知识点数、游戏名与规则句都是算出来的，不手写数字）。
+ * 只有中文）用同一份。只依赖目录、皮肤注册表与学习活动表
+ * （知识点数、活动数、游戏名与规则句都是算出来的，不手写数字）。
  */
 import type { Lang } from '@/types/models'
 import { liveCourses } from '@/engine/catalog'
 import { translate } from '@/engine/i18n'
+import { activityCounts } from '@/content/play'
 import { SKINS, finishKey, ruleKey } from '@/battle/skins'
 import { REPO_URL } from '@/engine/sites'
 
@@ -66,6 +68,7 @@ export function helpGames(lang: Lang): HelpGame[] {
 
 export function helpSections(lang: Lang): HelpSection[] {
   const games = SKINS.length
+  const acts = activityCounts()
   if (lang === 'en') {
     return [
       {
@@ -179,6 +182,14 @@ export function helpSections(lang: Lang): HelpSection[] {
           },
           {
             kind: 'p',
+            text: `Want a change from questions? There are ${acts.all} hands-on learning activities (in Chinese), sorted by how close they are to the textbook. ${acts.for} match a lesson or a book — using money, a fraction pizza shop, a reading room for classical Chinese — and sit under the units on the topic map, on each topic’s Practice page and below the result of a finished round; activities with a grade switch open on the grade and book you are studying. ${acts.see} more are suggestions that help with that part of the course (idioms, writing, maths puzzles). The other ${acts.park} — sudoku, a magic cube, riddles, mental maths games — are in the Activity Park on the home page.`,
+          },
+          {
+            kind: 'p',
+            text: 'Activities follow the same rules as practice: no timer, no leaderboard, and any level can be played straight away. One you have opened gets a small check mark on its picture, just to help you recognise it; activities do not count towards a topic being done.',
+          },
+          {
+            kind: 'p',
             text: 'Free, no ads, no account. Progress is stored only in this browser. Switch between 中文 and English at the top; questions, pinyin and speech follow.',
           },
         ],
@@ -206,6 +217,7 @@ export function helpSections(lang: Lang): HelpSection[] {
                 a: 'It needs a network and the battle service: when the page is opened from file:// or the host has no relay service, that option is greyed out, and you get a hint if it cannot connect. A wrong link or a closed room (empty for 10 minutes or 3 hours old) shows a message; an outdated page updates itself and joins again, and only if it says the automatic update failed do you need to refresh and open the link again; one device counts as one player, so a second tab in the same browser replaces the first (use a private window or another browser to try two players on one computer); anyone who joins after the match started can only watch until the next round.',
               },
               { q: 'Where is progress stored? Can it be lost?', a: 'Only in this device\'s browser; nothing is uploaded and devices do not sync. Clearing browser data clears it.' },
+              { q: 'Are the learning activities timed?', a: 'No. Time-limited challenges and fastest-time records have been taken out, so children can take as long as they like. Only the two mock-exam activities (poem exam, composition exam) let a grown-up set a time, and they start with no limit; Focus Timer is simply a timer to use while doing homework.' },
               { q: 'Do questions repeat?', a: 'They are generated randomly, so almost never. An unfinished round continues with the same questions; a finished one gets new ones.' },
               { q: 'Is the robot too strong?', a: 'It has three speeds 🐢 🐰 🚀 and it makes mistakes too. Start with the slow one.' },
               { q: 'How do I change my name?', a: 'Under ⚙️ Settings in the header of the topic\'s Practice page (the one you land on after tapping a topic), together with your animal; the right-hand side for two-on-one-device is there too. Without a name of your own you are called by a random animal.' },
@@ -336,6 +348,14 @@ export function helpSections(lang: Lang): HelpSection[] {
         },
         {
           kind: 'p',
+          text: `做题做累了可以换个玩法：另外有 ${acts.all} 个能动手玩的学习活动，按和课本的关系分三层。配套活动 ${acts.for} 个，玩的就是课本这一课、这一册在学的（认识人民币、分数比萨店、文言文学习馆……），在知识点地图的单元下面、知识点的「练习」页和做完一轮的结算页都能点进去，自己有年级开关的会直接切到正在学的那一册；推荐活动 ${acts.see} 个，学这部分时有帮助（成语、写作、奥数思维……）；还有 ${acts.park} 个和课本没有固定对应的（数独、魔方、猜谜语、口算游戏……），在首页的「活动乐园」里。`,
+        },
+        {
+          kind: 'p',
+          text: '活动和练习守一样的规矩：不计时、没有排行，想玩哪一关就点哪一关。打开过的活动，封面角上有个小勾，只是方便认出来；玩活动不算知识点的完成，练习的进度照旧看练习。',
+        },
+        {
+          kind: 'p',
           text: '免费、无广告、不用注册；进度只存在这台设备的浏览器里。顶部可以切换中文 / English，题目、拼音、朗读都跟着切。',
         },
       ],
@@ -363,6 +383,7 @@ export function helpSections(lang: Lang): HelpSection[] {
               a: '要有网络和对战服务：用 file:// 打开或托管方没有中继服务时这一项是灰的，连不上会提示检查网络。链接错了、房间已关闭（没人 10 分钟或建了 3 小时）都会提示；页面版本旧了会自己更新再进、不用管，万一提示「自动更新没成功」就刷新一下再进；一台设备只算一个人，同一个浏览器再开一个标签页会顶掉先开的（想在一台电脑上试两个人，用无痕窗口或另一个浏览器）；比赛已经开始才进来的人只能先观战，再来一局 / 下一章时再进队。',
             },
             { q: '进度存在哪里？会不会丢？', a: '只存在这台设备的浏览器里，不上传，换设备不同步；清了浏览器数据就没了。' },
+            { q: '学习活动要不要计时？', a: '不计时。限时挑战、最快纪录这类玩法都去掉了，孩子可以慢慢想。只有两个模拟考试的活动（必背诗词在线考试、小学考试作文实战）可以由大人自己选时长，默认也不限时；「专注倒计时」本身就是个计时的小工具，写作业时用。' },
             { q: '题目会重复吗？', a: '每次随机生成，几乎不重复；没做完的一轮下次接着做同一组题，做完就换新题。' },
             { q: '机器人会不会太厉害？', a: '有 🐢 慢 / 🐰 中 / 🚀 快三档，它也会答错；先从慢的开始。' },
             { q: '想改名字？', a: '在知识点的「练习」页（点知识点就到）页头的「⚙️ 配置」里改，小动物也在那里，两人一台的右边也是；没改过就用随机分到的小动物的名字。' },

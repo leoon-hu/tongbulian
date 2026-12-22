@@ -1,5 +1,6 @@
 /**
- * README 用的预览图：用无头 Chrome（CDP）截到 screenshots/——iPhone 竖屏（390×844 @2x，触屏）：首页、地图、练习 × 2、「怎么练」、帮助页；
+ * README 用的预览图：用无头 Chrome（CDP）截到 screenshots/——iPhone 竖屏（390×844 @2x，触屏）：首页、地图、练习 × 2、「怎么练」、帮助页、
+ * 学习活动 × 3（地图里的配套活动、一个活动、活动乐园）；
  * 手机横屏（852×393 @3x）：打机器人的竞技场；iPad 横屏（1024×768 @2x）：开局规则句、两人一台的竞技场。
  * 用法：npm run dev 后执行 `npm run screenshots`（环境变量 BASE_URL、CHROME 可改）。
  * 安装提示条不进预览图：预先把静默期写成永久；对战的小动物预先定死（没选的每次打开随机，截出来会不一样）。
@@ -88,6 +89,22 @@ const SHOTS = [
   {
     "name": "help",
     "path": "#/help"
+  },
+  {
+    "name": "play-map",
+    "path": "#/s/math/g/g1?sem=2",
+    "played": ["m058"],
+    "steps": [{ "eval": "document.querySelector('[data-play=\"m058\"]').closest('.unit').scrollIntoView()", "after": 1500 }]
+  },
+  {
+    "name": "play-money",
+    "path": "#/play/m058?kp=s2-07-money",
+    "load": 5000
+  },
+  {
+    "name": "play-park",
+    "path": "#/play",
+    "played": ["m108", "m063"]
   }
 ];
 
@@ -127,7 +144,9 @@ try {
     const [w, h, scale] = [s.w ?? W, s.h ?? H, s.scale ?? SCALE];
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: scale, mobile: true, screenOrientation: { type: w > h ? "landscapePrimary" : "portraitPrimary", angle: w > h ? 90 : 0 } });
     // 练习页：这一轮的 seed 预先写进本地存储，进页面就是那道代表题（题目流第 0 题 = 练习页同 seed 的第 1 题）
-    const round = s.kp ? JSON.stringify({ version: 2, progress: { completed: {}, rounds: { [s.kp]: { seed: s.seed, results: [] } } }, settings: { soundEnabled: true, lang: "zh" } }) : null;
+    // played：先打开过的学习活动，卡片上有小勾
+    const saved = { version: 3, progress: { completed: {}, rounds: s.kp ? { [s.kp]: { seed: s.seed, results: [] } } : {}, played: Object.fromEntries((s.played ?? []).map((id) => [id, true])) }, settings: { soundEnabled: true, lang: "zh" } };
+    const round = s.kp || s.played ? JSON.stringify(saved) : null;
     const wrote = await ev(`try{localStorage.setItem('tongbulian:battle', ${JSON.stringify(BATTLE_PREFS)});${round ? `localStorage.setItem('tongbulian:v1', ${JSON.stringify(round)});` : ""}'ok'}catch(e){'blank'}`);
     if (wrote !== "ok") throw new Error("写不进本地存储：" + s.name);
     // 先去 about:blank 再进目标页：hash 路由只换 # 不会重新加载，上一张的比赛状态会留在内存里（撞过：截出来还是上一局）

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c089" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <title>幼儿识字乐园</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#79d6fa" />
+    <meta name="description" content="120 个幼儿启蒙汉字，看图点读、组词造句、笔顺描红和识字小游戏。" />
+    <link rel="preload" as="image" href="./art/skymini.webp" media="(max-width:740px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./art/sky.webp" media="(min-width:741px)" fetchpriority="high" />
+    <link rel="stylesheet" href="./assets/park.css?v=b0e17cda46a3" />
+    <script defer src="./assets/park.js?v=76d67f28f68b"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <picture
+          ><source media="(max-width:740px)" srcset="./art/skymini.webp" />
+          <img src="./art/sky.webp" id="banner" alt="" fetchpriority="high"
+        /></picture>
+        <div class="brand">
+          <h1><img src="./assets/logo.webp" alt="幼儿识字乐园" /></h1>
+          <button id="progress" data-act="progress" aria-label="我的学习进度"></button>
+        </div>
+      </header>
+      <main>
+        <nav id="tabs" aria-label="学习模式"></nav>
+        <div id="topics">
+          <div id="strip"></div>
+          <button id="expand" data-act="expand" aria-label="展开全部主题"></button>
+        </div>
+        <div id="tools"></div>
+        <section id="view"></section>
+      </main>
+      <footer>
+        <button data-act="help">使用说明</button
+        ><span>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</span
+        ><button data-act="rights">笔顺来源</button>
+      </footer>
+    </div>
+    <div id="veil" hidden>
+      <div id="modal" role="dialog" aria-modal="true" aria-labelledby="caption">
+        <div class="bartop">
+          <button data-act="back" class="circle" id="back" aria-label="返回"></button>
+          <h2 id="caption"></h2>
+          <button data-act="close" id="close" class="circle" aria-label="关闭"></button>
+        </div>
+        <div id="inside"></div>
+      </div>
+    </div>
+    <div id="msg" hidden role="status"></div>
+  </body>
+</html>

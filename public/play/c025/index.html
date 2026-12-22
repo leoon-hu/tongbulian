@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c025" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#00bded" />
+    <title>汉字拼音消消乐 · 一至六年级教材版</title>
+    <meta name="author" content="play" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/1afa8defc93d.css" />
+    <script src="./assets/b0138a0819ef.js" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="reef" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 1/1)" srcset="./images/c2837612880f.webp" />
+      <img alt="" src="./images/40224e42ce12.webp" fetchpriority="high"
+    /></picture>
+    <div class="current" aria-hidden="true"></div>
+    <div id="wrap">
+      <header>
+        <div class="bar">
+          <button class="glass" id="book" data-go="books" aria-label="选择年级和上下册">选择教材</button>
+          <div class="options">
+            <button class="glass circle" id="help" data-go="help" aria-label="游戏玩法"></button
+            ><button class="glass circle" id="speaker" data-go="settings" aria-label="声音设置"></button>
+          </div>
+        </div>
+        <h1 aria-label="汉字拼音消消乐"><span>汉字拼音</span><span>消消乐</span></h1>
+      </header>
+      <main>
+        <nav id="modes" aria-label="选择玩法"></nav>
+        <div class="pool">
+          <div class="dashboard">
+            <button data-go="levels" id="level" aria-label="选择关卡"></button>
+            <div id="progress" aria-label="配对进度" style="justify-content:flex-end"></div>
+          </div>
+          <div id="source" hidden></div>
+          <div id="grid" aria-label="选择汉字和拼音"><div class="loading">正在打开教材…</div></div>
+          <div id="prompt" aria-live="polite"></div>
+        </div>
+        <div id="tools"></div>
+      </main>
+      <footer>
+        <span>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</span>
+      </footer>
+    </div>
+    <div id="oceanMsg" role="status"></div>
+    <div id="overlay" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="heading" id="modal"></section>
+    </div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio
+    ><noscript>请使用支持 JavaScript 的浏览器。</noscript>
+  </body>
+</html>

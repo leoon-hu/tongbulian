@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c011" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#17483f" />
+    <meta
+      name="description"
+      content="跟着小猎犬侦探，检查便条、日记和校园通知中的错别字。小学一至六年级分组练习，配有提示、辨析、例句和错题复习。"
+    />
+    <title>错别字侦探社 · 小学语文</title>
+    <link rel="icon" href="assets/mark.svg?v=3ddd1b87c" />
+    <link rel="stylesheet" href="assets/sheet.css?v=9b5eb127f" />
+    <script defer src="assets/desk.js?v=e42a52e3d"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg class="symbols" width="0" height="0" aria-hidden="true">
+      <defs>
+        <symbol id="g-folder" viewBox="0 0 24 24">
+          <path fill="currentColor" opacity=".13" d="M2 6h19v14H2z" />
+          <path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 10h20" />
+        </symbol>
+        <symbol id="g-note" viewBox="0 0 24 24">
+          <rect x="5" y="3" width="16" height="18" rx="3" />
+          <path d="M3 8h4m-4 4h4m-4 4h4M12 3v8l3-2 3 2V3" />
+        </symbol>
+        <symbol id="g-sound" viewBox="0 0 24 24">
+          <path d="m3 9 4-.1L12 5v14l-5-4H3Zm13-1q4 4 0 8m3-11q6.5 7 0 14" />
+        </symbol>
+        <symbol id="g-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5" /></symbol>
+        <symbol id="g-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+        <symbol id="g-yes" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" stroke-width="2.8" /></symbol>
+        <symbol id="g-ok" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="g-bulb" viewBox="0 0 24 24">
+          <path d="M9 17c0-2.5-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5.5-4 8ZM10 21h4" fill="#ffdd62" />
+          <path d="M9 9q.4-2 2.3-2.7" stroke="#fff" stroke-width="2.4" />
+        </symbol>
+        <symbol id="g-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="g-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+        <symbol id="g-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+        <symbol id="g-find" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7.4" fill="#eaffef" />
+          <path d="M6 10q.6-3.6 4-4" stroke="#68bfad" />
+          <path d="M16 16l5 5" stroke-width="4.7" />
+          <path d="M16.5 16.5l4.5 4.5" stroke="#ffb438" stroke-width="2.3" />
+        </symbol>
+        <symbol id="g-pencil" viewBox="0 0 24 24">
+          <path d="M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1ZM14 6l4 4M14 21h7" />
+        </symbol>
+        <symbol id="g-star" viewBox="0 0 24 24">
+          <path
+            fill="#ffd757"
+            stroke="#cd8419"
+            stroke-width="1.5"
+            d="M11 3q1-2 2.2 0l2.9 5 5 .8q2.5.4.6 2.4l-3.6 3.6.6 5q.2 2.4-2 1.2L12 18.7 7.3 21q-2.3 1.3-2-1.2l.6-5-3.6-3.6q-2-2 .7-2.4L8 8Z"
+          />
+          <path stroke="#fffceb" d="m9.4 10.3 1.7-1 .9-2.1" />
+        </symbol>
+        <symbol id="g-medal" viewBox="0 0 24 24">
+          <circle cx="12" cy="9" r="6.7" />
+          <path d="m8 15-2 7 6-3 6 3-2-7M12 6v6m-3-3h6" />
+        </symbol>
+        <symbol id="g-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.6 9.3c0-3.4 5.5-3.4 5.5-.2 0 2.6-3.1 2-3.1 4.2M12 17h.05" />
+        </symbol>
+        <symbol id="g-book" viewBox="0 0 24 24">
+          <path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14" />
+        </symbol>
+        <symbol id="g-refresh" viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 9a8 8 0 1 1-.3 6" /></symbol>
+        <symbol id="g-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7" /></symbol>
+        <symbol id="g-trophy" viewBox="0 0 24 24">
+          <path d="M6 4h12v5q0 7-6 7T6 9Zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-4 0h8" />
+        </symbol>
+        <symbol id="g-paw" viewBox="0 0 24 24">
+          <g fill="currentColor" stroke="none">
+            <ellipse cx="4" cy="10" rx="2.6" ry="3.7" transform="rotate(-28 4 10)" />
+            <ellipse cx="20" cy="10" rx="2.6" ry="3.7" transform="rotate(28 20 10)" />
+            <ellipse cx="9" cy="5.5" rx="2.4" ry="3.5" transform="rotate(-12 9 5.5)" />
+            <ellipse cx="15" cy="5.5" rx="2.4" ry="3.5" transform="rotate(12 15 5.5)" />
+            <path d="M5 17q2-6 7-6t7 6q2 6-5 4l-2-.5-2 .5q-7 2-5-4" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="brand">
+        <img width="38" height="38" src="assets/mark.svg?v=3ddd1b87c" alt="" />同步练<span>小学语文</span>
+      </div>
+      <nav>
+        <button data-act="errors">
+          <svg class="ic" aria-hidden="true"><use href="#g-note" /></svg>错题本<span
+            id="miss"
+            hidden
+          ></span></button
+        ><button data-act="awards">
+          <svg class="ic" aria-hidden="true"><use href="#g-medal" /></svg>勋章</button
+        ><button data-act="audio" id="audio" aria-label="音效开关">
+          <svg class="ic" aria-hidden="true"><use href="#g-sound" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="banner">
+        <picture
+          ><source media="(max-width:650px)" srcset="assets/hero-s.webp?v=0e2446669" />
+          <img
+            src="assets/hero.webp?v=069e28a60"
+            width="1680"
+            height="560"
+            fetchpriority="high"
+            decoding="async"
+            alt=""
+        /></picture>
+        <div class="mast">
+          <h1>
+            错别字<span
+              >侦探社<svg aria-hidden="true" viewBox="0 0 170 18">
+                <path d="M2 13Q50-3 169 8L133 10l23 5Q87 9 1 17Z" fill="#e58825" /></svg
+            ></span>
+          </h1>
+          <button id="switch" data-act="groups">
+            <svg class="ic" aria-hidden="true"><use href="#g-folder" /></svg
+            ><span id="group">一年级 · 第 1 组</span
+            ><svg class="ic" aria-hidden="true"><use href="#g-down" /></svg>
+          </button>
+        </div>
+      </section>
+      <div id="reviewBar" hidden>
+        <button data-act="resume">
+          <svg class="ic" aria-hidden="true"><use href="#g-back" /></svg>返回练习</button
+        ><b>错题重查</b>
+      </div>
+      <article id="file">
+        <div class="meter">
+          <span id="num"></span>
+          <div id="rails" aria-hidden="true"></div>
+          <b id="tally"></b>
+        </div>
+        <div id="game">
+          <h2 id="quest" aria-live="polite"></h2>
+          <div class="slip" id="slip">
+            <div class="clip" aria-hidden="true">
+              <svg viewBox="0 0 43 68">
+                <path
+                  d="M7 40V18a14 14 0 0128 0v30a10 10 0 01-20 0V19a5.8 5.8 0 0111.6 0v24"
+                  stroke-linecap="round"
+                  stroke="#866137"
+                  stroke-width="5.4"
+                  fill="none"
+                />
+                <path
+                  d="M7 40V18a14 14 0 0128 0v30a10 10 0 01-20 0V19a5.8 5.8 0 0111.6 0v24"
+                  stroke-linecap="round"
+                  stroke="#facc69"
+                  stroke-width="2.9"
+                  fill="none"
+                />
+              </svg>
+            </div>
+            <span class="label" id="origin"></span>
+            <div id="text" aria-label="逐字检查句子"></div>
+            <span class="tracks" aria-hidden="true"
+              ><svg class="ic" aria-hidden="true"><use href="#g-paw" /></svg
+              ><svg class="ic" aria-hidden="true"><use href="#g-paw" /></svg></span
+            ><span id="stamp" hidden aria-hidden="true"></span>
+          </div>
+          <div id="explain" hidden></div>
+          <div id="msg" role="status" hidden></div>
+          <div id="tools"></div>
+          <div id="actions"></div>
+        </div>
+        <section id="result" hidden></section>
+      </article>
+      <div id="below">
+        <button data-act="help">
+          <svg class="ic" aria-hidden="true"><use href="#g-help" /></svg>玩法说明</button
+        ><span id="theme"></span
+        ><button data-act="skip" id="skip">
+          <svg class="ic" aria-hidden="true"><use href="#g-book" /></svg>查看解析
+        </button>
+      </div>
+      <noscript>请在浏览器开启 JavaScript 后练习。</noscript>
+    </main>
+    <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    <div id="veil" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="mt" class="modal">
+        <div class="top">
+          <h2 id="mt"></h2>
+          <button id="close" data-act="close" aria-label="关闭">
+            <svg class="ic" aria-hidden="true"><use href="#g-close" /></svg>
+          </button>
+        </div>
+        <div id="tabs"></div>
+        <div id="body"></div>
+        <div id="modalButtons"></div>
+      </section>
+    </div>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

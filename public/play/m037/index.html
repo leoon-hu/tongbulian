@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m037">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#35bafa" />
+    <title>禁语王国 · 天平解谜</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/page.css?v=120ea9461a01" />
+    <script defer src="./assets/game.js?v=baa4a3332346"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="scene"
+      ><source media="(max-width:800px) and (orientation:portrait)" srcset="./art/phone.webp" />
+      <img src="./art/castle.webp" fetchpriority="high" alt=""
+    /></picture>
+    <div id="game">
+      <header>
+        <div class="tools left">
+          <button class="pill" data-do="map" aria-label="选关">
+            <span id="mapIcon"></span><span>选关</span></button
+          ><button class="score" data-do="stars" aria-label="查看星星奖励" id="score"></button>
+        </div>
+        <h1>
+          <img alt="禁语王国" id="logo" src="./art/title.webp" fetchpriority="high" /><span id="cap"></span
+          ><i></i><i></i>
+        </h1>
+        <div class="tools right">
+          <button class="pill" id="help" data-do="help" aria-label="玩法说明">?</button
+          ><button class="pill" id="mute" data-do="mute" aria-label="声音"></button>
+        </div>
+      </header>
+      <main>
+        <button class="band" id="band" data-do="map" aria-label="当前关卡，点击选关">
+          <span id="level"></span>
+        </button>
+        <div class="book">
+          <section id="clue">
+            <div class="heading">
+              <h2>天平线索</h2>
+              <button class="mini" data-do="intro" aria-label="听王国布告"></button>
+            </div>
+            <p id="ask"></p>
+            <div id="equations"></div>
+            <button id="letter" class="big gold" data-do="letter"></button>
+          </section>
+          <section id="fill">
+            <div class="heading">
+              <h2>我的答案</h2>
+              <button class="mini" data-do="reset" aria-label="重玩本关" title="重玩本关"></button>
+            </div>
+            <div id="answers"></div>
+            <div class="choices">
+              <button id="hint" class="big purple" data-do="hint"></button
+              ><button id="submit" class="big green" data-do="submit"></button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div id="backdrop" hidden>
+      <div id="window" role="dialog" aria-modal="true" aria-labelledby="subject" tabindex="-1"></div>
+    </div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <div id="particles" aria-hidden="true"></div>
+    <noscript>请用支持 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

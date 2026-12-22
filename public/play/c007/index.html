@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c007" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>成语接龙</title>
+    <meta
+      name="description"
+      content="和小青龙一起学成语，拼字接龙、排序接龙，24关120个成语，配有点读、拼音、释义和例句。"
+    />
+    <meta name="theme-color" content="#a7edeb" />
+    <link rel="icon" href="data:," />
+    <link href="./assets/chain.css?v=c565fcfccc96" rel="stylesheet" />
+    <script defer src="./assets/chain.js?v=303f413147b7"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="scene" aria-hidden="true"
+      ><source media="(max-aspect-ratio:4/5)" srcset="./art/mobile.webp" />
+      <source media="(max-width:1040px)" srcset="./art/hill.webp" />
+      <img src="./art/lake.webp" alt="" fetchpriority="high" draggable="false"
+    /></picture>
+    <header>
+      <div id="tools"></div>
+      <h1>
+        <picture
+          ><source media="(max-width:680px)" srcset="./art/brand.webp" />
+          <img src="./art/title.webp" alt="成语接龙" draggable="false" fetchpriority="high"
+        /></picture>
+      </h1>
+      <div id="prefs"></div>
+    </header>
+    <main>
+      <div id="switch" role="group" aria-label="接龙玩法"></div>
+      <section class="board" aria-label="成语接龙游戏">
+        <div id="topbar"></div>
+        <div id="game"></div>
+      </section>
+    </main>
+    <footer style="visibility:hidden">
+      &ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;
+    </footer>
+    <div id="overlay" hidden>
+      <section id="modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="heading"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="announce" role="status" class="sr"></div>
+    <audio id="voice" preload="none"></audio><audio id="effect" preload="none"></audio
+    ><noscript>请用开启 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

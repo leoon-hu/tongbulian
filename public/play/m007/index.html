@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m007" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#8cddfa" />
+    <meta
+      name="description"
+      content="拖动线段图，理解差和倍数的关系。跟着小兔和小熊分步学会差倍问题，再挑战24道应用题。"
+    />
+    <title>差倍问题 · 胡萝卜农场</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/3f2494c1ce9f.css" />
+    <script defer src="./assets/b196c0d139ad.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="scenery"
+      ><source media="(max-width:720px) and (orientation:portrait)" srcset="./images/849b5f17ddc6.webp" />
+      <img src="./images/de28005507c3.webp" alt="" fetchpriority="high"
+    /></picture>
+    <div class="app">
+      <header>
+        <button class="round" data-c="help" aria-label="学习指南" title="学习指南" data-icon="help"></button
+        ><img class="friend rabbit" src="./images/511726c9b6a0.webp" alt="" width="360" height="360" />
+        <h1>
+          <img
+            src="./images/749daf21fe33.webp"
+            alt="差倍问题"
+            fetchpriority="high"
+            width="706"
+            height="258"
+          />
+        </h1>
+        <img class="friend bear" src="./images/a15daf0fef8b.webp" alt="" width="360" height="360" /><button
+          class="round"
+          data-c="fx"
+          id="fx"
+        ></button>
+      </header>
+      <div class="board">
+        <nav aria-label="学习内容">
+          <button data-c="learn"><i data-icon="book"></i>动手学</button
+          ><button data-c="map"><i data-icon="flag"></i>闯关练习</button
+          ><button data-c="review"><i data-icon="note"></i>错题本<span id="count"></span></button>
+        </nav>
+        <main id="stage"></main>
+      </div>
+    </div>
+    <div class="veil" role="dialog" aria-labelledby="helptitle" aria-modal="true" hidden>
+      <div class="popup">
+        <button data-c="close" aria-label="关闭" class="plain close" data-icon="close"></button>
+        <h2 id="helptitle">怎样解差倍问题？</h2>
+        <p>已知两个数量相差多少，以及较大数是较小数的几倍，就能分别求出它们。</p>
+        <div class="rule">
+          <strong>①</strong> 把较小数看作 1 份<br /><strong>②</strong> 相差份数＝倍数－1<br /><strong
+            >③</strong
+          >
+          较小数＝差÷相差份数<br /><strong>④</strong> 较大数＝较小数×倍数
+        </div>
+        <p>在“动手学”里拖动圆钮，每份的数量不变。调整“相差”时，倍数不变，每份增减 1 根。</p>
+        <p>闯关答错的题会进入错题本。重新独立答对一次，就能移出。进度保存在当前浏览器。</p>
+        <button class="primary" data-c="close">知道啦</button>
+      </div>
+    </div>
+    <div class="notice" role="status" hidden></div>
+  </body>
+</html>

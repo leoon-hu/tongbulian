@@ -30,10 +30,18 @@ onMounted(() => {
 const isBattle = computed(() => route.path.startsWith('/battle/') || route.path.startsWith('/boss/'))
 /** 竞技场（B28）不放全局顶栏，省高度；房间页在比赛进行中也是竞技场；打怪兽的竞技场（M6）同样 */
 const isArena = computed(() => route.name === 'battle-local' || route.name === 'boss-local' || (route.name === 'battle-room' && roomInMatch.value))
+/** 活动页（P5）：自带一条窄栏，不放全局顶栏；玩到一半也不重载 */
+const isPlay = computed(() => route.name === 'play')
+/** 活动从哪个学科打开的（地址里的知识点 / 课程）。不查活动表——那张表不进首屏 */
+const playSubject = computed(() => {
+  if (!isPlay.value) return undefined
+  const { kp, course } = route.query
+  return typeof kp === 'string' ? courseOfKp(kp)?.subject : typeof course === 'string' ? getSubject(course.split('-')[0] ?? '') : undefined
+})
 // 新版本装好接管后自己重载（B43）：不在对战里马上换，在对战里等退出竞技场再换
-const swUpdates = setupSwUpdates(() => isArena.value || roomInMatch.value)
-watch(isArena, (v) => {
-  if (!v) swUpdates.flush()
+const swUpdates = setupSwUpdates(() => isArena.value || isPlay.value || roomInMatch.value)
+watch([isArena, isPlay], ([v, w]) => {
+  if (!v && !w) swUpdates.flush()
 })
 function battleInfo() {
   const kpId = isBattle.value ? (typeof route.params.kpId === 'string' ? route.params.kpId : (roomKpId.value ?? undefined)) : undefined
@@ -43,6 +51,8 @@ function battleInfo() {
 const BASE_TITLE = document.title
 function pageTitle(): string {
   if (route.name === 'help') return `${ui('help.title')} · ${ui('brand.title')}`
+  // 活动页的标题由它自己写（活动名在活动表里）
+  if (isPlay.value || route.name === 'play-park') return `${ui('play.park')} · ${ui('brand.title')}`
   if (route.name === 'battle-room' && typeof route.params.code === 'string') {
     return [`${ui('room.title')} ${route.params.code}`, ui('battle.title'), ui('brand.title')].join(' · ')
   }
@@ -73,10 +83,10 @@ function pageTitle(): string {
 }
 watch([() => route.fullPath, lang], () => (document.title = pageTitle()), { immediate: true })
 watch(
-  [() => route.path, () => roomKpId.value],
+  [() => route.fullPath, () => roomKpId.value],
   () => {
     const sid = route.params.subjectId
-    const subject = typeof sid === 'string' ? getSubject(sid) : battleInfo()?.subject
+    const subject = typeof sid === 'string' ? getSubject(sid) : (playSubject.value ?? battleInfo()?.subject)
     document.documentElement.dataset.theme = subject?.theme ?? 'home'
   },
   { immediate: true },
@@ -91,7 +101,7 @@ watch(
 </script>
 
 <template>
-  <AppHeader v-if="!isArena" :compact="route.name === 'practice'" />
+  <AppHeader v-if="!isArena && !isPlay" :compact="route.name === 'practice'" />
   <JoinSheet v-if="joinOpen" @close="joinOpen = false" />
   <!-- 「分享给朋友」在没有系统分享面板的环境下弹的面板（F1），哪一页发起都在这里画 -->
   <SharePanel v-if="shareStore.panel" />

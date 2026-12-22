@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c003" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>笔画消消乐 · 小学语文</title>
+    <meta name="theme-color" content="#74ddfa" />
+    <meta name="author" content="play" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./assets/title.webp" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/sky.webp"
+      media="(orientation:portrait)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/wide.webp"
+      media="(orientation:landscape)"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="./assets/play.css?v=ec370ab5d484" />
+    <script defer src="./assets/examples.js?v=82fe51967bcb"></script>
+    <script defer src="./assets/play.js?v=6a9e9ead18da"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="scenery"
+      ><source media="(orientation:portrait)" srcset="./assets/sky.webp" />
+      <img alt="" fetchpriority="high" src="./assets/wide.webp" draggable="false"
+    /></picture>
+    <main>
+      <header>
+        <button class="circle" id="audioSettings" data-go="sound" aria-label="声音设置"></button>
+        <h1>
+          <img
+            src="./assets/title.webp"
+            alt="笔画消消乐"
+            width="980"
+            height="323"
+            fetchpriority="high"
+            draggable="false"
+          />
+        </h1>
+        <button class="circle" id="help" data-go="help" aria-label="玩法帮助">?</button>
+      </header>
+      <section id="surface" aria-label="笔画消消乐游戏">
+        <div id="hud">
+          <button data-go="levels" id="level" aria-label="选择关卡"></button>
+          <div id="pairs">
+            <span>已配对 <b id="total">0 / 6</b></span>
+            <div id="track" aria-hidden="true"></div>
+          </div>
+          <div id="points"><span id="star"></span><b id="score">0</b>分</div>
+        </div>
+        <div id="guide" role="status" aria-live="polite"></div>
+        <div id="board" aria-label="配对区" role="group"></div>
+      </section>
+      <nav aria-label="游戏工具">
+        <button class="pill sun" data-go="hint">提示</button
+        ><button class="pill blue" data-go="shuffle">洗牌</button
+        ><button class="pill berry" data-go="learn">笔画本</button>
+      </nav>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <dialog id="sheet" aria-labelledby="caption"></dialog>
+    <div id="burst" aria-hidden="true"></div>
+    <audio id="effect" preload="none" playsinline></audio><audio id="voice" preload="none" playsinline></audio
+    ><noscript>请用支持 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

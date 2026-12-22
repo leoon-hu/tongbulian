@@ -21,6 +21,7 @@ import { BOSS_MODES, bestKey, resolveBoss, type BossMode, type LocalBossMode } f
 import type { TimedVariant } from '@/battle/timed'
 import { FATAL_ERRORS, useRoomStore } from '@/stores/room'
 import PageHeader from '@/components/ui/PageHeader.vue'
+import KpActivities from '@/components/play/KpActivities.vue'
 import RubyText from '@/components/ui/RubyText.vue'
 import BigButton from '@/components/ui/BigButton.vue'
 import ConfigSheet from '@/components/battle/ConfigSheet.vue'
@@ -368,6 +369,8 @@ function startBoss(): void {
       </p>
     </div>
 
+    <!-- 这个知识点的学习活动（P3）：在「开始」下面，不挡它 -->
+    <KpActivities :kp-id="kpId" />
 
     <ConfigSheet v-if="config" v-model:skin="skin" :format="format" @close="config = false" @rename="(w) => (asking = w)" />
     <NameSheet

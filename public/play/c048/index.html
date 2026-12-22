@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c048" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fff6e2" />
+    <meta name="description" content="小学生对联工坊，选下联、拼下联、自由写对联，制作自己的对联画。" />
+    <title>小学语文 · 对联工坊</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css?v=10ebadf0" />
+    <script defer src="game.js?v=75a0f387"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg aria-hidden="true" class="pattern" width="0" height="0">
+      <defs>
+        <g id="cloud" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path
+            d="M-34 96h116c60 0 42-55 12-43-13 6-6 23 5 16M-30 111h124c68 0 64-92 9-76-30 8-26 52 0 49 25-3 23-36 2-40"
+          />
+          <path
+            d="M39 95q-1-46 39-43 19-55 71-27 36-39 81-8 62-12 58 37c47-11 38 43 13 41H183c-38 0-29-56 2-45 22 7 6 37-4 18"
+          />
+          <path
+            d="M50 95q0-34 27-33M146 35q34-38 77-7c39-14 84 35 30 51-37 11-42-45-7-39 26 5 11 40-6 23M225 39q-47-37-71 7M261 93h-78c-41-6-12-83 25-42M281 72c24-14 29 14 9 14h-23"
+          />
+        </g>
+      </defs>
+    </svg>
+    <div id="ornaments" aria-hidden="true">
+      <svg viewBox="0 0 325 130"><use href="#cloud" /></svg
+      ><svg viewBox="0 0 325 130"><use href="#cloud" /></svg
+      ><svg viewBox="0 0 325 130"><use href="#cloud" /></svg
+      ><svg viewBox="0 0 325 130"><use href="#cloud" /></svg>
+    </div>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <svg class="lamp" aria-hidden="true" viewBox="0 0 60 76">
+            <defs>
+              <radialGradient id="carmine" cx=".4" cy=".35">
+                <stop stop-color="#ff7044" />
+                <stop offset=".65" stop-color="#ef4424" />
+                <stop offset="1" stop-color="#bd281a" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M32 2v11M28 51v17m4-17v22m4-22v17"
+              stroke="#c2341f"
+              stroke-width="2.7"
+              stroke-linecap="round"
+            />
+            <path
+              d="M20 16V9H44v7M20 45v8H44V45"
+              fill="#edab48"
+              stroke="#a13e1b"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <rect x="5" y="13" width="54" height="36" rx="18" fill="url(#carmine)" />
+            <path
+              d="M25 13c-13 9-14 25 0 36m15-36c14 9 13 26 0 36"
+              fill="none"
+              stroke="#f49a56"
+              stroke-width="2"
+            />
+            <path d="M32 20Q34 29 41 31 34 33 32 42 30 33 23 31 30 29 32 20" fill="#ffe09a" />
+            <circle cx="32" cy="58" r="4" fill="#f3b84c" />
+          </svg>
+          <h1>对联工坊</h1>
+          <span>小学</span>
+        </div>
+        <nav aria-label="工坊玩法">
+          <button data-icon="book" aria-pressed="true">选下联</button
+          ><button data-icon="blocks">拼下联</button><button data-icon="brush">自己写</button>
+        </nav>
+        <div class="topActions">
+          <button id="collection" data-icon="album">作品集</button
+          ><button id="volume" aria-label="关闭音效"></button>
+        </div>
+      </header>
+      <main>
+        <div class="scene">
+          <picture
+            ><source media="(max-width:560px)" srcset="img/garden820.webp" />
+            <img
+              src="img/garden1200.webp"
+              width="1200"
+              height="960"
+              fetchpriority="high"
+              alt="梅花盛开的庭院中，小白兔正在桌前挥毫" /></picture
+          ><canvas width="1400" height="1120" id="paper" role="img" aria-label="对联"></canvas>
+          <div id="touchboard"></div>
+        </div>
+        <section id="panel">
+          <div id="game">
+            <div id="progress">
+              <label class="level" data-icon="down"
+                ><select id="levels" aria-label="选择对联字数">
+                  <option value="0">三言</option>
+                  <option value="1">五言</option>
+                  <option value="2">七言</option>
+                </select></label
+              ><button hidden id="exitReview" class="level" data-icon="undo">退出回练</button>
+              <div id="track"><span></span></div>
+              <span id="step"></span>
+            </div>
+            <div class="work">
+              <div id="title" aria-live="polite"></div>
+              <div id="options"></div>
+              <div id="feedback" role="status" hidden></div>
+              <div class="actionrow">
+                <button id="assist" class="light"></button><button id="confirm" class="primary"></button>
+              </div>
+            </div>
+          </div>
+          <div id="writing" hidden>
+            <div class="row split">
+              <h2>写一副自己的对联</h2>
+              <button id="inspire" class="text" data-icon="shuffle">找灵感</button>
+            </div>
+            <div id="fields">
+              <label><span>横批</span><input data-part="h" placeholder="四字横批" aria-label="横批" /></label
+              ><label
+                ><span>上联</span
+                ><input data-part="u" placeholder="写 3 至 7 个字" aria-label="上联" /></label
+              ><label
+                ><span>下联</span
+                ><input data-part="d" placeholder="与上联字数相同" aria-label="下联" /></label
+              ><label
+                ><span>署名</span><input data-part="by" placeholder="选填，最多 8 个字" aria-label="署名"
+              /></label>
+            </div>
+            <div id="checks" aria-live="polite"></div>
+            <div class="actionrow">
+              <button id="clear" data-icon="undo" class="light">清空</button
+              ><button id="saveOwn" class="primary" data-icon="album">保存作品</button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <div id="links">
+        <button id="learn" data-icon="lamp">对联小学堂</button
+        ><button id="misses" data-icon="note">错题本<b></b></button
+        ><button id="skip" data-icon="shuffle">换一题</button>
+      </div>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="veil" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+        <div class="bar row split">
+          <button id="back" data-icon="back" aria-label="返回"></button>
+          <h2 id="heading"></h2>
+          <button id="close" data-icon="close" aria-label="关闭"></button>
+        </div>
+        <div id="content"></div>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

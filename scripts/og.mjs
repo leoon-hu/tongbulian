@@ -1,6 +1,6 @@
 /**
  * 分享图 public/og.png（1200×630，index.html 与静态页的 og:image / twitter:image）：用无头 Chrome（CDP）把一张
- * 内联 HTML 截成图。文案里的学科与知识点数取自 src/seo/site.ts 的 homeMeta()，加了年级 / 学科后重跑 `npm run og`。
+ * 内联 HTML 截成图。文案里的学科与知识点数取自 src/seo/site.ts 的 homeMeta()、活动数取自学习活动表，加了年级 / 学科 / 活动后重跑 `npm run og`。
  * 环境变量 CHROME 可指定浏览器路径。
  */
 import { spawn } from 'node:child_process'
@@ -21,9 +21,11 @@ const server = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
 })
 let meta
+let activities
 try {
   const runner = createServerModuleRunner(server.environments.ssr)
   meta = (await runner.import('/src/seo/site.ts')).homeMeta()
+  activities = (await runner.import('/src/content/play/index.ts')).activityCounts().all
 } finally {
   await server.close()
 }
@@ -64,6 +66,7 @@ const html = `<!doctype html>
       <li>打机器人 · 两人一台 · 扫码多设备组队</li>
       <li>人教版小学${meta.subjects}</li>
       <li>${meta.kpCount} 个课本知识点，汉字标拼音、自动朗读</li>
+      <li>${activities} 个动手玩的学习小活动，点开就能玩</li>
       <li>免费、无广告、不用注册</li>
     </ul>
   </div>

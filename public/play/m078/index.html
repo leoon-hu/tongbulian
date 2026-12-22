@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m078" data-subject="math" data-paper>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>数学史长廊 · 从古巴比伦到计算机时代</title>
+    <meta name="theme-color" content="#fbf8f0" />
+    <meta
+      name="description"
+      content="沿十二站时间轴，听数学史故事，试试割圆术、走七桥、给地图涂色，集齐数学印章。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="gallery.css?v=eb72a899f6" />
+    <script src="gallery.js?v=c598de2686" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="paper" aria-hidden="true"></div>
+    <main>
+      <header>
+        <div class="logo"><span id="mark"></span><strong>数学史长廊</strong></div>
+        <nav aria-label="游览方式">
+          <button data-nav="gallery" aria-current="page" data-icon="museum">时光长廊</button
+          ><button data-nav="lab" data-icon="compass">动手实验</button
+          ><button data-nav="quiz" data-icon="quiz">知识挑战</button>
+        </nav>
+        <div class="personal">
+          <button data-nav="book" id="stamps" data-icon="stamp">集章册 <b>0/12</b></button
+          ><button data-act="sound" id="sound"></button>
+        </div>
+      </header>
+      <div id="hero" aria-label="当前展览"></div>
+      <section class="timeline">
+        <div class="railhead">
+          <h2><span data-icon="history"></span>历史时间轴</h2>
+          <div class="goldline" aria-hidden="true"></div>
+          <button data-act="catalog" data-icon="grid">全部站点</button>
+        </div>
+        <div id="track" role="group" aria-label="选择历史站点"></div>
+      </section>
+    </main>
+    <div id="scrim" hidden>
+      <section
+        id="modal"
+        role="dialog"
+        aria-labelledby="dialogTitle"
+        aria-modal="true"
+        tabindex="-1"
+      ></section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <div id="live" class="sr" aria-live="polite"></div>
+  </body>
+</html>

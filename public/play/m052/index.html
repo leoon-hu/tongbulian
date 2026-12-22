@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m052" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#cdf4ea" />
+    <meta
+      name="description"
+      content="在森林小火车站安排动物乘客，练习排队次序、前后位置、间隔和总数。40 关数学小游戏和自由排队。"
+    />
+    <title>排队小管家 · 森林火车站</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="rail.css?v=8083e5ee15" />
+    <script src="rail.js?v=c5db540c26" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="hills" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <main>
+      <header>
+        <h1><span id="logo"></span><span>排队</span><b>小管家</b></h1>
+        <div id="tools">
+          <button data-act="map" id="stars" title="我的星星和关卡"></button
+          ><button data-act="sound" id="sound"></button
+          ><button data-act="help" id="help" aria-label="玩法说明" title="玩法说明"></button>
+        </div>
+      </header>
+      <nav id="modes" aria-label="切换玩法"></nav>
+      <section id="ticket" aria-label="森林火车站">
+        <div id="question"></div>
+        <div id="stage">
+          <img alt="" id="station" fetchpriority="high" draggable="false" />
+          <div id="signs"></div>
+          <div id="platform"></div>
+        </div>
+        <div id="panel"></div>
+      </section>
+    </main>
+    <div id="notice" role="status" hidden></div>
+    <div class="sr" aria-live="polite" id="live"></div>
+    <div id="shade" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dtitle" tabindex="-1"></section>
+    </div>
+  </body>
+</html>

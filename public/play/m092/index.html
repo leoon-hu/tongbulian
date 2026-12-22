@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m092" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffcf8c" />
+    <title>数字餐厅 · 小小店长</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/page.css?v=77da2e0c16e3" />
+    <script defer src="./assets/game.js?v=b5d63fde0d9c"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="cafe">
+        <picture class="scene"
+          ><source media="(max-width:740px)" srcset="./art/corner.webp" />
+          <img src="./art/cafe.webp" alt="" fetchpriority="high"
+        /></picture>
+        <div class="awning" aria-hidden="true"></div>
+        <header>
+          <div class="tools left">
+            <button data-go="book" id="book" class="tool" aria-label="选关"></button
+            ><button data-go="points" id="score" aria-label="我的星星"></button>
+          </div>
+          <h1>
+            <img alt="数字餐厅" src="./art/title.webp" id="logo" fetchpriority="high" /><img
+              src="./art/hat.webp"
+              alt=""
+              id="cap"
+            />
+          </h1>
+          <div class="tools right">
+            <button class="tool" id="help" data-go="help" aria-label="怎么玩">?</button
+            ><button class="tool" id="sound" data-go="sound" aria-label="声音开关"></button>
+          </div>
+        </header>
+        <nav id="modes" aria-label="选择玩法"></nav>
+        <section id="guest" aria-label="顾客点餐">
+          <button id="customer" data-go="listen" aria-label="听顾客点餐"></button>
+          <div id="ticket">
+            <div class="top">
+              <b id="owner"></b><span id="number"></span
+              ><button id="listen" data-go="listen" aria-label="听订单"></button>
+            </div>
+            <div id="order"></div>
+          </div>
+        </section>
+      </div>
+      <main>
+        <div id="station">
+          <section id="plate" aria-label="操作区"></section>
+          <div id="prompt" aria-live="polite"></div>
+          <div id="options"></div>
+          <div id="controls">
+            <button data-go="undo" id="undo" class="control"></button
+            ><button data-go="hint" id="hint" class="control"></button
+            ><button data-go="serve" id="serve" class="control red"></button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div id="overlay" hidden>
+      <section id="dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="title"></section>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <div id="party" aria-hidden="true"></div>
+    <noscript>请用支持 JavaScript 的浏览器打开数字餐厅。</noscript>
+  </body>
+</html>

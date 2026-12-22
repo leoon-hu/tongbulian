@@ -8,10 +8,12 @@ export const useProgressStore = defineStore('progress', () => {
   const persisted = loadState()
   const completed = ref<Record<string, boolean>>(persisted.progress.completed)
   const rounds = ref<Record<string, RoundState>>(persisted.progress.rounds)
+  /** 打开过的学习活动（需求 P12） */
+  const played = ref<Record<string, boolean>>(persisted.progress.played)
 
   watch(
-    [completed, rounds],
-    () => saveState({ progress: { completed: completed.value, rounds: rounds.value } }),
+    [completed, rounds, played],
+    () => saveState({ progress: { completed: completed.value, rounds: rounds.value, played: played.value } }),
     { deep: true },
   )
 
@@ -81,9 +83,19 @@ export const useProgressStore = defineStore('progress', () => {
     markCompleted(kpId)
   }
 
+  function isPlayed(activityId: string): boolean {
+    return played.value[activityId] === true
+  }
+
+  /** 打开了一个学习活动：只记「打开过」，不看玩得怎么样，不影响知识点的完成 */
+  function markPlayed(activityId: string): void {
+    if (!played.value[activityId]) played.value[activityId] = true
+  }
+
   return {
     completed,
     rounds,
+    played,
     isCompleted,
     markCompleted,
     toggleCompleted,
@@ -95,5 +107,7 @@ export const useProgressStore = defineStore('progress', () => {
     startRound,
     answer,
     finishRound,
+    isPlayed,
+    markPlayed,
   }
 })

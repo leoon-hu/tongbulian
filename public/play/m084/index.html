@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m084" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#b8f2ed" />
+    <meta
+      name="description"
+      content="跟着小猫店员逛超市，照单选货、计算总价、练习找零。支持整元、元角和元角分。"
+    />
+    <title>数学小超市</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/071fe30dea06.css" />
+    <script defer src="./assets/381c1c8df29e.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="sky"
+      ><source media="(max-aspect-ratio:3/4)" srcset="./images/portrait.webp" />
+      <source media="(max-width:950px)" srcset="./images/small.webp" />
+      <img src="./images/wide.webp" fetchpriority="high" alt=""
+    /></picture>
+    <main>
+      <header>
+        <h1><img src="./images/sign.webp" alt="数学小超市" fetchpriority="high" /></h1>
+        <div class="pocket">
+          <button class="round earned" data-act="history" aria-label="星星和小票"></button
+          ><button class="round" data-act="sound" aria-label="声音"></button
+          ><button class="round" data-act="help" aria-label="怎么玩">?</button>
+        </div>
+      </header>
+      <nav aria-label="购物玩法和难度"></nav>
+      <div id="game">
+        <section class="mission" aria-label="购物任务"></section>
+        <section class="market" aria-label="商品货架">
+          <div class="valance" aria-hidden="true"></div>
+          <div id="aisles"></div>
+          <div id="goods"></div>
+        </section>
+        <section id="cart" aria-label="购物车"></section>
+      </div>
+    </main>
+    <div id="veil" hidden>
+      <article aria-modal="true" role="dialog" tabindex="-1" aria-labelledby="title"></article>
+    </div>
+    <output role="status"></output><audio id="voice" preload="none"></audio
+    ><audio id="sound" preload="none"></audio>
+  </body>
+</html>

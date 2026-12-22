@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m068" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#198ddf" />
+    <meta
+      name="description"
+      content="跟小虎队长去数学闯关岛！一至六年级数学题，听题、收集星星、复习错题，六关寻宝。"
+    />
+    <title>数学闯关岛 · 小学数学答题游戏</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/8139bce848ad.css" />
+    <script defer src="./assets/8751b3dac08e.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="ocean"
+      ><source media="(max-aspect-ratio: 9/10)" srcset="./art/ab4e055c8613.webp" />
+      <img src="./art/e306310742a6.webp" fetchpriority="high" alt=""
+    /></picture>
+    <div id="game">
+      <header>
+        <button id="grade" class="tool"></button>
+        <div class="actions">
+          <button id="map" class="tool"><i data-i="map"></i>闯关地图</button
+          ><button id="sound" class="tool" aria-label="音效"></button>
+        </div>
+      </header>
+      <main>
+        <h1>
+          <img width="855" height="290" src="./art/63e36f03490b.webp" alt="数学闯关岛" fetchpriority="high" />
+        </h1>
+        <div class="stage">
+          <div class="actor tiger">
+            <picture
+              ><source media="(max-width: 900px)" srcset="./art/0c4fc5dd2022.webp" />
+              <img alt="小虎队长" width="630" height="710" src="./art/dd4d2427cd99.webp"
+            /></picture>
+          </div>
+          <button class="actor treasure" id="vault" aria-label="我的宝藏">
+            <picture
+              ><source media="(max-width: 900px)" srcset="./art/4d617034b84a.webp" />
+              <img alt="" width="430" height="456" src="./art/3facdc93d84e.webp" /></picture
+            ><i></i><i></i><i></i><span id="stash"></span>
+          </button>
+          <section class="board" aria-label="闯关答题">
+            <div id="ribbon"></div>
+            <div class="pin left"></div>
+            <div class="pin right"></div>
+            <div id="panel"></div>
+            <div id="bottom"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div id="shade" hidden>
+      <section role="dialog" aria-modal="true" id="modal" aria-labelledby="caption" tabindex="-1"></section>
+    </div>
+    <div id="notice" hidden role="status"></div>
+    <div id="stars" aria-hidden="true"></div>
+  </body>
+</html>

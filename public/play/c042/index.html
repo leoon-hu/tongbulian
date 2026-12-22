@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c042">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#53301e" />
+    <meta name="author" content="play" />
+    <title>拾光日记 · 写下今天</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./art/book.webp" as="image" media="(min-width:801px)" />
+    <link rel="preload" href="./art/page.webp" as="image" media="(max-width:800px)" />
+    <link rel="stylesheet" href="./assets/style.css?v=661e107a50" />
+    <script src="./assets/main.js?v=f090443b81" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="desk">
+      <header>
+        <button class="brand" data-act="today" aria-label="拾光日记，回到今天">
+          <svg viewBox="0 0 44 44" width="37" height="37" fill="#fff4d5">
+            <path
+              d="M4 41c4-9 13-23 28-32C22 17 16 24 11 31q11-2 17-8l-6 .2 9-3.5q4-4 9-17Q25 3 18 10l-2 7-.6-4Q9 21 9 29L2 40Z"
+            /></svg
+          ><img src="./art/logo.webp" alt="拾光日记" />
+        </button>
+        <nav aria-label="日记工具">
+          <button data-act="index"><i data-icon="book"></i>日记目录</button
+          ><button data-act="backup" title="导入和导出"><i data-icon="download"></i><span>备份</span></button
+          ><button data-act="sound" aria-label="音效" id="sound"></button
+          ><button data-act="settings" aria-label="设置" title="设置"><i data-icon="gear"></i></button>
+        </nav>
+      </header>
+      <main id="book" aria-label="日记本">
+        <div class="leaf left">
+          <div class="monthbar">
+            <button data-act="month" data-val="-1" aria-label="上个月"><i data-icon="left"></i></button
+            ><button id="month" data-act="date"></button
+            ><button data-act="month" data-val="1" aria-label="下个月"><i data-icon="right"></i></button>
+          </div>
+          <div class="week" aria-hidden="true">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span
+            ><span>六</span>
+          </div>
+          <div id="grid" aria-label="选择日记日期"></div>
+          <div class="printslot">
+            <button id="polaroid" data-act="picture" aria-label="更换照片或查看大图">
+              <img id="scenery" alt="" draggable="false" /><span id="caption"></span>
+            </button>
+          </div>
+        </div>
+        <div class="leaf right">
+          <div class="topline">
+            <button id="date" data-act="date" aria-label="切换日期"></button>
+            <div class="choice">
+              <button id="weather" data-act="weather"></button><button id="mood" data-act="mood"></button>
+            </div>
+          </div>
+          <div id="titleRow">
+            <input
+              id="title"
+              placeholder="给今天起个标题"
+              aria-label="日记标题"
+              maxlength="80"
+              autocomplete="off"
+            /><button id="stamp" data-act="stamp" title="换一枚贴纸" aria-label="选择贴纸"></button>
+          </div>
+          <div id="writing">
+            <textarea
+              id="text"
+              disabled
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              placeholder="今天，想记下点什么呢……"
+              aria-label="日记正文"
+            ></textarea>
+          </div>
+          <div class="status">
+            <span id="count">0 字</span
+            ><span id="pages" hidden
+              ><button data-act="sheet" data-val="-1" aria-label="本篇上一页"><i data-icon="left"></i></button
+              ><span id="num"></span
+              ><button data-act="sheet" data-val="1" aria-label="本篇下一页">
+                <i data-icon="right"></i></button></span
+            ><span id="status" role="status"></span>
+          </div>
+          <div class="edittools" aria-label="书写工具">
+            <button data-act="ink" title="字体和墨色" aria-label="字体和墨色"><i data-icon="ink"></i></button
+            ><button data-act="picture" title="照片" aria-label="选择照片" id="picTool">
+              <i data-icon="photo"></i></button
+            ><button data-act="stamp" title="贴纸" aria-label="贴纸"><i data-icon="sticker"></i></button
+            ><button data-act="more" title="更多操作" aria-label="更多操作"><i data-icon="more"></i></button
+            ><button id="save" data-act="save"><i data-icon="pen"></i>保存日记</button>
+          </div>
+        </div>
+        <button class="ribbon" id="star" data-act="star" aria-label="收藏这篇日记" title="收藏这篇日记">
+          <i data-icon="star"></i>
+        </button>
+        <div id="turn" aria-hidden="true"></div>
+      </main>
+      <div id="paging">
+        <button data-act="day" data-val="-1"><i data-icon="left"></i>前一天</button><span></span
+        ><button class="mobile" data-act="calendar" id="calToggle"><i data-icon="cal"></i>月历</button
+        ><button data-act="today">今天</button><span></span
+        ><button data-act="day" data-val="1">后一天<i data-icon="right"></i></button>
+      </div>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <dialog id="modal" aria-labelledby="heading"></dialog>
+    <div id="snack" role="status"></div>
+    <input hidden type="file" id="chooseFile" accept="image/*" /><input
+      hidden
+      type="file"
+      id="importFile"
+      accept=".json,application/json"
+    />
+    <div id="print"></div>
+    <audio id="sfx" preload="none" playsinline></audio><noscript>请开启 JavaScript 使用拾光日记。</noscript>
+  </body>
+</html>

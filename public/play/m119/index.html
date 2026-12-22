@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m119" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#69c8ff" />
+    <title>小学生数字接龙</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/af5fae0ba26c.css" />
+    <script defer src="./assets/51d25ae9e60b.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="sky" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 9/10)" srcset="./images/1ae2fe742450.webp" />
+      <img alt="" src="./images/9543e304ee01.webp" fetchpriority="high"
+    /></picture>
+    <div id="game">
+      <header>
+        <nav aria-label="游戏导航">
+          <div id="left"></div>
+          <div id="right"></div>
+        </nav>
+        <h1>
+          <img
+            alt="数字接龙"
+            width="850"
+            height="267"
+            src="./images/81172679edd7.webp"
+            fetchpriority="high"
+          />
+        </h1>
+      </header>
+      <main>
+        <section class="scroll" aria-label="游戏规则与进度">
+          <div id="level"></div>
+          <button id="rule" data-act="listen"></button>
+          <div id="stats"></div>
+        </section>
+        <section id="play" aria-label="数字接龙">
+          <div id="host">
+            <img
+              width="550"
+              height="527"
+              src="./images/71b5fc3f9b8c.webp"
+              alt="小青龙"
+              fetchpriority="high"
+            />
+          </div>
+          <div id="speech" role="status"></div>
+          <div id="row" aria-live="polite"></div>
+        </section>
+        <div id="choices" role="group" aria-label="选出要接的数字"></div>
+        <div id="tools"></div>
+      </main>
+    </div>
+    <div id="layer" hidden>
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="caption"></section>
+    </div>
+    <div id="tip" role="status"></div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio
+    ><noscript>请用支持 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

@@ -5,13 +5,17 @@ import { allCourses, liveCourses as catalogCourses } from '@/engine/catalog'
 import { REPO_URL, SISTER_SITES } from '@/engine/sites'
 import { translate } from '@/engine/i18n'
 import { SKINS } from '@/battle/skins'
+import { ACTIVITIES } from '@/content/play/activities'
 import {
   SAMPLES_PER_TIER,
+  PLAY_DIR,
   applyHome,
   coursePath,
+  hasPlayPage,
   homeMeta,
   kpPath,
   liveCourses,
+  playPagePath,
   questionText,
   robotsTxt,
   sampleQuestions,
@@ -51,7 +55,7 @@ describe('SEO 静态页', () => {
     expect(m.description.length).toBeLessThan(160)
   })
 
-  it('每个上线课程一张目录页、每个有生成器的知识点一张页；上线课程与目录一致', () => {
+  it('每个上线课程一张目录页、每个有生成器的知识点一张页，再加学习活动的总页与单页；上线课程与目录一致', () => {
     const courses = liveCourses()
     expect(courses.map((lc) => lc.course.id)).toEqual(catalogCourses().map((lc) => lc.course.id))
     expect(courses.map((lc) => lc.name)).toEqual(['一年级数学', '二年级数学', '三年级数学', '四年级数学', '五年级数学', '六年级数学', '一年级语文', '二年级语文', '三年级语文', '四年级语文', '五年级语文', '六年级语文', '三年级英语', '四年级英语', '五年级英语', '六年级英语', '一年级道德与法治', '二年级道德与法治', '三年级道德与法治', '四年级道德与法治', '五年级道德与法治', '六年级道德与法治'])
@@ -59,7 +63,7 @@ describe('SEO 静态页', () => {
       coursePath(lc.course),
       ...lc.course.knowledgePoints.filter((kp) => getGenerator(kp.id)).map((kp) => kpPath(lc.course, kp)),
     ])
-    expect(pages.map((p) => p.path)).toEqual([...expected, 'help/', NOT_FOUND_FILE])
+    expect(pages.map((p) => p.path)).toEqual([...expected, PLAY_DIR, ...ACTIVITIES.filter(hasPlayPage).map(playPagePath), 'help/', NOT_FOUND_FILE])
     // 只有 404 页不索引
     expect(pages.filter((p) => p.noindex).map((p) => p.path)).toEqual([NOT_FOUND_FILE])
     for (const p of pages) expect(p.file).toBe(p.path.endsWith('/') ? `${p.path}index.html` : p.path)

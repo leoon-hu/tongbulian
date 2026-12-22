@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c097" data-subject="chinese" data-paper data-masthead>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>五年级语文阅读短文训练 · 山水书院</title>
+    <meta name="theme-color" content="#f4eddd" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="reader.css" />
+    <link rel="stylesheet" href="5.css" />
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body class="g5">
+    <div id="page">
+      <header class="top">
+        <div class="topInner">
+          <div class="brand"><i data-i="book"></i><strong>五年级</strong><span>语文阅读训练</span></div>
+          <div class="topbtns">
+            <button data-a="library" id="toc"><i data-i="list"></i>选篇</button
+            ><button data-a="record" id="record"><i data-i="award"></i><span>进度</span></button
+            ><button data-a="sound" id="sound" aria-label="关闭音效"></button>
+          </div>
+        </div>
+      </header>
+      <main class="layout">
+        <section class="hero" aria-label="山水书院">
+          <div class="cover">
+            <img src="cover5.webp" alt="" width="1030" height="423" fetchpriority="high" draggable="false" />
+            <div class="logo">
+              <div class="ribbon">墨香精读</div>
+              <h1>山水<span>书院</span></h1>
+              <span class="seal">精读</span>
+            </div>
+          </div>
+          <div class="quick">
+            <div><strong>篇目</strong><span id="completed"></span></div>
+            <nav id="shortcuts"></nav>
+          </div>
+        </section>
+        <article class="reading box" id="read" aria-label="阅读短文">
+          <div class="articleHead">
+            <div class="meta"><span id="no"></span><span id="genre"></span><span id="size"></span></div>
+            <h2 id="article"></h2>
+          </div>
+          <div class="player">
+            <button data-a="play" id="play" aria-label="朗读短文"></button
+            ><input type="range" min="0" max="1000" value="0" id="seek" aria-label="朗读进度" /><span
+              id="time"
+            ></span
+            ><button id="speed" data-a="speed" aria-label="切换朗读速度"></button>
+          </div>
+          <div class="readerTools">
+            <button data-a="font" id="font">大字</button><button id="pinyin" data-a="pinyin">拼音</button
+            ><button data-a="sheet"><i data-i="print"></i>打印</button
+            ><button data-a="toquiz" class="toquiz">去答题<i data-i="arrow"></i></button>
+          </div>
+          <p id="hint"><i data-i="lamp"></i><span id="tip"></span></p>
+          <div id="body"></div>
+          <div class="endtools">
+            <button data-a="library"><i data-i="list"></i>换一篇</button
+            ><button data-a="toquiz" id="continue">开始答题<i data-i="arrow"></i></button>
+          </div>
+        </article>
+        <aside class="work" id="exercise" aria-label="阅读练习">
+          <section id="quiz" class="box">
+            <div class="quizHead">
+              <strong><i data-i="pen"></i>品读与思辨</strong><span id="status"></span>
+            </div>
+            <nav id="steps" aria-label="选择题号"></nav>
+            <div id="task" aria-live="polite"></div>
+          </section>
+          <section class="write box">
+            <button id="pen" aria-expanded="false" data-a="write">
+              <i data-i="edit"></i><span>读写随笔</span><small id="wstate"></small><i data-i="down"></i>
+            </button>
+            <div id="writing" hidden>
+              <h3 id="prompt"></h3>
+              <textarea
+                maxlength="500"
+                placeholder="在这里写下你的想法，也可以说给家人听。"
+                id="draft"
+                aria-label="我的练笔"
+              ></textarea>
+              <div class="draftFoot">
+                <small id="count"></small><button data-a="sample" id="see">看参考示例</button>
+              </div>
+              <div hidden id="sample"></div>
+            </div>
+          </section>
+        </aside>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="shade" hidden>
+      <section id="modal" role="dialog" aria-modal="true" aria-labelledby="cap" tabindex="-1"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="printArea"></div>
+    <audio id="audio" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio
+    ><noscript>请允许浏览器执行 JavaScript。</noscript>
+    <script src="5.js"></script>
+    <script src="reader.js"></script>
+  </body>
+</html>

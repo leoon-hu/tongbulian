@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c037" data-subject="chinese">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fbecd1" />
+    <meta
+      name="description"
+      content="从李白的月夜出发，穿越唐宋元明清。看画补诗句，听古诗，集齐二十四枚诗印。"
+    />
+    <title>诗词穿越之旅</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./art/99c8abdf4195.webp" fetchpriority="high" />
+    <link rel="preload" as="image" media="(orientation:portrait)" href="./art/720681cda9b1.webp" />
+    <link rel="preload" as="image" media="(orientation:landscape)" href="./art/46e6cfd1b8c2.webp" />
+    <link href="./assets/df2d0bae869b.css" rel="stylesheet" />
+    <script defer src="./assets/5a90ceedfbbe.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="land" aria-hidden="true"
+      ><source media="(orientation:portrait)" srcset="./art/720681cda9b1.webp" />
+      <img src="./art/46e6cfd1b8c2.webp" alt="" draggable="false"
+    /></picture>
+    <div id="page">
+      <header>
+        <button id="map" class="tool" data-act="map" aria-label="穿越地图">
+          <i data-i="map"></i><span>地图</span>
+        </button>
+        <h1>
+          <img
+            alt="诗词穿越之旅"
+            width="690"
+            height="108"
+            src="./art/99c8abdf4195.webp"
+            fetchpriority="high"
+            draggable="false"
+          /><span>闯关</span>
+        </h1>
+        <div class="controls">
+          <button class="tool" id="sound" data-act="sound" aria-label="关闭音效"></button
+          ><button class="tool" id="help" data-act="help" aria-label="玩法说明"><i data-i="help"></i></button>
+        </div>
+      </header>
+      <main id="paper">
+        <div class="topline">
+          <i data-i="cloud"></i>
+          <h2 id="title"></h2>
+          <i data-i="cloud"></i>
+        </div>
+        <figure>
+          <button id="scene" aria-label="看大图" data-act="zoom">
+            <img id="painting" alt="" fetchpriority="high" draggable="false" /><span id="era"></span
+            ><i data-i="expand"></i>
+          </button>
+        </figure>
+        <div id="adventure">
+          <p id="story" role="status" aria-live="polite"></p>
+          <section id="quiz" aria-label="游戏答题区">
+            <h3 id="question"></h3>
+            <div id="answers"></div>
+          </section>
+        </div>
+        <nav>
+          <button id="hint" data-act="hint"><i data-i="hint"></i>锦囊提示</button
+          ><button id="listen" data-act="read"><i data-i="music"></i><span>听古诗</span></button
+          ><button id="stamps" data-act="stamps">
+            <i data-i="stamp"></i><span>诗印</span><span id="score"></span>
+          </button>
+        </nav>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="overlay" hidden>
+      <section
+        id="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialogTitle"
+        tabindex="-1"
+      ></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="audio" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio
+    ><noscript>请在支持 JavaScript 的浏览器中打开游戏。</noscript>
+  </body>
+</html>

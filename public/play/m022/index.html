@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m022" data-subject="math" data-masthead>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#e4f8ff" />
+    <title>分铅笔 · 小学数学平均分游戏</title>
+    <meta
+      name="description"
+      content="拖动铅笔，分给每位小朋友一样多。18 道平均分和有余数的除法互动练习，也能自由出题。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/main.css?v=96672cc5c1" />
+    <script defer src="./assets/main.js?v=6f9d09a9d0"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="background" aria-hidden="true"></div>
+    <header>
+      <div class="bar">
+        <h1>
+          <svg width="50" height="50" viewBox="0 0 56 56" aria-hidden="true">
+            <g transform="rotate(40 28 28)" stroke="#814d20" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M19 10V4c0-5 19-5 19 0v6" fill="#ff7967" />
+              <path d="M19 11h19v26L28.5 54 19 37z" fill="#ffd296" />
+              <path d="M19 11h19v26l-5-3-4.5 3-5-3-4.5 3z" fill="#f9a221" />
+              <path d="M20 12h3.5v21L20 35" fill="#fff18b" stroke="none" />
+              <path d="M23.5 13h9.8v21l-4.8 3-5-3z" fill="#ffd335" stroke="none" />
+              <rect x="18" y="8" width="21" height="6.5" rx="2" fill="#5bccca" />
+              <path d="m25 48 3.5 6 3.5-6q-3.5-1.5-7 0Z" fill="#263957" />
+              <path d="M24 3.7h2" stroke="white" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+            <path d="M10 3c-1 5-2 6-7 7 5 1 6 2 7 7 1-5 2-6 7-7-5-1-6-2-7-7" fill="#ffb000" />
+            <path d="M45 32q-1 6-6 7 5 1 6 7 1-6 6-7-5-1-6-7" fill="#11b298" /></svg
+          >分铅笔
+        </h1>
+        <nav id="modes" aria-label="练习模式"></nav>
+        <div id="tools"></div>
+      </div>
+    </header>
+    <main>
+      <section class="mission" aria-label="本题任务">
+        <div id="chooser"></div>
+        <h2 id="question"></h2>
+        <p id="prompt"></p>
+      </section>
+      <section id="players" class="players" aria-label="小朋友的笔盒"></section>
+      <section class="supply" aria-label="待分铅笔">
+        <div class="trayHead">
+          <h3>待分铅笔 <span id="left"></span></h3>
+          <span class="gesture" id="gesture"></span>
+          <div id="batch"></div>
+        </div>
+        <div id="tray"></div>
+        <div id="actions"></div>
+      </section>
+      <div class="sr" id="announce" role="status"></div>
+    </main>
+    <div id="notice" role="status" hidden></div>
+    <div id="layer" hidden></div>
+    <div id="flight" aria-hidden="true"></div>
+    <noscript>请用开启了 JavaScript 的浏览器打开分铅笔游戏。</noscript>
+  </body>
+</html>

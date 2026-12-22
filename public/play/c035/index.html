@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c035" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#97181a" />
+    <meta
+      name="description"
+      content="同步练 绕口令擂台，听示范、练发音、上台闯关，还能和同学轮流上场。"
+    />
+    <title>绕口令擂台</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" media="(max-width: 620px)" href="./art/mini.webp" />
+    <link rel="preload" as="image" media="(min-width: 621px)" href="./art/stage.webp" />
+    <link rel="stylesheet" href="./assets/style.css?v=28ca652138" />
+    <script defer src="./assets/reader.js?v=f27fd2f6d1"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="stage">
+      <header>
+        <picture
+          ><source media="(max-width: 620px)" srcset="./art/mini.webp" />
+          <img
+            src="./art/stage.webp"
+            width="1440"
+            height="480"
+            alt="绕口令擂台，熊猫和小兔在舞台上等你"
+            fetchpriority="high"
+            draggable="false"
+        /></picture>
+      </header>
+      <main id="app"></main>
+      <noscript>请启用 JavaScript 后开始挑战。</noscript>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="shade" hidden></div>
+    <div role="status" id="toast" hidden></div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio>
+  </body>
+</html>

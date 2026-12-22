@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m047" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#16628e" />
+    <meta name="description" content="小小工程师，按订单配齐齿轮、螺母和螺栓，完成六个车间的玩具生产任务。" />
+    <title>零件工厂 · 小学数学游戏</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/bd057046c3c9.css" />
+    <script defer src="./assets/b5723fb914a3.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="wall"
+      ><source media="(max-aspect-ratio: 1/1)" srcset="./art/6a41533f6a13.webp" />
+      <img alt="" fetchpriority="high" src="./art/aa2a2e25613a.webp"
+    /></picture>
+    <div id="factory">
+      <header>
+        <h1>
+          <img src="./art/98dec3fa41dd.webp" width="730" height="243" alt="零件工厂" fetchpriority="high" />
+        </h1>
+        <nav aria-label="工厂工具">
+          <button id="shops" class="tool"><i data-icon="shop"></i><span>换车间</span></button
+          ><button id="shelf" class="tool"><i data-icon="cup"></i><span>成品柜</span></button
+          ><button id="sound" class="tool" aria-label="音效"></button>
+        </nav>
+      </header>
+      <main>
+        <section class="order" aria-label="生产订单">
+          <div class="plate">
+            <picture class="bot"
+              ><source media="(max-width:720px)" srcset="./art/996b40d4f189.webp" />
+              <img alt="小工匠机器人" src="./art/1bd59f972d4a.webp" width="460" height="522"
+            /></picture>
+            <div class="orderHead">
+              <button id="topic"></button><button id="sequence" aria-label="查看本车间的订单"></button
+              ><button id="hear" aria-label="听订单"></button>
+            </div>
+            <div id="prompt" aria-live="polite"></div>
+            <button id="product" aria-label="查看本车间成品"></button>
+          </div>
+        </section>
+        <div class="production">
+          <div id="bins"></div>
+          <div class="belt" aria-hidden="true">
+            <div class="tread"></div>
+            <div class="rim"><div id="rollers"></div></div>
+          </div>
+        </div>
+        <div id="feedback" role="status"></div>
+        <div class="control">
+          <button class="tool" id="reset"><i data-icon="reset"></i>重置</button
+          ><button id="ship" class="go"><i data-icon="van"></i>检查出货</button
+          ><button class="tool" id="hint"><i data-icon="idea"></i>提示</button>
+        </div>
+      </main>
+    </div>
+    <div id="cover" hidden>
+      <section id="modal" role="dialog" aria-labelledby="caption" aria-modal="true" tabindex="-1"></section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <div id="confetti" aria-hidden="true"></div>
+  </body>
+</html>

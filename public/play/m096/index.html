@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m096" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#93e6dc" />
+    <title>数字连线 · 森林画画本</title>
+    <meta
+      name="description"
+      content="从第一颗数字点开始，连出星星、动物和漂亮的小花。24 张数字连线图，支持顺数、倒数、跳数、报数和练习纸。"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./art/woods.webp"
+      media="(max-width:1030px) and (orientation:portrait), (max-width:539px)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./art/garden.webp"
+      media="(min-width:1031px), (min-width:540px) and (orientation:landscape)"
+    />
+    <link rel="stylesheet" href="./assets/page.css?v=1f94f722aa41" />
+    <script defer src="./assets/game.js?v=c2cc19bbf2d5"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="garden"
+      ><source
+        media="(max-width:1030px) and (orientation:portrait), (max-width:539px)"
+        srcset="./art/woods.webp" />
+      <img src="./art/garden.webp" alt="" fetchpriority="high"
+    /></picture>
+    <div id="shell">
+      <header>
+        <h1>
+          <img src="./art/title.webp" alt="数字连线" /><span class="flight" aria-hidden="true"
+            ><svg width="109" height="56" viewBox="0 0 109 56">
+              <path
+                d="M4 28C20 48 58 39 56 19C54 4 34 7 38 24S73 50 95 15"
+                fill="none"
+                stroke="white"
+                stroke-linecap="round"
+                stroke-width="4"
+                stroke-dasharray="3 8"
+              />
+              <path
+                d="m95 3 4 7 8 1-6 6 1 8-7-4-8 4 2-8-6-6 8-1Z"
+                fill="#ffd33c"
+                stroke="white"
+                stroke-width="2"
+                stroke-linejoin="round"
+              /></svg
+          ></span>
+        </h1>
+        <nav>
+          <button data-go="levels" class="menu"><i data-icon="grid"></i>选关</button
+          ><button data-go="album" class="menu">
+            <i data-icon="star"></i>贴纸册<small id="badge" hidden></small></button
+          ><button data-go="sound" class="menu circle" id="sound" aria-label="声音开关"></button
+          ><button data-go="help" class="menu circle" aria-label="游戏玩法" title="游戏玩法">
+            <i data-icon="help"></i>
+          </button>
+        </nav>
+      </header>
+      <main>
+        <div id="buddy">
+          <img src="./art/panda.webp" alt="" id="mascot" fetchpriority="high" /><button
+            id="bubble"
+            data-go="say"
+            aria-label="听下一个数字"
+          >
+            <span class="seek"
+              ><span id="cue">请找到</span><b id="number">1</b
+              ><span id="ear"><i data-icon="sound"></i></span></span
+            ><span id="rule"></span>
+          </button>
+        </div>
+        <section id="paper" aria-label="连线画板">
+          <div class="binding" aria-hidden="true"></div>
+          <div class="score">
+            <button data-go="levels" id="levelTag">
+              <i data-icon="flag"></i><span id="level"></span><i data-icon="down"></i>
+            </button>
+            <div id="track" role="progressbar" aria-label="本关进度" aria-valuemin="0">
+              <div id="fill"></div>
+              <i data-icon="star"></i>
+            </div>
+            <span id="count"></span>
+          </div>
+          <div id="field">
+            <svg id="art" aria-hidden="true" viewBox="0 0 600 520"></svg
+            ><svg id="strings" aria-hidden="true" viewBox="0 0 600 520">
+              <path id="paint" />
+              <path id="ghost" />
+              <path id="guide" />
+            </svg>
+            <div id="spots" role="group" aria-label="数字点"></div>
+            <div id="sparkles" aria-hidden="true"></div>
+          </div>
+          <div id="toolbar">
+            <div id="colors" role="group" aria-label="选择画笔颜色"></div>
+            <div class="again">
+              <button data-go="undo" id="undo"><i data-icon="undo"></i>撤销</button
+              ><button data-go="reset" id="reset"><i data-icon="reset"></i>重来</button>
+            </div>
+          </div>
+          <div id="finish" hidden>
+            <button data-go="reset" class="light"><i data-icon="reset"></i>再玩</button
+            ><button data-go="save" class="light"><i data-icon="save"></i>保存</button
+            ><button data-go="next" class="primary" id="next"></button>
+          </div>
+        </section>
+        <section id="method" aria-label="连线玩法">
+          <div id="modes"></div>
+          <button class="yellow" data-go="hint" id="hint"><i data-icon="bulb"></i>提示一下</button>
+        </section>
+      </main>
+    </div>
+    <div id="shield" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+        <div class="bar">
+          <button data-go="return" class="round" aria-label="返回" id="return" hidden>
+            <i data-icon="left"></i>
+          </button>
+          <h2 id="heading"></h2>
+          <button data-go="close" class="round" id="close" aria-label="关闭"><i data-icon="x"></i></button>
+        </div>
+        <div id="inside"></div>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <div class="sr" aria-live="polite" id="readout"></div>
+  </body>
+</html>

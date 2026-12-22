@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m001" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#2eaff4" />
+    <meta
+      name="description"
+      content="小小运动员的倍数接力赛。顺着数、倒着数，找出下一个倍数，和小虎、兔兔、熊猫、狐狸一起完成24关挑战。"
+    />
+    <title>倍数接力 · 趣味数学运动会</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/4560524956ff.css" />
+    <script src="./assets/0488f23bf924.js" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="game" id="game">
+      <picture class="back" aria-hidden="true"
+        ><source media="(max-aspect-ratio: 1/1)" srcset="./images/067113e86111.webp" />
+        <img src="./images/f330fa1fbf37.webp" alt="" fetchpriority="high"
+      /></picture>
+      <header>
+        <button
+          class="bubble"
+          id="rules"
+          data-action="help"
+          aria-label="玩法说明"
+          title="玩法说明"
+          data-icon="help"
+        ></button>
+        <h1>
+          <img
+            src="./images/1007d1bd5117.webp"
+            width="762"
+            height="254"
+            alt="倍数接力"
+            fetchpriority="high"
+          />
+        </h1>
+        <button class="bubble" id="sound" data-action="mute"></button>
+      </header>
+      <div class="stats">
+        <button class="levels" id="levels" data-action="map" title="选择关卡" aria-label="选择关卡"></button>
+        <div class="steps" id="steps" role="img"></div>
+        <div class="streak" aria-label="连续答对"><i data-icon="fire"></i>连对<b id="combo">0</b></div>
+      </div>
+      <div id="field" aria-hidden="true">
+        <div class="pack" id="runners"></div>
+        <div id="passing"></div>
+        <div class="spark"></div>
+      </div>
+      <main class="panel" id="panel" aria-label="答题区">
+        <div class="prompt">
+          <button
+            class="speaker"
+            aria-label="朗读题目"
+            title="朗读题目"
+            data-action="read"
+            id="read"
+          ></button>
+          <div id="question" aria-live="polite"></div>
+          <button class="tip" data-action="hint" id="hint"><i data-icon="lamp"></i><span>提示</span></button>
+        </div>
+        <div id="chain" class="chain" aria-label="倍数数列"></div>
+        <div id="choices" class="choices" aria-label="选出下一个数"></div>
+      </main>
+    </div>
+    <div class="veil" aria-hidden="true" hidden>
+      <div class="dialog" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="heading">
+        <div id="inside"></div>
+      </div>
+    </div>
+    <div role="status" class="notice" hidden></div>
+    <noscript>请在浏览器中允许此页面运行 JavaScript。</noscript>
+  </body>
+</html>

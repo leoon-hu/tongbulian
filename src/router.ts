@@ -47,6 +47,9 @@ const router = createRouter({
     },
     // 帮助页（需求 F17）：学习内容 / 题目、对战玩法、规则、技巧、常见问题
     { path: '/help', name: 'help', component: () => import('@/views/HelpView.vue') },
+    // 学习活动（需求 §13）：活动乐园；活动页带着从哪来（?kp=，或 ?course=&sem=）
+    { path: '/play', name: 'play-park', component: () => import('@/views/PlayParkView.vue') },
+    { path: '/play/:id', name: 'play', component: () => import('@/views/PlayView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })

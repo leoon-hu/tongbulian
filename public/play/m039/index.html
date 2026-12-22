@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m039" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#80d1f7" />
+    <title>看身高图表</title>
+    <meta name="description" content="看身高墙、条形统计图和统计表，读出身高，比较身高差，亲手补全图表。" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/60bd5b40e131.css" />
+    <script defer src="./assets/ed2c5309b384.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="sky"
+      ><source media="(orientation:portrait)" srcset="./images/sky.webp" />
+      <img fetchpriority="high" src="./images/land.webp" alt=""
+    /></picture>
+    <main>
+      <header>
+        <button class="stars glass" data-act="record" aria-label="我的星星"></button>
+        <h1><img src="./images/sign.webp" alt="看身高图表" fetchpriority="high" /></h1>
+        <div class="tools">
+          <button class="glass" data-act="sound" aria-label="声音"></button
+          ><button class="glass" data-act="help" aria-label="怎么玩">?</button>
+        </div>
+      </header>
+      <nav aria-label="玩法"></nav>
+      <div id="classroom">
+        <section id="stage" aria-label="身高图表"></section>
+        <section id="desk" aria-label="练习区"><div id="quiz"></div></section>
+      </div>
+      <noscript>请开启浏览器的 JavaScript 来使用身高图表。</noscript>
+    </main>
+    <div id="veil" hidden>
+      <article tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="title"></article>
+    </div>
+    <output role="status"></output><audio id="voice" preload="none"></audio
+    ><audio id="fx" preload="none"></audio>
+  </body>
+</html>

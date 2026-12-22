@@ -19,6 +19,7 @@
 - **纯前端、不要账号**：进度只存在本机浏览器里，`dist/` 放到任何静态托管就能跑；只有对战的多设备模式需要一个小小的内存中继服务（仓库 `server/`）。
 - **开源、干净**：代码全部以 MIT 许可公开在这个仓库里，谁都能查、也能自己部署一套；免费、无广告、不用注册、不收集个人信息。首页底部和每张静态页页脚都写着这一句并链到仓库；「分享给朋友」一键调系统分享面板（微信里教用右上角菜单，电脑上复制一段话），对战结果页还能「分享战绩」。
 - **配老师讲的视频课**：知识点地图上每个知识点的完成状态旁边有「▶ 视频」，新窗口打开[国家中小学智慧教育平台](https://basic.smartedu.cn)上这一节的同步课，先听老师讲，再来练、来对战。平台上还没有这一节同步课的，先链到这一节的精品课或旧版教材里对应的课，用虚线框标出来（旧版教材的写「▶ 旧版」）；四至六年级数学和语文、五六年级英语、四至六年级道德与法治的下册照的就是平台上的旧版课本，视频就是旧版这一节的同步课。
+- **配套的学习活动**：另外有 235 个可以动手玩的小活动，按和课本的关系分三层——**配套活动** 132 个（认识人民币、分数比萨店、生字小岛、文言文学习馆……）挂在对应的单元和知识点上，地图、知识点设置页和做完一轮的结算页都能点进去，活动自己有年级开关的会直接切到正在学的那一册、那一课；**推荐活动** 74 个（成语、写作、奥数思维……）跟着年级推荐；其余 29 个（数独、魔方、猜谜语、专注倒计时，还有打地鼠、飞车赛这些口算游戏）单独放在首页的「活动乐园」。活动里的关卡都能直接玩，不用先过前一关，也不计时（只有两个模拟考试的可以由大人自己选时长）；打开过的活动封面角上有个小勾，不算进知识点的完成。活动的界面换成了和本站一样的配色、按钮和标题，全站的声音开关也管着它们；活动内容只有中文，不计入知识点的完成。
 - 界面中文 / 英文一键切换，题目、拼音、朗读都跟着切。
 
 **目前内容**：一年级数学 31 个知识点、二年级数学 33 个知识点、三年级数学 46 个知识点、四年级数学 54 个知识点、五年级数学 68 个知识点、六年级数学 60 个知识点、一年级语文 76 个知识点、二年级语文 71 个知识点、三年级语文 67 个知识点、四年级语文 69 个知识点、五年级语文 61 个知识点、六年级语文 64 个知识点、三年级英语 38 个知识点、四年级英语 38 个知识点、五年级英语 39 个知识点、六年级英语 22 个知识点、一年级道德与法治 32 个知识点、二年级道德与法治 32 个知识点、三年级道德与法治 25 个知识点、四年级道德与法治 24 个知识点、五年级道德与法治 25 个知识点、六年级道德与法治 21 个知识点全部可练可对战，单元、小节与题目内容按国家中小学智慧教育平台上的 2024–2027 年新版电子课本（四至六年级数学和语文、五六年级英语、四至六年级道德与法治的下册平台上还是旧版课本，照平台当前的版本；数学含「数学游戏」和带 ☆ 的综合与实践；语文每课一个知识点，外加每个单元的语文园地；英语每个单元三个知识点（六年级两个），外加每册的 Revision（旧版的五下是两个 Recycle、六下一个）；道德与法治每课一个知识点；清单见[知识点清单](#知识点清单)）。
@@ -53,6 +54,13 @@
 </p>
 <p align="center"><sub>练习：9 加几（数字键盘）· 认识几时、几时半（钟面 + 四选一）· 帮助与说明</sub></p>
 
+<p align="center">
+  <img src="screenshots/play-map.png" width="24%" alt="知识点地图：单元下面的配套活动、一册最后的整册活动，玩过的封面角上有小勾">
+  <img src="screenshots/play-money.png" width="24%" alt="学习活动：认识人民币，付正好的钱">
+  <img src="screenshots/play-park.png" width="24%" alt="活动乐园：数独、数织、魔方这些和课本没有固定对应的活动">
+</p>
+<p align="center"><sub>学习活动：地图里每个单元的配套活动 · 认识人民币（付正好的钱）· 活动乐园</sub></p>
+
 ## 快速开始
 
 ```bash
@@ -75,6 +83,8 @@ npm run seo            # 按目录重新生成搜索引擎用的静态页与 ind
 npm run og             # 用无头 Chrome 重新渲染分享图 public/og.png（加了年级 / 学科之后）
 npm run promo          # 重新渲染首页宣传片 src/assets/promo/（加了年级 / 学科、改了游戏之后；要 Chrome、ffmpeg、edge-tts 并联网，字幕用 macOS 的圆体）
 npm run videos         # 从国家中小学智慧教育平台的公开数据重新生成知识点 → 课程视频的对照表 src/content/videos.ts（这一节的同步课；没有的标成替代视频：精品课或旧版教材里对应的课；要联网）
+npm run play           # 从原始活动包重新整理学习活动到 public/play/（原始包不在仓库里，用 PLAY_SRC 指定）；只改了 scripts/play/ 里的公共样式和声音桥接就加 -- --shell，不需要原始包
+npm run play:check     # npm run dev 之后：无头 Chrome 把每个活动打开一遍（报错、缺文件、横向撑出去、切年级切到了没有）；加 -- --grades 把各年级都切一遍，--size 390x844 换屏幕，--shots <目录> 截图
 npm run screenshots    # npm run dev 之后：无头 Chrome 模拟 iPhone / iPad 截 README 用的预览图到 screenshots/（安装对话框用的两张同时复制到 public/screenshots/）
 npm run battle:survey  # npm run dev 之后：每种「题干 × 作答方式」在 iPhone / iPad 横屏各截一张并拼图，肉眼核对对战排版；加 -- practice 查练习页
 npm run game:survey    # npm run dev 之后：每种游戏在几个比分 / 倒数 / 胜利 / 手机紧凑版各截一帧并拼图
@@ -520,7 +530,7 @@ npm run voice:check    # 语音联调：自己起中继（8788）与 dev 服务�
 
 - **缓存与更新**：已注册 Service Worker（vite-plugin-pwa，`registerType: 'autoUpdate'`），预缓存只有页面外壳（代码、字体、图标，约 8.7 MB）；朗读片段不预先下载——练习页进来时只取这一轮要读的，读到哪条取哪条，取过的存进另一个缓存、再读就不用联网（文件名是内容哈希，页面打开后会把缓存里已经不用的旧片段清掉）。**不保证离线使用**：用过的内容断网时多半还能读，没用过的片段断网时退回浏览器 TTS。首页页脚最上面的版本卡片显示当前版本（构建时刻），点「检查更新」会和服务器上的 `version.json`（构建时一起生成）比对，有新版本就下载并自动刷新，没更新成功还能「重新安装」（清掉缓存重新下载，学习记录不丢）；重新部署后开着的页面回到前台会自己换新版本（在对战里就等退出竞技场再换）。自己部署时**必须是 HTTPS**（局域网 http 地址不行，Service Worker 不会注册）。
 - **安装提示**：没从主屏幕打开时，首页顶上有一条「安装 同步练-对战版」提示（给家长看的，不出声、不遮按钮）：Android / 电脑 Chrome、Edge 点「安装」直接弹系统安装框；iPhone / iPad 点「怎么做」看步骤（Safari 分享 → 添加到主屏幕）；微信 / QQ 里教先在浏览器打开。关掉 3 天后再提示，装好了不再出现；电脑上只在能一键安装时提示。逻辑在 `src/engine/install.ts`（可单测）+ `src/stores/install.ts`，画在 `components/ui/InstallBar.vue`。
-- **搜索引擎**：应用是 hash 路由，搜索引擎只看得到根地址，所以构建前 `scripts/seo.mjs`（`prebuild` / `predev` 自动跑）按目录生成一套不用 JS 的静态页放进 `public/`：每个上线课程一张目录页（`math/g1/`）、每个知识点一张（`math/g1/s1-05-carry-add.html`：介绍、固定种子生成的示例题含选项与答案、同单元其它知识点、「⚔️ 打一局」深链到对战设置页、「安静地练」深链到练习页）、帮助页一张（`help/`，常见问题带 FAQPage 结构化数据），都带标题 / 描述 / canonical / Open Graph / 面包屑 JSON-LD，每个知识点页还有三段专属正文「怎么学 / 常见错误 / 家长怎么陪」与搜索词（`src/content/math/<年级>/seo.ts`）、上一个 / 下一个链接，页脚互相链接；另生成一张 `404.html`（不索引，服务器 `error_page 404 /404.html`）。入口页 `index.html` 的标题、描述、JSON-LD 与应用挂载前的静态简介也由同一份目录生成（写在 `<!-- seo:head -->` / `<!-- seo:body -->` 两段标记之间，别手改，有测试保证与目录一致）。页面文案在 `src/seo/site.ts`。
+- **搜索引擎**：应用是 hash 路由，搜索引擎只看得到根地址，所以构建前 `scripts/seo.mjs`（`prebuild` / `predev` 自动跑）按目录生成一套不用 JS 的静态页放进 `public/`：每个上线课程一张目录页（`math/g1/`）、每个知识点一张（`math/g1/s1-05-carry-add.html`：介绍、固定种子生成的示例题含选项与答案、同单元其它知识点、「⚔️ 打一局」深链到对战设置页、「安静地练」深链到练习页）、学习活动的总页（`activities/`，235 个各一句介绍）与 106 个活动的单页（`activities/m133.html`：玩什么、怎么玩、练什么、配套课本哪一课，按钮深链到应用里的活动；知识点页、目录页也列出配套的活动）、帮助页一张（`help/`，常见问题带 FAQPage 结构化数据），都带标题 / 描述 / canonical / Open Graph / 面包屑 JSON-LD，每个知识点页还有三段专属正文「怎么学 / 常见错误 / 家长怎么陪」与搜索词（`src/content/math/<年级>/seo.ts`）、上一个 / 下一个链接，页脚互相链接；另生成一张 `404.html`（不索引，服务器 `error_page 404 /404.html`）。入口页 `index.html` 的标题、描述、JSON-LD 与应用挂载前的静态简介也由同一份目录生成（写在 `<!-- seo:head -->` / `<!-- seo:body -->` 两段标记之间，别手改，有测试保证与目录一致）。页面文案在 `src/seo/site.ts`，活动的介绍在 `src/seo/play.ts`。
 - 构建时若本机 `.env` 里有 `SITE_URL=https://你的域名`，页面会带上 canonical / Open Graph 的绝对地址，并生成 `robots.txt`（拒 SEO 工具的外链爬虫）与列出全部静态页的 `sitemap.xml`；没有就不带（页面照常可用）。分享图 `public/og.png`（1200×630）由 `npm run og` 渲染。静态页与分享图不进预缓存；首页宣传片（每种语言约 1.8 MB）由组件 import、构建时带内容哈希放进 `assets/`，也不进预缓存，首页上进到画面里才下载；托管时最好让未命中的地址直接 404（不要回退到 `index.html`，会被搜索引擎当成软 404）。
 - **对战中继服务**（只有「各用各的」需要）：`npm run build:server` 打成单文件 `dist-server/battle.mjs`，用 Node 跑（`PORT` / `HOST` 环境变量，默认 127.0.0.1:8787；`ALLOWED_ORIGINS=https://你的域名` 只接受本站页面的连接，逗号分隔可以多个），托管方把同源的 `/ws` 反向代理到它（要放行 WebSocket 升级，并传 `X-Real-IP` 或 `X-Forwarded-For`——按 IP 限制连接数与猜口令用）。网站与服务要用同一次构建：连接时核对出题相关源码的哈希，旧页面遇到新服务会自动更新重载。没有它网站照常可用，只是那张卡置灰。
 - **语音通话的穿透**（可选）：语音是点对点的，服务默认只发一份公共 STUN 清单；要让手机流量对手机流量也能连上，给服务再配 `TURN_KEY_ID` / `TURN_KEY_TOKEN`（[Cloudflare Realtime TURN](https://developers.cloudflare.com/realtime/turn/) 的密钥，按流量计费、有免费额度），服务会向 Cloudflare 换 2 小时有效的临时凭据发给房间里的人，密钥本身不出服务器。托管方的响应头要放行本站的麦克风：`Permissions-Policy: microphone=(self)`（写成 `microphone=()` 就开不了麦）。
@@ -604,6 +614,8 @@ src/
 ├── content/morality/grade5/ 五年级道德与法治：同上（下册照平台上的旧版；历史课多用「这种说法对吗」）
 ├── content/morality/grade6/ 六年级道德与法治：同上（上册讲法律，下册照平台上的旧版）
 ├── content/videos.ts        知识点 → 国家中小学智慧教育平台同步课的课时 id（npm run videos 生成，只有地图页用）
+├── content/play/            学习活动：activities.ts 是唯一的活动表（哪个活动配套 / 推荐给哪些课程、单元、知识点，或放进活动乐园），index.ts 查询，
+│                            launch.ts 打开活动时怎么切到正在学的年级 / 册 / 课
 ├── battle/                  对战
 │   ├── protocol.ts          一局的快照与事件；房间快照与客户端 / 服务器的消息类型
 │   ├── match.ts             比赛状态机（纯函数：加分、判胜、连对 / 反超 / 到一半 / 还差一分事件），页面与中继服务共用
@@ -626,7 +638,8 @@ src/
 ├── audio/                   朗读语料：corpus.ts 收集片段、corpus.json / manifest.json（脚本生成）；clips.ts 按文本的 sha1 查有没有这条音频
 │                            （页面里只带 vite.config.ts 的 audioClips 插件压成的哈希表 virtual:audio-clips，不带 1.7 MB 的全表）
 ├── help/content.ts          帮助页内容（知识点数、游戏名与规则句都从目录与注册表算出来）
-├── seo/site.ts              搜索引擎用的静态页（课程目录页、知识点页含示例题与专属正文、帮助页、404 页）、robots / sitemap、index.html 两段简介
+├── seo/                     site.ts 搜索引擎用的静态页（课程目录页、知识点页含示例题与专属正文、学习活动总页与单页、帮助页、404 页）、
+│                            robots / sitemap、index.html 两段简介；play.ts 235 个学习活动的介绍
 ├── locales/shell.ts         应用外壳词条（品牌、目录、导航、结算、鼓励语、安装提示、对战、房间、帮助）及其拼音，中英
 ├── components/
 │   ├── ui/                  通用控件：顶部栏（含「🔑 加入对战」）、页头、大按钮、数字键盘、选择卡（tap.ts：pointerup 就响应，两人同时按不丢）、撒花、注音文字 RubyText、安装提示条、联系站长面板、首页页脚的版本卡片（AppVersion）、首页宣传片（PromoVideo）
@@ -644,8 +657,9 @@ src/
 │   │                        五年级：小数乘法 / 除法竖式（VerticalForm、LongDivision 的可选部分）、小数倍与计费线段图、找规律图、
 │   │                        摸球盒、转盘、百数表、天平、通知示意图、长方体立体图与量杯、编号展开图、分数链、集合图、折线统计图
 │   ├── chinese/             语文题干：田字格大字（楷体、不注音）、拼音卡、听音喇叭、图卡、课文句子（逐字注音、挖空、答完填上）
-│   └── english/             英语题干：单词 / 句子卡（初学者字体，句子可挖空、答完填上）；听音喇叭、图卡与语文共用
-├── views/                   选学科 → 选年级 → 知识点地图 → 练习；帮助页；battle/ 对战设置页、单设备竞技场页、多设备房间页、打怪兽竞技场页
+│   ├── english/             英语题干：单词 / 句子卡（初学者字体，句子可挖空、答完填上）；听音喇叭、图卡与语文共用
+│   └── play/                学习活动的卡片（地图、设置页、结算页、活动乐园共用）
+├── views/                   选学科 → 选年级 → 知识点地图 → 练习；帮助页；活动乐园与活动页（iframe 打开 public/play/ 里的活动）；battle/ 对战设置页、单设备竞技场页、多设备房间页、打怪兽竞技场页
 │                            （二维码页 / 三方连接状态 → 竞技场 → 结果）
 ├── stores/                  progress（已完成、当前这一轮的 seed 与对错）、settings（语言 / 声音）、install（安装提示）、
 │                            battle（偏好 `tongbulian:battle`、当前这一局、反馈窗口、机器人计时器；线上时状态来自服务器快照、操作发给服务器）、
@@ -657,12 +671,14 @@ server/                      对战中继服务：room.ts 纯函数房间状态�
                              index.ts 网络层（ws、限流、心跳、快照节流广播、版本核对、房间回收）
 public/audio/                朗读音频片段（脚本生成）；public/fonts/ 拼音字体 Andika；图标；og.png 分享图
 public/covers/               选年级页的课本封面（每门课有的那几册，240 像素宽的 WebP，用到才下载）
+public/play/                 235 个学习活动，每个一个目录，是各自独立的静态网页（npm run play 生成，不手改；用到才下载、不进预缓存）
 src/assets/promo/            首页宣传片 promo-zh / promo-en 的 mp4 与封面 webp（npm run promo 生成；组件 import，构建时带内容哈希、不进预缓存）
-public/<学科>/<年级>/、help/  搜索引擎用的静态页（构建前生成，连同 robots.txt / sitemap.xml 都不进仓库）
+public/<学科>/<年级>/、activities/、help/  搜索引擎用的静态页（构建前生成，连同 robots.txt / sitemap.xml 都不进仓库）
 screenshots/                 README 用的预览图（npm run screenshots 生成）与实拍演示 demo.mp4 / demo.webp（不进构建产物）
 scripts/                     collect-speech.mjs 收集语料、build-audio.py 生成音频包、seo.mjs 生成静态页、og.mjs 渲染分享图、
                              videos.mjs 生成课程视频对照表（src/content/videos.ts，地图上的「▶ 视频」，没有同步课的用标了来源的替代视频）、
                              promo.mjs + promo/ 渲染首页宣传片（画面页 scene.ts 用的就是对战和打怪兽的游戏模块，逐帧截图交给 ffmpeg）、
+                             play-import.mjs 整理学习活动（play/ 里是它们的公共样式、换主色的规则、声音桥接，和对活动内容的改动 patches*.mjs：去掉锁关和限时玩法、改掉超出课本的题型）、play-check.mjs 逐个打开核对、
                              screenshots.mjs / battle-survey.mjs / game-survey.mjs 截图核对（lib/ 里是无头 Chrome 工具与版本号）
 vite.config.ts               base './'、PWA 清单与预缓存（静态页不进预缓存）、siteMeta（按 .env 的 SITE_URL 填绝对地址）、
                              analyticsTag（按 .env 的 VITE_UMAMI_* 加访问统计标签）、dev 的 /ws 代理
@@ -731,4 +747,4 @@ vite.server.config.ts        把 server/ 打成单文件 dist-server/battle.mjs
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。朗读音频由 Microsoft Edge 神经语音合成，仅供学习使用（`public/audio/CREDITS.md`）；拼音字体 Andika 为 SIL Open Font License（`public/fonts/OFL.txt`）。选年级页的课本封面（`public/covers/`）取自国家中小学智慧教育平台上的电子课本，版权归人民教育出版社，只用来标明对应的是哪本教材，不在 MIT 许可范围内。
+MIT，见 [LICENSE](LICENSE)。朗读音频由 Microsoft Edge 神经语音合成，仅供学习使用（`public/audio/CREDITS.md`）；拼音字体 Andika 为 SIL Open Font License（`public/fonts/OFL.txt`）。选年级页的课本封面（`public/covers/`）取自国家中小学智慧教育平台上的电子课本，版权归人民教育出版社，只用来标明对应的是哪本教材，不在 MIT 许可范围内。学习活动（`public/play/`）里各自带着的出处与许可说明原样保留、以它们为准：诗词类活动的诗文与译注数据采用 CC BY-SA 4.0，汉字字形与笔顺来自 Make Me a Hanzi（Arphic Public License，许可全文在用到它的活动目录里）。

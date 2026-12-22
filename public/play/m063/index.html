@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m063" data-paper>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fffaef" />
+    <meta
+      name="description"
+      content="让三阶魔方跟着你的公式转动。输入转动指令或文字，慢放每一步，观察六面展开图，试试棋盘格和六面花。"
+    />
+    <title>施展魔方 · 3D 魔方练习室</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='33' font-size='34'%3E%F0%9F%AA%84%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./assets/cube.css?v=e790cc0e" />
+    <script defer src="./assets/cube.js?v=e790cc0e"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="position:absolute;width:0;height:0;overflow:hidden"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="i-heart" viewBox="0 0 24 24">
+          <path
+            d="M20.8 5.9a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.3a5.5 5.5 0 0 0 0-7.8Z"
+          />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15M6 9l2 .5M16 9.5l2-.5" />
+        </symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24">
+          <path d="M11 3 5 8H2v8h3l6 5zM15 8q4 4 0 8M18 4q8 8 0 16" />
+        </symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 3 5 8H2v8h3l6 5zM16 9l6 6m0-6-6 6" /></symbol>
+        <symbol id="i-cube" viewBox="0 0 24 24">
+          <path
+            d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M7.5 19.5v-10l9-5M3 12l9 5 9-5"
+          />
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+          <path
+            d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v4m0 12v4M2 12h4m12 0h4M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0"
+          />
+        </symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+        <symbol id="i-contract" viewBox="0 0 24 24">
+          <path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5" />
+        </symbol>
+        <symbol id="i-drag" viewBox="0 0 24 24">
+          <path
+            d="M7 13V5a1.6 1.6 0 0 1 3.2 0v6-8a1.6 1.6 0 0 1 3.2 0v8-6a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v7a7 7 0 0 1-7 7c-3 0-5-1-7-4l-3-5c-1.2-2.4 1.3-3.5 3-1L7 14"
+          />
+        </symbol>
+        <symbol id="i-shuffle" viewBox="0 0 24 24">
+          <path d="M3 6h2c6 0 7 12 13 12h3l-3-3m3 3-3 3M3 18h2q2 0 4-3m6-8q1-1 3-1h3l-3-3m0 6 3-3" />
+        </symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></symbol>
+        <symbol id="i-net" viewBox="0 0 24 24"><path d="M2 9h20v6H2zM7 3h5v18H7zM17 9v6" /></symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24">
+          <path d="M4 5h8m-8 5h5m-5 5h3m-3 5h3m3 0 1-4L20 7l3 3-9 9zM17 10l3 3" />
+        </symbol>
+        <symbol id="i-wand" viewBox="0 0 24 24">
+          <path d="M2 19 15 6l3 3L5 22zM12 9l3 3M7 2v5M4.5 4.5h5M20 1v4m-2-2h4m-3 11v7m-3.5-3.5h7" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <path d="M3 6h18m-3 0-.8 14Q17 21 16 21H8q-1 0-1.2-1L6 6m3 0V3h6v3m-5 4v7m4-7v7" />
+        </symbol>
+        <symbol id="i-cw" viewBox="0 0 24 24"><path d="M20 4v6h-6m6 0a8.5 8.5 0 1 0 .2 5" /></symbol>
+        <symbol id="i-ccw" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1-.2 5" /></symbol>
+        <symbol id="i-stars" viewBox="0 0 24 24">
+          <path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 1v7m-3.5-3.5h7" />
+        </symbol>
+        <symbol id="i-gauge" viewBox="0 0 24 24">
+          <path d="M3 18a10 10 0 1 1 18 0zM12 14l5-5M6 12l1 .1M12 7v1M17 13l1 .1" />
+        </symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></symbol>
+        <symbol id="i-reverse" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m4 12H3l4 4" /></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5h12v14H9l-7-7zM12 10l4 4m-4 0 4-4" /></symbol>
+        <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z" /></symbol>
+        <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1 1 0 2L8 21q-2 1-2-1Z" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM15 4h4v16h-4z" /></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l6 6L21 6" /></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 20V5h7l2 3h9v12Z" /></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h11c7 0 7 10 0 10h-5M9 5l-5 5 5 5" /></symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z" /></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><path d="M3 21l1-5L18 2l4 4-14 14zM15 5l4 4" /></symbol>
+      </defs>
+    </svg>
+    <div class="wrap">
+      <header>
+        <h1>
+          <svg viewBox="0 0 76 70" class="logo" aria-hidden="true">
+            <g stroke="#28213f" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+              <g transform="rotate(-10 35 35)">
+                <path fill="#a79aff" d="M8 21 33 8l24 12v29L32 63 8 49Z" />
+                <path fill="#ffdf64" d="m8 21 25-13 24 12-25 14Z" />
+                <path fill="#8664f0" d="M32 34v29l25-14V20Z" />
+                <path fill="none" d="m20 15 24 13v28M45 14 20 27M32 34l25-14M32 48l25-14" />
+                <path d="M15 35v3m11 3v3" stroke-width="3.8" />
+                <path fill="none" d="M17 44q3 5 6 3" stroke-width="2.7" />
+              </g>
+              <path fill="#ffce42" stroke-width="2.7" d="M55 2q2 10 11 11-9 2-11 12-2-10-11-12Q53 12 55 2Z" />
+              <path fill="none" d="M69 24v8m-4-4h8" />
+            </g></svg
+          ><span>施展魔方</span>
+        </h1>
+        <nav aria-label="工具">
+          <button data-cmd="favorites" aria-label="我的收藏" class="pill">
+            <svg class="ic" aria-hidden="true"><use href="#i-heart" /></svg><span>我的收藏</span></button
+          ><button data-cmd="help" aria-label="玩法说明" class="pill">
+            <svg class="ic" aria-hidden="true"><use href="#i-book" /></svg><span>玩法说明</span></button
+          ><button
+            data-cmd="sound"
+            id="sound"
+            aria-label="关闭音效"
+            title="关闭音效"
+            aria-pressed="true"
+            class="pill round"
+          >
+            <svg class="ic" aria-hidden="true"><use href="#i-sound" /></svg>
+          </button>
+        </nav>
+      </header>
+      <main>
+        <section id="studio" class="box" aria-label="魔方演示">
+          <div class="world">
+            <div class="sky" aria-hidden="true">
+              <svg viewBox="0 0 640 473" width="100%" height="100%" preserveAspectRatio="none">
+                <defs>
+                  <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+                    <circle cx="4" cy="4" r="1.6" fill="#7852bc" opacity=".22" />
+                  </pattern>
+                  <path id="gleam" d="M0-14Q2-2 11 0 2 2 0 14-2 2-11 0-2-2 0-14Z" />
+                  <path
+                    id="gstar"
+                    d="M0-21q2-3 4 1L9-9l13 2q4 1 1 4l-9 9 2 13q0 4-4 2L0 15l-12 6q-4 2-4-2l2-13-9-9q-3-3 1-4l13-2 6-11q1-2 3-1Z"
+                  />
+                </defs>
+                <path
+                  d="M0 180Q85 175 174 0H0ZM460 0Q544 155 640 156V0ZM0 473V291Q45 292 146 473ZM640 256Q523 346 499 473H640Z"
+                  fill="url(#dots)"
+                />
+                <g
+                  fill="none"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-dasharray="4 9"
+                  stroke-linecap="round"
+                  opacity=".68"
+                >
+                  <path
+                    d="M-5 241Q19 168 75 162c79-10 35-66 13-33S147 175 190 71Q216 13 270-5M493 3q10 126 110 174t9 125q-59 2-55-36t100-62"
+                  />
+                </g>
+                <g fill="white">
+                  <use href="#gleam" x="47" y="106" />
+                  <use href="#gleam" transform="translate(180 135) scale(.72)" />
+                  <use href="#gleam" transform="translate(229 53) scale(.7)" />
+                  <use href="#gleam" x="535" y="258" />
+                  <use href="#gleam" x="520" y="103" />
+                  <use href="#gleam" x="597" y="187" />
+                  <use href="#gleam" x="129" y="235" />
+                  <use href="#gleam" transform="translate(472 63) scale(.68)" />
+                  <circle cx="410" cy="36" r="4" />
+                  <circle cx="294" cy="19" r="3" />
+                  <circle cx="567" cy="102" r="3" />
+                  <circle cx="85" cy="214" r="5" />
+                  <circle cx="499" cy="180" r="4" />
+                  <circle cx="150" cy="59" r="3" />
+                  <circle cx="593" cy="327" r="3" />
+                </g>
+                <g stroke="#534374" stroke-width="2.8" fill="#ffdc58" stroke-linejoin="round">
+                  <g transform="translate(116 122) rotate(-17)">
+                    <use href="#gstar" />
+                    <path
+                      d="m-15-3 9-1 5-10"
+                      stroke="white"
+                      stroke-linecap="round"
+                      stroke-width="3"
+                      fill="none"
+                    />
+                  </g>
+                  <use href="#gleam" x="60" y="216" />
+                  <use href="#gleam" transform="translate(574 135) scale(1.25)" />
+                  <use href="#gleam" transform="translate(504 330) scale(1.3)" />
+                  <use href="#gleam" transform="translate(553 309) scale(.66)" />
+                </g>
+                <g
+                  transform="translate(553 206) rotate(-28)"
+                  stroke="#554377"
+                  stroke-width="2.8"
+                  stroke-linejoin="round"
+                >
+                  <circle r="24" fill="#ffb6d7" />
+                  <path
+                    d="M-18-9Q5-14 18-11M-15-15l6-2"
+                    fill="none"
+                    stroke="#fff4ed"
+                    stroke-width="3.4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M-23-4c-28 8 75 8 46 0v-4C90 8-90 8-23-8ZM-24-7c-62 21 110 21 48 0v4C53 6-53 6-24-3Z"
+                    fill="#ffdb66"
+                    fill-rule="evenodd"
+                  />
+                </g>
+                <path
+                  fill="#eae6ff"
+                  d="M0 281Q28 264 46 304 108 287 119 348q29-22 67 17 28-6 49 23h165q17-34 52-29 24-30 82-3 9-43 46-37 0-38 60-45v200H0Z"
+                  opacity=".8"
+                />
+                <path
+                  stroke="#fff"
+                  stroke-width="4"
+                  fill="#faf7ff"
+                  d="M-5 337Q40 319 65 371q36-39 73 6 47-29 80 16 95-20 167 1 38-33 85-16 37-27 68 4 21-35 56-17 3-41 51-39v157H-5Z"
+                />
+                <g fill="#e7dff9" opacity=".7">
+                  <path d="M640 404q-42-19-66 20c-33-19-49-7-54 7q-29-8-59 42h179Z" />
+                  <path d="M0 396q126 8 218 77H0Z" />
+                </g></svg
+              ><svg class="base" viewBox="0 0 500 94" preserveAspectRatio="none">
+                <defs>
+                  <radialGradient id="shade">
+                    <stop stop-color="#55388a" stop-opacity=".45" />
+                    <stop offset="1" stop-color="#8657ce" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <g fill="none" stroke="#9776df" stroke-width="2" opacity=".84">
+                  <ellipse cx="250" cy="47" rx="212" ry="37" fill="#ebe4ff" />
+                  <ellipse cx="250" cy="47" rx="199" ry="31" stroke-dasharray="13 7" />
+                  <ellipse cx="250" cy="47" rx="162" ry="24" />
+                  <path d="m88 47 243-21v42ZM412 47 169 26v42Z" opacity=".45" />
+                </g>
+                <ellipse cx="250" cy="45" rx="158" ry="26" fill="url(#shade)" />
+                <use href="#gleam" x="65" y="49" fill="#ffda56" stroke="#8763ca" stroke-width="2" />
+                <use href="#gleam" x="435" y="49" fill="#ffda56" stroke="#8763ca" stroke-width="2" />
+              </svg>
+            </div>
+            <canvas id="cube" tabindex="0" role="img" aria-label="三阶魔方，拖动或按方向键旋转视角"></canvas>
+            <div class="tag">
+              <svg class="ic" aria-hidden="true"><use href="#i-cube" /></svg><span>三阶魔方</span>
+            </div>
+            <div class="viewTools">
+              <button data-cmd="recenter" title="视角回正" aria-label="视角回正">
+                <svg class="ic" aria-hidden="true"><use href="#i-target" /></svg></button
+              ><button data-cmd="enlarge" id="enlarge" title="放大魔方" aria-label="放大魔方">
+                <svg class="ic" aria-hidden="true"><use href="#i-expand" /></svg>
+              </button>
+            </div>
+            <svg viewBox="0 0 208 223" id="cat" aria-hidden="true">
+              <g stroke="#302345" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M42 209Q6 204 14 176q5-15 14-4c6 6-6 19 19 18" fill="#fff6df" />
+                <path d="M64 146Q35 169 34 210l-15 13h117l-11-25-22-54Z" fill="#7554c6" />
+                <path d="m64 159-25 54 34-9 17-43" fill="#9e7bf9" />
+                <path d="M64 222q-9-37 21-68l34 6 8 63" fill="#fff5dc" />
+                <path d="M120 174q7-21 28-19c19 1 16 26-4 31l-25 10" fill="#fff5dc" />
+                <path d="m142 191 29-74 7 3-30 75q-5 4-6-4Z" fill="#af641c" stroke-width="3.3" />
+                <path
+                  d="m176 88 8 15 17 3-13 13 2 17-16-8-15 7 3-17-12-13 18-2Z"
+                  fill="#ffd341"
+                  stroke-width="4"
+                />
+                <path d="m164 109 9-1 3-7" stroke="white" stroke-width="4" fill="none" />
+                <path d="M148 157c10-8 20 5 16 15-5 12-19 10-20 4" fill="#fff6e2" stroke-width="3.5" />
+                <path d="M158 170q-1-4-6-5m3 10-5-3" fill="none" stroke-width="2.5" />
+                <g transform="rotate(-10 85 127)">
+                  <path d="M49 150q47-13 79 7l-19 25-29-12-22 6Z" fill="#a979ff" />
+                  <path
+                    d="M95 174c-29 4-56-13-58-41L34 86l29 15q24-10 43-5l26-16 3 37c25 40-7 53-40 57Z"
+                    fill="#fff4d8"
+                  />
+                  <path d="m41 100 4 22 12-13Z" fill="#ffa9a0" stroke="none" />
+                  <path
+                    d="M45 141q8 25 44 25c27 0 44-7 49-16-7 25-40 21-51 21q-34-1-42-30"
+                    fill="#f9d5ac"
+                    stroke="none"
+                  />
+                  <g fill="#322041" stroke="none">
+                    <ellipse cx="78" cy="135" rx="5.4" ry="7.6" />
+                    <ellipse cx="118" cy="132" rx="5.4" ry="7.6" />
+                    <g fill="#ffaaa2">
+                      <ellipse cx="66" cy="146" rx="9" ry="5" />
+                      <ellipse cx="130" cy="141" rx="9" ry="5" />
+                    </g>
+                    <g fill="white">
+                      <circle cx="80" cy="132" r="1.9" />
+                      <circle cx="120" cy="129" r="1.9" />
+                    </g>
+                  </g>
+                  <path d="M91 143q6 3 9-2 3 4 9 0-1 13-8 13t-10-11Z" fill="#ff938e" stroke-width="3" />
+                  <path d="m53 139-20-4m22 12-19 3m99-16 14-8m-12 15 14 1" stroke-width="3" />
+                  <path
+                    d="M67 187q-4-18 8-16l18 9 16-9q10-3 9 13t-12 11l-13-7-17 10q-10 2-9-11Z"
+                    fill="#9661e7"
+                    stroke-width="3.3"
+                  />
+                  <circle cx="93" cy="184" r="9" fill="#ffcf37" stroke-width="3" />
+                </g>
+                <g transform="rotate(-14 77 99)">
+                  <path d="M15 87q24-20 69-14t61 28c5 20-42 16-71 10S7 104 15 87Z" fill="#48306d" />
+                  <path
+                    d="M14 85c5-7 23-10 27-16 8-12 5-53 33-60q15-5 35 12c5 8-22 3-7 19l16 42c38 13 44 32 2 31Q0 106 14 85Z"
+                    fill="#9574ee"
+                  />
+                  <path
+                    stroke="none"
+                    d="M26 88q80 21 118 17c-13 12-95-6-118-17M76 12c-15 10-10 45-21 50L46 60c6-19 7-42 30-48Z"
+                    fill="#c6adff"
+                  />
+                  <path d="M41 58q34 13 71 8l6 16q-43 7-82-10Z" fill="#ffb64c" stroke-width="3.6" />
+                  <path d="M86 64h17v21H86z" fill="#ffeb77" stroke-width="3" />
+                  <path d="M92 71h5v7h-5z" fill="#996339" stroke="none" />
+                  <path
+                    d="M76 25q1 11 10 13-10 2-11 13-1-11-10-13 10-3 11-13Z"
+                    fill="#ffdc5d"
+                    stroke-width="2.2"
+                  />
+                  <path d="M112 14q1 10 9 11-8 2-9 10-2-8-9-10 7-1 9-11Z" fill="#ffdc5d" stroke-width="2.5" />
+                </g>
+                <path d="M51 220c-5-17 24-22 27-5m-12-3v5" fill="#fff4d8" stroke-width="3.5" />
+              </g>
+            </svg>
+            <div id="drag">
+              <svg class="ic" aria-hidden="true"><use href="#i-drag" /></svg>拖动魔方旋转视角
+            </div>
+            <div id="cast" hidden></div>
+            <div id="spark"></div>
+          </div>
+          <div class="utilities">
+            <button data-cmd="shuffle">
+              <svg class="ic" aria-hidden="true"><use href="#i-shuffle" /></svg>随机打乱</button
+            ><button data-cmd="reset">
+              <svg class="ic" aria-hidden="true"><use href="#i-reset" /></svg>一键还原</button
+            ><button data-cmd="net">
+              <svg class="ic" aria-hidden="true"><use href="#i-net" /></svg>展开图
+            </button>
+          </div>
+          <div class="zoomRow playRow">
+            <button data-cmd="prev" title="上一步" aria-label="上一步">
+              <svg class="ic" aria-hidden="true"><use href="#i-prev" /></svg></button
+            ><button data-cmd="play" id="zoomPlay">
+              <svg class="ic" aria-hidden="true"><use href="#i-play" /></svg>施展公式</button
+            ><button data-cmd="next" title="下一步" aria-label="下一步">
+              <svg class="ic" aria-hidden="true"><use href="#i-next" /></svg>
+            </button>
+          </div>
+        </section>
+        <section id="editor" class="box" aria-label="指令编辑器">
+          <div id="tabs" role="group" aria-label="输入模式">
+            <button data-mode="formula" aria-pressed="true">
+              <svg class="ic" aria-hidden="true"><use href="#i-edit" /></svg>公式输入</button
+            ><button data-mode="spell" aria-pressed="false">
+              <svg class="ic" aria-hidden="true"><use href="#i-wand" /></svg>文字魔法
+            </button>
+          </div>
+          <div class="editContent">
+            <div class="field" id="field">
+              <textarea
+                id="text"
+                spellcheck="false"
+                rows="2"
+                autocomplete="off"
+                autocapitalize="characters"
+                autocorrect="off"
+                aria-label="输入魔方公式"
+                placeholder="输入公式，如 R U R' U'"
+                maxlength="2048"
+              ></textarea>
+              <div class="fieldFoot">
+                <span id="count" aria-live="polite"></span
+                ><button id="favorite" data-cmd="save" aria-label="收藏" title="收藏" aria-pressed="false">
+                  <svg class="ic" aria-hidden="true"><use href="#i-heart" /></svg></button
+                ><button data-cmd="clear" class="clear">
+                  <svg class="ic" aria-hidden="true"><use href="#i-trash" /></svg>清空
+                </button>
+              </div>
+            </div>
+            <div id="formulaKeys">
+              <div class="keyRow" id="keys"></div>
+              <div class="turnRow" id="turns" role="group" aria-label="选择之后按键的转动方向">
+                <button data-turn="" aria-pressed="true">
+                  <svg class="ic" aria-hidden="true"><use href="#i-cw" /></svg>顺时针</button
+                ><button data-turn="'" aria-pressed="false">
+                  <svg class="ic" aria-hidden="true"><use href="#i-ccw" /></svg>逆时针</button
+                ><button data-turn="2" aria-pressed="false"><b>×2</b>转两次</button>
+              </div>
+            </div>
+            <div id="spellKeys" hidden>
+              <div class="spellTips">
+                <svg class="ic" aria-hidden="true"><use href="#i-stars" /></svg>输入名字或一句话，变出专属公式
+              </div>
+              <div id="words"></div>
+              <div id="translation" tabindex="0"></div>
+            </div>
+            <div class="transport">
+              <div class="line">
+                <button id="speed" data-cmd="speed" title="切换播放速度">
+                  <svg class="ic" aria-hidden="true"><use href="#i-gauge" /></svg><span>1×</span
+                  ><svg class="ic" aria-hidden="true"><use href="#i-down" /></svg></button
+                ><button class="reverse" data-cmd="reverse">
+                  <svg class="ic" aria-hidden="true"><use href="#i-reverse" /></svg>逆公式</button
+                ><button data-cmd="backspace" aria-label="退格" title="删除最后一步">
+                  <svg class="ic" aria-hidden="true"><use href="#i-back" /></svg>退格
+                </button>
+              </div>
+              <div class="playRow">
+                <button data-cmd="prev" title="上一步" aria-label="上一步">
+                  <svg class="ic" aria-hidden="true"><use href="#i-prev" /></svg></button
+                ><button data-cmd="play" id="play">
+                  <svg class="ic" aria-hidden="true"><use href="#i-play" /></svg><span>施展公式</span></button
+                ><button data-cmd="next" title="下一步" aria-label="下一步">
+                  <svg class="ic" aria-hidden="true"><use href="#i-next" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <section class="album" aria-labelledby="bookTitle">
+        <div class="sectionHead">
+          <h2 id="bookTitle">
+            <svg class="bookstar" viewBox="0 0 40 40" aria-hidden="true">
+              <g
+                stroke="#292143"
+                stroke-width="2.6"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                transform="rotate(-10 20 20)"
+              >
+                <path d="M5 30V9a5 5 0 0 1 5-5h22v31H10a5 5 0 0 1-5-5Z" fill="#a391ff" />
+                <path d="M32 27H10a4 4 0 0 0 0 8h22q-3-4 0-8Z" fill="white" />
+                <path d="M11 5v21" />
+                <path d="M21 8q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z" stroke-width="1.8" fill="#ffdc52" />
+              </g></svg
+            >魔方图鉴<svg class="ic" aria-hidden="true"><use href="#i-stars" /></svg>
+          </h2>
+          <button data-cmd="all" id="all">
+            全部公式<svg class="ic" aria-hidden="true"><use href="#i-right" /></svg>
+          </button>
+        </div>
+        <div class="examples" id="samples"></div>
+      </section>
+    </div>
+    <div id="backdrop" hidden></div>
+    <dialog id="modal" aria-labelledby="title">
+      <div class="dHead">
+        <h2 id="title"></h2>
+        <button data-cmd="close" aria-label="关闭窗口">
+          <svg class="ic" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

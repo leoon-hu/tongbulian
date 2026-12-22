@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m081" data-subject="math" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>数学投篮 · 口算挑战赛</title>
+    <meta name="theme-color" content="#081329" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/6ba094b3bfe5.css" />
+    <script defer src="./assets/bd1ff849234f.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <g id="volume">
+          <path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5a10 10 0 0 1 0 14" stroke-width="2.2" />
+        </g>
+        <g id="quiet">
+          <path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor" />
+          <path d="m16 9 6 6m0-6-6 6" stroke-width="2.2" />
+        </g>
+        <g id="stop"><rect x="5" y="5" width="14" height="14" fill="currentColor" rx="2" /></g>
+        <g id="book">
+          <path
+            d="M5 4a2 2 0 0 1 2-2h12a1 1 0 0 1 1 1v18H7a2 2 0 0 1-2-2Zm0 15a2 2 0 0 1 2-2h13M3 6h4M3 10h4M3 14h4M11 7h5m-5 4h4"
+          />
+        </g>
+        <g id="help">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9 9a3.1 3.1 0 1 1 4 3c-1 .4-1 1-1 2m0 3v.1" stroke-width="2.3" />
+        </g>
+        <g id="close"><path d="m5 5 14 14M19 5 5 19" stroke-width="2.6" /></g>
+        <g id="arrow"><path d="M3 12h18m-7-7 7 7-7 7" stroke-width="2.65" /></g>
+        <g id="flame">
+          <path
+            d="M11 1c4 2 7 7 6 10 1.4-.4 2-1.1 2.6-2.5C25 20 14 26 7 21S4 11 5 10l1 3C6 7 11 7 11 1Z"
+            stroke="#ffa225"
+            fill="#ff711c"
+          />
+          <path d="M12 11c-.5 3-4 3.6-4 7a4 4 0 0 0 8 0c0-2-2.2-5.2-4-7" fill="#fff8a7" stroke="none" />
+        </g>
+        <g id="tick"><path d="m4 12 5 5 11-11" stroke-width="3" /></g>
+        <g id="again">
+          <path d="M21 10a9 9 0 0 0-16-4L3 9m0-6v6h6M3 14a9 9 0 0 0 16 4l2-3m0 6v-6h-6" stroke-width="2.2" />
+        </g>
+      </defs>
+    </svg>
+    <main id="field">
+      <picture class="arena"
+        ><source media="(max-aspect-ratio: 81/100)" srcset="./art/b1689a6c5a84.webp" />
+        <img src="./art/cab469b6e5b1.webp" alt="" fetchpriority="high" /></picture
+      ><canvas id="court" aria-hidden="true"></canvas>
+      <header id="top">
+        <h1><img src="./art/737109ccfa27.webp" fetchpriority="high" alt="数学投篮" /></h1>
+        <nav id="grades" aria-label="选年级"></nav>
+        <div id="actions">
+          <button data-do="book" aria-label="错题本" title="错题本" class="tool">
+            <svg viewBox="0 0 24 24"><use href="#book" /></svg><span>错题本</span
+            ><i id="badge" hidden></i></button
+          ><button data-do="sound" aria-label="音效开关" title="音效开关" class="tool" id="sound"></button
+          ><button data-do="help" aria-label="玩法说明" title="玩法说明" class="tool">
+            <svg viewBox="0 0 24 24"><use href="#help" /></svg>
+          </button>
+        </div>
+      </header>
+      <section id="hud" aria-label="记分牌">
+        <div class="screen">
+          <div class="meter left"><span id="scoreTitle">得分</span><b id="score"></b></div>
+          <div class="middle">
+            <div class="question">
+              <strong id="problem"></strong
+              ><button data-do="hear" id="hear" aria-label="听题" title="听题"></button>
+            </div>
+            <div id="track"></div>
+          </div>
+          <div class="meter right"><span id="countTitle">题目</span><b id="count"></b></div>
+        </div>
+      </section>
+      <div id="guide"><i></i><span>点击或上滑篮球投篮</span><i></i></div>
+      <div id="bonus" aria-live="polite"></div>
+      <div id="review" hidden></div>
+      <section id="answers" aria-label="选择答案投篮">
+        <button class="answer"></button><button class="answer"></button><button class="answer"></button>
+      </section>
+      <div id="feedback" hidden></div>
+      <span class="sr" id="a11y" aria-live="polite"></span>
+    </main>
+    <div id="mask" hidden>
+      <section id="panel" role="dialog" aria-labelledby="heading" aria-modal="true"></section>
+    </div>
+    <div role="status" id="note"></div>
+  </body>
+</html>

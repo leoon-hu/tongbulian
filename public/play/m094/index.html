@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m094" data-subject="math">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#9ae3ff" />
+    <title>数字分合 · 小兔草莓园</title>
+    <meta name="description" content="帮小兔分草莓，认识 20 以内数的组成。动手分一分、合一合，再来填一填。" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css?v=fb565faeae" />
+    <script defer src="app.js?v=01865cd1ec"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="scene" aria-hidden="true"
+      ><source media="(orientation: portrait)" srcset="img/sky.webp?v=5a37660e45" />
+      <img src="img/field.webp?v=83c51265dc" alt="" fetchpriority="high"
+    /></picture>
+    <div id="app">
+      <header>
+        <div class="headLeft">
+          <button data-act="round" class="roundel stars" aria-label="本轮成绩">
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <defs>
+                <linearGradient id="gold" x2="0" y2="1">
+                  <stop stop-color="#ffeb57" />
+                  <stop offset="1" stop-color="#ffac0e" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M19.2 5q2.8-5.8 5.6 0l4.4 9.1 10 1.6q5.2.7 1.5 4.6l-7.5 7.2 1.6 10q.7 5-3.8 2.4l-9-4.7-9 4.7q-4.5 2.5-3.8-2.4l1.7-10-7.5-7.2q-3.8-3.9 1.5-4.6l9.9-1.6Z"
+                fill="url(#gold)"
+                stroke="#e48d15"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="m21 8-4 9-9 1.5"
+                stroke="#fff6b7"
+                stroke-width="3"
+                stroke-linecap="round"
+                fill="none"
+              /></svg
+            ><b id="stars">0</b><span>/10</span></button
+          ><button class="roundel log" data-act="book" aria-label="分合本">
+            <i data-icon="book"></i>分合本
+          </button>
+        </div>
+        <h1>
+          <picture
+            ><source media="(max-width: 640px)" srcset="img/small.webp?v=b1fac9c168" />
+            <img src="img/title.webp?v=2089653586" alt="数字分合" fetchpriority="high"
+          /></picture>
+        </h1>
+        <div class="headRight">
+          <button id="scope" class="roundel" data-act="range">
+            <b id="cap">10 以内</b><i data-icon="down"></i></button
+          ><button class="roundel disc" data-act="sound" aria-label="音效" id="sound"></button
+          ><button class="roundel disc" data-act="help" aria-label="玩法说明">
+            <i data-icon="help"></i>
+          </button>
+        </div>
+      </header>
+      <main>
+        <nav aria-label="选择玩法">
+          <button data-act="mode" data-id="0" aria-pressed="true"><i data-icon="divide"></i>分一分</button
+          ><button data-act="mode" data-id="1"><i data-icon="join"></i>合一合</button
+          ><button data-act="mode" data-id="2"><i data-icon="pen"></i>填一填</button>
+        </nav>
+        <div id="challenge">
+          <section class="question">
+            <div class="ask">
+              <h2 id="ask"></h2>
+              <button id="read" data-act="read" aria-label="朗读题目"><i data-icon="sound"></i></button>
+            </div>
+            <p id="clue" role="status"></p>
+          </section>
+          <div id="chart">
+            <div id="supply" data-bin="2"></div>
+            <div class="junction">
+              <svg viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <g stroke="#ff9279">
+                    <path d="M226 30C177 29 115 26 103 66" />
+                    <path id="arrow0" d="m92 49 10 18 19-10" />
+                  </g>
+                  <g stroke="#44c6b0">
+                    <path d="M274 30C323 29 385 26 397 66" />
+                    <path id="arrow1" d="m408 49-10 18-19-10" />
+                  </g>
+                </g>
+              </svg>
+              <div id="total">6</div>
+            </div>
+            <div id="baskets"></div>
+          </div>
+          <section id="bottom"></section>
+        </div>
+      </main>
+    </div>
+    <div id="modal" hidden>
+      <div id="box" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1"></div>
+    </div>
+    <div id="sparkles" aria-hidden="true"></div>
+    <div id="notify" role="status" hidden></div>
+  </body>
+</html>

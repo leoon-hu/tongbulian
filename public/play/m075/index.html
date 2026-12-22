@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m075">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#c6edd4" />
+    <title>数学破译局 · 小学数学宝箱挑战</title>
+    <link rel="icon" href="./art/amber.webp" />
+    <link rel="preload" as="image" href="./art/forest.webp" />
+    <link rel="stylesheet" href="./assets/style.css?v=ff8f0195e6" />
+    <script defer src="./assets/app.js?v=ff8f0195e6"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header>
+      <h1><img src="./art/title.webp" alt="数学破译局" fetchpriority="high" /></h1>
+      <nav aria-label="游戏工具">
+        <button data-act="map" id="map" aria-label="关卡地图">
+          <i data-icon="map"></i><span>关卡地图</span><b id="progress">0/48</b></button
+        ><button data-act="book" id="book" aria-label="错题本">
+          <i data-icon="book"></i><span>错题本</span><b id="badge" hidden></b></button
+        ><button data-act="sound" aria-label="游戏音效" id="sound"></button
+        ><button data-act="help" title="玩法说明" aria-label="玩法说明"><i data-icon="help"></i></button>
+      </nav>
+    </header>
+    <main>
+      <section id="paper" aria-label="破译线索">
+        <div class="binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="heading">
+          <h2><button data-act="map" class="label" id="number"></button><span id="title"></span></h2>
+          <button id="read" data-act="read"></button>
+        </div>
+        <p id="rule"></p>
+        <div id="puzzle"></div>
+        <div id="order"></div>
+        <div class="tools">
+          <button data-act="hint" class="hint"><i data-icon="bulb"></i>提示</button
+          ><button data-act="notes"><i data-icon="write"></i>草稿纸</button
+          ><button data-act="skip" id="skip">跳过<i data-icon="arrow"></i></button>
+        </div>
+      </section>
+      <div id="console">
+        <div class="scene">
+          <img src="./art/forest.webp" alt="狐狸侦探正在观察林间的宝箱" fetchpriority="high" /><b></b><b></b
+          ><b></b>
+        </div>
+        <section id="pad" aria-label="输入三位密码">
+          <div id="entry">
+            <button data-act="clear" aria-label="清空" id="clear">清空</button>
+            <div id="slots" role="group" aria-label="密码"></div>
+            <button data-act="del" aria-label="退格" id="erase"><i data-icon="back"></i></button>
+          </div>
+          <div id="keys"></div>
+          <button data-act="submit" id="unlock" class="gold"><i data-icon="unlock"></i>开启宝箱</button>
+        </section>
+      </div>
+    </main>
+    <dialog id="pop" aria-labelledby="popTitle"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript>请开启 JavaScript 来玩数学破译局。</noscript>
+  </body>
+</html>

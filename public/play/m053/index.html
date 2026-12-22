@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="m053" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#d7f3ff" />
+    <meta
+      name="description"
+      content="小学数学排队游戏，在操场上找位置、数人数、换队形、认排与列，还能跟着音乐做操数节拍。"
+    />
+    <title>排队做操 · 小学数学操场</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="field.css?v=98ee90a7ed" />
+    <script src="line.js?v=86a40b8750" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <main>
+      <header>
+        <h1>
+          <span id="whistle" aria-hidden="true"></span><span><b>排</b><b>队</b><b>做</b><b>操</b></span>
+        </h1>
+        <div class="tools">
+          <button data-act="map" id="stars" title="我的关卡"></button
+          ><button data-act="help" data-icon="help" title="玩法说明" aria-label="玩法说明"></button
+          ><button data-act="sound" id="sound"></button>
+        </div>
+      </header>
+      <nav id="modes" aria-label="选择玩法"></nav>
+      <section id="card">
+        <div id="head"></div>
+        <div id="field">
+          <img id="yard" alt="" fetchpriority="high" draggable="false" />
+          <div id="directions"></div>
+          <div id="team"></div>
+          <div id="marks"></div>
+        </div>
+        <section id="panel" aria-label="答题区"></section>
+      </section>
+    </main>
+    <div id="live" class="sr" aria-live="polite"></div>
+    <div id="toast" role="status" hidden></div>
+    <div class="shade" hidden>
+      <article id="popup" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="heading"></article>
+    </div>
+  </body>
+</html>

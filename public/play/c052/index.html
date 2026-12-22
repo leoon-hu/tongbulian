@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="c052" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      name="description"
+      content="点一点，拖一拖，把拼图拼成汉字。小学一至六年级汉字拼图，支持组词朗读和笔顺演示。"
+    />
+    <meta name="theme-color" content="#7ad4ff" />
+    <title>汉字拼图</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./assets/adea0dafbeb2.webp" fetchpriority="high" />
+    <link rel="preload" as="image" media="(orientation:portrait)" href="./assets/7767bbf5b008.webp" />
+    <link rel="preload" as="image" media="(orientation:landscape)" href="./assets/dfd113a62014.webp" />
+    <link rel="stylesheet" href="./assets/84978da17ffb.css" />
+    <script defer src="./assets/f9dd827cda69.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture aria-hidden="true" id="scenery"
+      ><source media="(orientation:portrait)" srcset="./assets/7767bbf5b008.webp" />
+      <img alt="" src="./assets/dfd113a62014.webp" draggable="false"
+    /></picture>
+    <div id="shell">
+      <header>
+        <button class="pill" id="book">
+          <i data-icon="book"></i><span>一年级上册</span><i data-icon="down"></i>
+        </button>
+        <h1>
+          <img alt="汉字拼图" draggable="false" src="./assets/adea0dafbeb2.webp" fetchpriority="high" />
+        </h1>
+        <div class="tools">
+          <button class="pill round" id="sound" aria-label="声音设置"><i data-icon="volume"></i></button
+          ><button class="pill round" id="help" aria-label="游戏玩法"><i data-icon="help"></i></button>
+        </div>
+      </header>
+      <main>
+        <section class="bar">
+          <button id="level"><i data-icon="flag"></i><span>第 1 关</span><i data-icon="down"></i></button>
+          <div id="options" role="group" aria-label="选择拼图难度">
+            <button data-count="4" aria-pressed="true">4 片</button
+            ><button data-count="6" aria-pressed="false">6 片</button
+            ><button data-count="9" aria-pressed="false">9 片</button>
+          </div>
+          <button id="record" aria-label="本册闯关记录">
+            <i data-icon="star"></i><span>0</span><small>/48</small>
+          </button>
+        </section>
+        <div class="stage" data-size="4" id="stage">
+          <div class="clue">
+            <div class="say">
+              <strong id="pin"></strong
+              ><button id="listen" aria-label="朗读生字和组词"><i data-icon="volume"></i></button>
+            </div>
+            <div id="word"></div>
+          </div>
+          <div class="rim">
+            <div id="board" role="group" aria-label="汉字拼图位置"></div>
+            <div id="celebrate" aria-hidden="true"></div>
+          </div>
+          <div class="rack">
+            <div class="rackTitle">
+              <span><i data-icon="jig"></i>拼图块</span><span id="used">0 / 4</span>
+            </div>
+            <div id="parts" aria-label="待拼的碎片"></div>
+            <div id="reward" hidden></div>
+          </div>
+          <p id="tip" role="status" aria-live="polite"></p>
+          <nav aria-label="拼图工具">
+            <button id="hint" class="btn yellow"><i data-icon="bulb"></i><span>提示</span></button
+            ><button id="restart" class="btn soft"><i data-icon="reset"></i>重拼</button
+            ><button id="next" class="btn blue"><span>下一个字</span><i data-icon="right"></i></button>
+          </nav>
+        </div>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="shade" hidden>
+      <section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading" tabindex="-1"></section>
+    </div>
+    <div id="notice" role="status"></div>
+    <audio id="effects" preload="none" playsinline></audio
+    ><audio id="reader" preload="none" playsinline></audio
+    ><noscript>请使用支持 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

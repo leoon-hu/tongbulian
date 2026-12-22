@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="c067" data-paper data-masthead>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#faf8f2" />
+    <title>我的阅读记录本</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/4c0f7a0dd6.css" />
+    <script defer src="./assets/5eccec6aa0.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header>
+      <div class="inside">
+        <div class="brand">
+          <svg width="39" height="39" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M3 12q11-1 18 6v22Q13 34 3 35z" fill="#23846c" />
+            <path d="M41 12q-10-1-18 6v22q8-6 18-5z" fill="#56ac8d" />
+            <path d="M22 15Q21 3 35 3q-1 12-13 12" fill="#92b75d" />
+            <path d="M19 14Q10 12 10 5q10 0 9 9" fill="#f4b451" />
+            <path
+              d="m9 20 7 2m-7 4 7 2m12-6 7-2m-7 8 7-2"
+              stroke="#fff"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          >阅读记录本
+        </div>
+        <nav>
+          <button data-tab="write" aria-pressed="true">写记录</button><button data-tab="list">阅读档案</button
+          ><button data-tab="month">阅读日历</button>
+        </nav>
+        <div class="tools">
+          <button id="export" aria-label="导出与打印"></button
+          ><button id="account" aria-label="个人资料和设置"></button>
+        </div>
+      </div>
+    </header>
+    <div class="body">
+      <div class="hero">
+        <div class="heroText">
+          <span id="today"></span>
+          <h1 id="greet">今天读了什么？</h1>
+          <p id="subtitle">记下书里的故事，也记下自己的想法。</p>
+        </div>
+        <div class="art">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 212" fill="none">
+            <defs>
+              <linearGradient id="orange" x2=".2" y2="1">
+                <stop stop-color="#ffbc63" />
+                <stop offset="1" stop-color="#f39b4c" />
+              </linearGradient>
+              <linearGradient id="page" x2="0" y2="1">
+                <stop stop-color="#fffdf6" />
+                <stop offset=".88" stop-color="#fff5d9" />
+                <stop offset="1" stop-color="#f9ddb1" />
+              </linearGradient>
+              <path id="leaf" d="M0 0Q-21-18-9-34Q4-33 0 0" />
+            </defs>
+            <ellipse cx="197" cy="181" rx="179" ry="13" fill="#94c6af" opacity=".24" />
+            <g stroke-linejoin="round" stroke-linecap="round">
+              <g transform="translate(58 146)">
+                <path d="M-7 4q7-43-13-74M3 6q4-58 24-83M0 3q-2-35-33-45" stroke="#4f997c" stroke-width="3" />
+                <g fill="#62aa86">
+                  <use href="#leaf" transform="translate(-15 -60) rotate(-20) scale(1.15)" />
+                  <use href="#leaf" transform="translate(14 -58) rotate(49) scale(1.1)" />
+                  <use href="#leaf" transform="translate(-2 -26) rotate(-66) scale(1.3)" />
+                </g>
+                <g fill="#95bd72">
+                  <use href="#leaf" transform="translate(-6 -37) rotate(33)" />
+                  <use href="#leaf" transform="translate(18 -37) rotate(94)" />
+                  <use href="#leaf" transform="translate(-25 -32) rotate(-32)" />
+                </g>
+                <path d="M-29-15h58l-8 43q-4 9-41 3Z" fill="#d7764f" />
+                <path d="M-24-13h46l-8 42q-13 3-31 0Z" fill="#f29b6c" />
+                <path d="M-30-18h62v11h-62z" fill="#feaf7f" />
+                <path d="M-12 6q6 5 12 0t12 0" stroke="#ffddb0" stroke-width="3" />
+              </g>
+              <g transform="translate(294 120) rotate(3)">
+                <path
+                  d="M0 36h72c-8 6-7 15 0 21H-3q-12-13 3-21"
+                  fill="#fff1c6"
+                  stroke="#217b76"
+                  stroke-width="5"
+                />
+                <path d="M-1 34h50c-9 7-10 18 0 25H-1Q-17 47-1 34" fill="#338d87" />
+                <path d="M-14 16h77q-5 9 0 19h-77" fill="#fff7dc" stroke="#dc8551" stroke-width="5" />
+                <path d="M-8 15h46q-7 12 0 21H-8z" fill="#f09e6a" />
+                <path d="M0-4h75q-7 10 0 19H0" fill="#fff7dc" stroke="#dfa038" stroke-width="5" />
+                <path d="M-14-6h62c-5 4-6 17 0 23h-64" fill="#f5bc53" />
+                <path d="M56-3v20l4-5 4 5V-3" fill="#ec7155" />
+              </g>
+              <path
+                d="M252 142Q331 140 297 80Q286 62 300 50C318 30 340 51 331 67"
+                stroke="#f4a454"
+                stroke-width="22"
+              />
+              <path d="M318 43q20 4 13 24" stroke="#ffe5ad" stroke-width="22" />
+              <path d="m291 78 12-7m-5 23 15-4" stroke="#d8753e" stroke-width="7" />
+              <ellipse cx="201" cy="144" rx="87" ry="53" fill="url(#orange)" />
+              <path
+                d="M128 86q-11-64-1-66 12-4 44 24 28-7 58-1 34-32 42-26 7 4 2 65 18 42-22 58-52 19-107 0-34-14-16-54"
+                fill="url(#orange)"
+              />
+              <path d="M136 66q-7-34-3-34 5-1 24 19m87-1q17-20 20-19 4 3-1 32" fill="#ee8066" />
+              <path d="M181 43q4 21 11 19l-1-21m11-1q0 32 7 25l6-25m7 2q-3 21 4 17l7-15" fill="#de7338" />
+              <path
+                d="M127 85q28 3 18 9-7 4-21 0m3 8q26-2 19 6l-16 4M275 82q-27 6-16 12l19-2m-1 9q-26-3-19 4l16 6"
+                fill="#df753d"
+              />
+              <path
+                d="M149 129q-12-10 6-20 13-7 24-4 9 3 15-6 7-8 15 0 7 9 15 6 31-5 34 18-6 23-54 25-41 1-55-19"
+                fill="#fff1d8"
+              />
+              <g fill="#46362b">
+                <ellipse cx="170" cy="92" rx="5.6" ry="8" />
+                <ellipse cx="232" cy="92" rx="5.6" ry="8" />
+                <circle cx="172" cy="89" r="2" fill="white" />
+                <circle cx="234" cy="89" r="2" fill="white" />
+              </g>
+              <g stroke="#365451" stroke-width="3.4">
+                <circle cx="170" cy="92" r="19" />
+                <circle cx="232" cy="92" r="19" />
+                <path d="M189 92q12-9 24 0m-62-3-16-5m116 4 15-5" />
+              </g>
+              <path d="M195 104q6-4 13 0l-6 6z" fill="#834630" />
+              <path d="M192 112q4 7 10-2 5 8 10 1" stroke="#603c2c" stroke-width="2.4" />
+              <path d="m143 110-25-1m25 7-19 5m137-13 23-2m-23 9 18 4" stroke="#704d35" stroke-width="2.3" />
+              <path
+                d="M92 136q57-11 109 21 58-30 114-18l-16 49q-46-13-98 7-37-19-94-8z"
+                fill="#1a7068"
+                stroke="#185c57"
+                stroke-width="5"
+              />
+              <path
+                d="M98 131q51-13 103 19 41-29 106-16l-14 46q-43-11-92 10-37-18-91-9z"
+                fill="url(#page)"
+                stroke="#e8c595"
+                stroke-width="2"
+              />
+              <path d="M100 126q50-12 101 20 50-33 104-19l-14 48q-40-9-90 12-37-19-89-12z" fill="#fffdf1" />
+              <path d="M201 146v40" stroke="#ecd8ab" stroke-width="2" />
+              <g stroke="#ddcba1" stroke-width="2">
+                <path
+                  d="M121 145q35-3 65 12m-62-4q31-1 62 12m-59-4q29 0 57 11m35-15q22-11 58-13m-58 22q28-15 56-13m-55 20q15-8 38-10"
+                />
+              </g>
+              <path d="M251 158l9 20 3 11 5-7 8 3-10-30z" fill="#e17157" />
+              <path
+                d="M118 137q-9-20 13-23 18-1 20 21-5 14-33 2m137-1q-1-23 20-22 18 4 11 23-14 12-31-1"
+                fill="#ffdb9d"
+                stroke="#ea9b5b"
+                stroke-width="2"
+              />
+              <path d="M128 135v5m10-5v6m128-5v5m10-6v5" stroke="#d79a64" stroke-width="2" />
+              <path
+                d="M89 26q0 16 13 18-12 3-13 16-3-14-13-16 12-2 13-18M354 69q3 14 13 16-10 4-13 16-1-13-12-16 11-3 12-16"
+                fill="#f5b739"
+              />
+              <circle cx="106" cy="85" r="4" fill="#eda775" />
+              <circle cx="296" cy="19" r="4" fill="#8abf96" />
+            </g>
+            <text
+              x="363"
+              y="200"
+              text-anchor="end"
+              font-family="Microsoft YaHei,sans-serif"
+              font-size="10"
+              fill="#346449"
+              opacity=".5"
+            >
+              同步练
+            </text>
+          </svg>
+        </div>
+      </div>
+      <main>
+        <section id="write" class="panel">
+          <div class="heading">
+            <h2 id="entryHeading">写阅读记录</h2>
+            <div id="switch">
+              <button type="button" data-stage="p" aria-pressed="true">小学版</button
+              ><button type="button" data-stage="s">中学版</button>
+            </div>
+          </div>
+          <form id="entry">
+            <div class="fields">
+              <label class="wide"
+                >书名或篇名 <em>*</em
+                ><input
+                  id="title"
+                  name="title"
+                  maxlength="80"
+                  placeholder="输入今天读的书名"
+                  required
+                  list="books"
+                  autocomplete="off" /><datalist id="books"></datalist></label
+              ><label>作者<input id="author" name="author" maxlength="50" placeholder="作者姓名" /></label
+              ><label
+                >阅读日期 <em>*</em
+                ><input type="date" id="date" name="date" required min="1900-01-01" /></label
+              ><label
+                >阅读时长 <em>*</em>
+                <div class="unit">
+                  <input
+                    type="number"
+                    inputmode="numeric"
+                    id="mins"
+                    name="mins"
+                    min="1"
+                    max="1440"
+                    step="1"
+                    placeholder="20"
+                    required
+                  /><span>分钟</span>
+                </div></label
+              >
+              <div class="wide range">
+                <span>阅读页码</span>
+                <div class="pages">
+                  <input
+                    aria-label="起始页"
+                    placeholder="起始页"
+                    type="number"
+                    id="first"
+                    name="first"
+                    inputmode="numeric"
+                    min="1"
+                    max="99999"
+                  /><span>至</span
+                  ><input
+                    aria-label="结束页"
+                    placeholder="结束页"
+                    type="number"
+                    id="last"
+                    name="last"
+                    min="1"
+                    max="99999"
+                    inputmode="numeric"
+                  /><span id="pages">页</span>
+                </div>
+              </div>
+              <div class="doneBox">
+                <label><input type="checkbox" id="done" name="done" /> 已读完这本书</label>
+              </div>
+            </div>
+            <div class="rating">
+              <span>喜欢程度</span>
+              <div id="stars" role="group" aria-label="喜欢程度"></div>
+              <small id="starText"></small>
+            </div>
+            <div class="notes">
+              <label
+                ><span id="l0"></span><textarea id="n0" name="n0" rows="3" maxlength="3000"></textarea></label
+              ><label
+                ><span id="l1"></span><textarea id="n1" name="n1" rows="3" maxlength="3000"></textarea></label
+              ><label
+                ><span id="l2"></span><textarea id="n2" name="n2" rows="3" maxlength="3000"></textarea>
+              </label>
+            </div>
+            <div class="bar">
+              <div>
+                <button type="button" class="mutedBtn" id="clear">清空</button
+                ><span id="draft" role="status"></span>
+              </div>
+              <button class="primary" id="save" type="submit">保存记录</button>
+            </div>
+          </form>
+        </section>
+        <section id="list" class="panel" hidden>
+          <div class="heading">
+            <h2>阅读档案</h2>
+            <button class="primary small" data-tab="write">＋ 写记录</button>
+          </div>
+          <div class="filters">
+            <input
+              id="search"
+              placeholder="搜书名、作者、摘录或想法"
+              type="search"
+              aria-label="搜索记录"
+            /><select id="scope" aria-label="筛选">
+              <option value="">全部记录</option>
+              <option value="p">小学版</option>
+              <option value="s">中学版</option>
+              <option value="done">已读完</option>
+              <option value="open">阅读中</option>
+            </select>
+          </div>
+          <div class="results"></div>
+          <div id="items"></div>
+        </section>
+        <section id="month" class="panel" hidden>
+          <div class="heading">
+            <h2>阅读日历</h2>
+            <button id="now" class="link">回到今天</button>
+          </div>
+          <div id="bigCal"></div>
+          <div id="dayList"></div>
+        </section>
+        <aside>
+          <section class="panel insights">
+            <div class="heading">
+              <h2>本月足迹</h2>
+              <span id="monthLabel"></span>
+            </div>
+            <div id="stats"></div>
+            <div id="miniCal"></div>
+            <button id="monthLink" class="link" data-tab="month">查看阅读日历</button>
+          </section>
+          <section class="panel recent">
+            <div class="heading">
+              <h2>最近在读</h2>
+              <button class="link" data-tab="list">全部记录</button>
+            </div>
+            <div id="recent"></div>
+          </section>
+          <section class="tips" id="tip"></section>
+        </aside>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="toast" role="status"></div>
+    <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+    <input type="file" id="upload" accept=".json,application/json" hidden /><audio
+      id="saved"
+      preload="none"
+      data-file="./audio/saved.mp3"
+    ></audio>
+    <section id="print"></section>
+    <noscript>请使用支持 JavaScript 的浏览器打开阅读记录本。</noscript>
+  </body>
+</html>

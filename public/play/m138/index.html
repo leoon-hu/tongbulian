@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m138">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#33baf2" />
+    <title>找找位置 · 兴趣交友会</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/page.css?v=8a3919bf1c44" />
+    <script defer src="./assets/game.js?v=ca77b066c2f8"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="scene" aria-hidden="true"
+      ><source media="(orientation:portrait)" srcset="./art/smallpark.webp" />
+      <img src="./art/park.webp" alt="" fetchpriority="high"
+    /></picture>
+    <div id="app">
+      <header>
+        <div class="nav">
+          <button id="choose" aria-label="选关" title="选关"><i data-icon="grid"></i><span>选关</span></button
+          ><button id="stars" title="已收集的星星"><span id="score">0</span></button>
+        </div>
+        <h1><img alt="找找位置" draggable="false" src="./art/title.webp" fetchpriority="high" /></h1>
+        <div class="nav right">
+          <button id="help" title="怎么玩" aria-label="怎么玩"><i data-icon="help"></i></button
+          ><button id="sound" title="声音"></button>
+        </div>
+      </header>
+      <main>
+        <section class="status" aria-label="关卡进度">
+          <button id="stage" title="选择关卡"></button
+          ><button id="say" title="点击听一听">
+            <i data-icon="sound"></i><span id="line" aria-live="polite"></span>
+          </button>
+          <div id="progress"><i data-icon="people"></i><span id="total"></span></div>
+        </section>
+        <section id="field" aria-label="兴趣集合图">
+          <div id="venn">
+            <svg id="geometry" aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="warm" x1="0" y1="0" x2=".18" y2="1">
+                  <stop stop-color="#fff3df" />
+                  <stop offset="1" stop-color="#ffd9bb" />
+                </linearGradient>
+                <linearGradient id="cool" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#e3f8ff" />
+                  <stop offset="1" stop-color="#bbeaff" />
+                </linearGradient>
+                <linearGradient id="mix" x1="0" y1="0" x2="0.1" y2="1">
+                  <stop stop-color="#f4e9ff" />
+                  <stop offset="1" stop-color="#e1ccff" />
+                </linearGradient>
+                <clipPath id="lens"><ellipse cx="326" cy="250" rx="319" ry="241" /></clipPath>
+              </defs>
+              <ellipse cx="326" cy="250" rx="319" ry="241" fill="url(#warm)" />
+              <ellipse cx="674" cy="250" rx="319" ry="241" fill="url(#cool)" />
+              <ellipse cx="674" cy="250" rx="319" ry="241" fill="url(#mix)" clip-path="url(#lens)" />
+              <ellipse
+                vector-effect="non-scaling-stroke"
+                cx="326"
+                cy="250"
+                rx="319"
+                ry="241"
+                fill="none"
+                stroke="#ff9850"
+              />
+              <ellipse
+                vector-effect="non-scaling-stroke"
+                cx="674"
+                cy="250"
+                rx="319"
+                ry="241"
+                fill="none"
+                stroke="#41b6f6"
+              />
+            </svg>
+            <div class="topic first" id="topic1"></div>
+            <div class="topic second" id="topic2"></div>
+            <div class="slot a" id="slot1"></div>
+            <div class="slot b" id="slot2"></div>
+            <div class="slot c" id="slot3"></div>
+          </div>
+          <div class="slot outside" id="slot0" hidden></div>
+        </section>
+        <div id="lower">
+          <div id="turn">
+            <div class="prompt"><i data-icon="hand"></i><span>点一点，或拖动小朋友</span></div>
+            <section id="deck" aria-label="小朋友和兴趣"></section>
+          </div>
+          <section id="quiz" hidden aria-label="数一数"></section>
+          <div class="actions">
+            <button id="undo" class="plain"><i data-icon="undo"></i>撤销</button
+            ><button id="restart" class="plain"><i data-icon="reset"></i>重来</button
+            ><button id="hint" class="honey"><img src="./art/light.webp" alt="" />提示</button
+            ><button id="check" class="green"></button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div id="shade" hidden>
+      <section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading" tabindex="-1"></section>
+    </div>
+    <div id="party" aria-hidden="true"></div>
+    <noscript>请打开浏览器的 JavaScript 功能。</noscript>
+  </body>
+</html>

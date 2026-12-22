@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m033" data-subject="math" data-paper data-masthead>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>加法小超市 · 商品价格加法练习</title>
+    <meta name="theme-color" content="#fffaf0" />
+    <meta
+      name="description"
+      content="选商品、算总价，练习整元、元角和元角分加法。支持自定义价格、闯关和查看解题步骤。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./assets/shop.webp" media="(min-width: 701px)" />
+    <link rel="preload" as="image" href="./assets/mini.webp" media="(max-width: 700px)" />
+    <link rel="stylesheet" href="./assets/main.css?v=e5c68f3f37" />
+    <script defer src="./assets/main.js?v=8eff3cfd43"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header>
+      <div class="bar bound">
+        <h1>
+          <svg width="50" height="50" viewBox="0 0 56 56" aria-hidden="true">
+            <rect x="6" y="18" width="44" height="33" rx="8" fill="#098876" />
+            <rect x="8" y="17" width="40" height="31" rx="6" fill="#27c5a0" />
+            <rect x="13" y="22" width="30" height="21" rx="5" fill="#fff6d8" />
+            <path
+              d="M6 20h44v6a6 6 0 01-10 0 7 7 0 01-12 0 7 7 0 01-12 0 6 6 0 01-10 0"
+              fill="#623a14"
+              opacity=".13"
+            />
+            <path
+              d="M2 18 9 6q1-2 4-2h30q3 0 4 2l7 12v2q0 5-5 5-4 0-6-4-5 8-10 0-5 8-10 0-5 8-10 0-2 4-6 4-5 0-5-5"
+              fill="#ff8b38"
+            />
+            <path d="m2 18 7-12q1-2 4-2h30q3 0 4 2l7 12" fill="#ffac45" />
+            <path d="M13 18 17 4h8l-2 14v2c0 7-10 7-10 0zm20 0L31 4h8l4 14v2c0 7-10 7-10 0z" fill="#fff8de" />
+            <g fill="#23443e">
+              <circle cx="21" cy="32" r="1.7" />
+              <circle cx="35" cy="32" r="1.7" />
+            </g>
+            <path d="M25 35q3 4 6 0" fill="none" stroke="#23443e" stroke-width="2" stroke-linecap="round" />
+            <path d="M17 36h2m18 0h2" stroke="#ffa285" stroke-linecap="round" stroke-width="2.6" /></svg
+          >加法小超市
+        </h1>
+        <nav id="modes" aria-label="练习模式"></nav>
+        <div id="tools"></div>
+      </div>
+    </header>
+    <main class="bound">
+      <section id="store">
+        <div class="hero">
+          <picture
+            ><source media="(max-width: 700px)" srcset="./assets/mini.webp" />
+            <img fetchpriority="high" src="./assets/shop.webp" width="1550" height="402" alt=""
+          /></picture>
+          <div id="welcome"></div>
+        </div>
+        <div id="shelf"></div>
+      </section>
+      <div id="shade" data-act="closeCart" hidden></div>
+      <aside id="register" aria-label="购物篮与收银台"></aside>
+    </main>
+    <div id="dock"></div>
+    <div id="layer" hidden></div>
+    <div role="status" id="toast" hidden></div>
+    <noscript>请在浏览器中开启 JavaScript 后再来购物。</noscript>
+  </body>
+</html>

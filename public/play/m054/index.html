@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m054" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#cbe7b6" />
+    <title>铺地板 · 小小拼铺师</title>
+    <meta
+      name="description"
+      content="用不同形状的地砖铺满小屋，学旋转、拼组、行列和面积。24 关，支持语音讲解、自由拼铺和分步提示。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/room.css?v=ad46e0f781e2" />
+    <script defer src="./assets/room.js?v=f00ef524dbcc"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="defs" aria-hidden="true"></div>
+    <div class="room" aria-hidden="true">
+      <picture
+        ><source media="(max-width:660px)" srcset="./art/small.webp" />
+        <source media="(max-width:1100px)" srcset="./art/room.webp" />
+        <img src="./art/wood.webp" alt="" draggable="false" fetchpriority="high"
+      /></picture>
+    </div>
+    <div id="page">
+      <header>
+        <nav id="left" aria-label="选择玩法"></nav>
+        <h1>
+          <picture
+            ><source media="(max-width:700px)" srcset="./art/dog.webp" />
+            <img
+              width="870"
+              height="268"
+              src="./art/logo.webp"
+              alt="铺地板"
+              draggable="false"
+              fetchpriority="high"
+          /></picture>
+        </h1>
+        <nav id="right" aria-label="星星与设置"></nav>
+      </header>
+      <main id="game" aria-label="铺地板"></main>
+    </div>
+    <div id="shade" hidden>
+      <section id="modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="heading"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="live" class="sr" aria-live="polite"></div>
+    <audio id="voice" preload="none"></audio><audio id="fx" preload="none"></audio
+    ><noscript>请用支持 JavaScript 的浏览器打开。</noscript>
+  </body>
+</html>

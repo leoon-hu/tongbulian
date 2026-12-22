@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="m120" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#83dbff" />
+    <title>小学数学工具箱 · 一至六年级互动学习工具集</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./art/sky.webp" as="image" />
+    <link rel="stylesheet" href="./assets/base.css?v=1522829e42" />
+    <script defer src="./assets/main.js?v=1522829e42"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="sky">
+      <header class="wrap">
+        <label class="grade"
+          ><i>hat</i><span id="gradeText">全部年级</span><i>down</i
+          ><select aria-label="按年级筛选" id="grade">
+            <option value="0">全部年级</option>
+            <option value="1">一年级</option>
+            <option value="2">二年级</option>
+            <option value="3">三年级</option>
+            <option value="4">四年级</option>
+            <option value="5">五年级</option>
+            <option value="6">六年级</option>
+          </select></label
+        >
+        <div class="actions">
+          <button data-do="search" class="circle" aria-label="搜索工具"><i>search</i></button
+          ><button data-do="sound" class="circle" aria-label="关闭音效"><i>sound</i></button
+          ><button data-do="records"><i>chart</i>学习记录</button>
+        </div>
+      </header>
+      <div class="cover wrap">
+        <div class="slogan">
+          <h1>
+            <img src="./art/title.webp" fetchpriority="high" alt="小学数学工具箱" width="1040" height="250" />
+          </h1>
+          <button data-do="daily" class="daily"><i>cup</i><span>每日挑战</span><i>arrow</i></button>
+        </div>
+        <img
+          class="bunny"
+          src="./art/bunny.webp"
+          fetchpriority="high"
+          alt=""
+          draggable="false"
+          width="740"
+          height="449"
+        />
+      </div>
+    </div>
+    <main class="wrap">
+      <nav aria-label="工具分类" id="cats"></nav>
+      <div id="find" hidden>
+        <i>search</i
+        ><input
+          id="keywords"
+          type="search"
+          maxlength="36"
+          placeholder="搜索工具，例如面积、钟表、乘法"
+          aria-label="搜索工具"
+        /><button data-do="search">取消</button>
+      </div>
+      <div id="cards"></div>
+    </main>
+    <dialog id="panel" aria-labelledby="caption"></dialog>
+    <audio id="fx" preload="none" playsinline></audio><audio id="voice" preload="none" playsinline></audio>
+    <div id="msg" role="status"></div>
+    <noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
+  </body>
+</html>

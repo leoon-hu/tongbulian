@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c059" data-subject="chinese">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#b8f3e8" />
+    <meta name="author" content="play" />
+    <title>汉字医院 · 小学语文</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="img/panda900.webp?v=503541439f" media="(max-width:540px)" />
+    <link rel="stylesheet" href="style.css?v=4e5da33e7d" />
+    <script defer src="app.js?v=2f63d83ba9"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <picture
+          ><source media="(max-width:540px)" srcset="img/panda900.webp?v=503541439f" />
+          <img alt="" src="img/panda1560.webp?v=742d77eebe" fetchpriority="high" width="1560" height="520"
+        /></picture>
+        <div class="logo">
+          <b>小 学 语 文</b>
+          <h1>汉字<em>医院</em></h1>
+          <div>
+            <button id="sound" data-a="sound" aria-label="游戏音效"></button
+            ><button data-a="help" id="help" aria-label="玩法说明"></button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <nav>
+          <button id="level" data-a="levels"></button><button id="points" data-a="stats"></button
+          ><button id="errors" data-a="errors"></button>
+        </nav>
+        <section>
+          <div class="profile"><span id="unit"></span><span id="steps"></span></div>
+          <h2 id="task"></h2>
+          <div id="sentence"></div>
+          <div id="box"></div>
+          <div id="status" role="status"></div>
+          <div id="tools"></div>
+        </section>
+      </main>
+    </div>
+    <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    <div id="veil" hidden>
+      <div id="dialog" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="dlgtitle"></div>
+    </div>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

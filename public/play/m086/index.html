@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m086" data-subject="math" data-paper>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ebf5ff" />
+    <meta
+      name="description"
+      content="小学数学应用题生成器，选年级、题型和难度，在线答题、听思路，生成独立的练习卷和答案页。"
+    />
+    <title>数学应用题生成器</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" media="(max-width:640px)" href="./art/mini.webp" />
+    <link rel="preload" as="image" media="(min-width:641px)" href="./art/cover.webp" />
+    <link rel="stylesheet" href="./assets/style.css?v=70d711f1af" />
+    <script defer src="./assets/reader.js?v=42a89f108b"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main>
+      <nav id="bar" aria-label="练习工具"></nav>
+      <header>
+        <picture
+          ><source media="(max-width:640px)" srcset="./art/mini.webp" />
+          <img
+            src="./art/cover.webp"
+            width="1500"
+            height="500"
+            fetchpriority="high"
+            alt="戴眼镜的小熊猫拿着铅笔，准备和你一起解题"
+            draggable="false"
+        /></picture>
+        <div>
+          <h1><span>数学</span>应用题生成器</h1>
+          <p>从生活中找数学，一步步学会解题</p>
+        </div>
+      </header>
+      <div id="app"></div>
+      <noscript>请开启 JavaScript 后开始练习。</noscript>
+    </main>
+    <div id="modal" hidden></div>
+    <div id="toast" hidden role="status"></div>
+    <div id="paperPrint"></div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio>
+  </body>
+</html>

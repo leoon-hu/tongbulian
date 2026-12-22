@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c014" data-subject="chinese" data-paper>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>二十四节气 · 四季图鉴</title>
+    <meta name="description" content="在二十四幅图画中读懂节气，听讲解，查日期，找一找身边的四季变化。" />
+    <meta name="theme-color" content="#faf8ef" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" media="(max-width:700px)" href="./art/small.webp" />
+    <link rel="preload" as="image" media="(min-width:701px)" href="./art/spring.webp" />
+    <link href="./assets/solar.css?v=a9ca533475c1" rel="stylesheet" />
+    <script defer src="./assets/solar.js?v=815a94a44972"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header class="wrap">
+      <h1>
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="28" fill="#ecf0d9" />
+          <circle cx="37" cy="16" r="9.5" fill="#ef804f" />
+          <path d="M3 37Q3 23 16 11Q29 26 48 31L58 27Q58 48 37 56L22 54Z" fill="#8db582" />
+          <path d="M5 41Q18 16 28 21Q36 28 53 38L48 50Q24 67 5 41" fill="#478671" />
+          <path d="M2 30Q14 43 26 40Q44 26 58 27Q59 44 44 54Q13 67 2 30" fill="#175b4d" />
+          <path d="M43 32Q12 45 35 46T28 59Q54 47 39 45T43 32" fill="#fcf9ec" /></svg
+        >二十四节气
+      </h1>
+      <nav aria-label="节气工具"></nav>
+    </header>
+    <main class="wrap">
+      <section id="hero" aria-label="节气图鉴"></section>
+      <section class="selector" aria-label="切换节气">
+        <div id="seasons"></div>
+        <div id="strip"></div>
+      </section>
+      <section id="lesson"></section>
+    </main>
+    <footer class="wrap">
+      <div id="footerTools"></div>
+      &ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;
+    </footer>
+    <div id="curtain" hidden>
+      <section
+        id="panel"
+        aria-modal="true"
+        role="dialog"
+        aria-labelledby="dialogName"
+        tabindex="-1"
+      ></section>
+    </div>
+    <div id="message" role="status"></div>
+    <audio id="speech" preload="none"></audio><audio id="fx" preload="none"></audio
+    ><noscript>请使用支持 JavaScript 的浏览器打开图鉴。</noscript>
+  </body>
+</html>

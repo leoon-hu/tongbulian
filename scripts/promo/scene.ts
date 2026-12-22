@@ -1,13 +1,13 @@
 /**
  * 首页宣传片（需求 F1）的画面与声音：scripts/promo.mjs 用无头 Chrome 打开这一页，一帧一帧画、截图交给 ffmpeg 编码。
  * 画面：1280×720 的舞台，五段——对战（答对课本题就得分 → 谁先答对 8 题谁赢）→ 游戏墙（N 种对战游戏）→ 怎么玩
- * （一个人、两个人、一群人）→ 打怪兽（打倒）→ 片尾（图标、人教版几年级哪几门课、免费无广告、网址，课本封面在后面走）。
+ * （一个人、两个人、一群人）→ 打怪兽（打倒）→ 片尾（图标、人教版几年级哪几门课、多少个小活动、免费无广告、网址，课本封面和学习活动的插画在后面走）。
  * 游戏画面就是竞技场里的游戏模块本身（battle/games、boss-dino），按帧推进；界面照竞技场 iPad 版的样子画（颜色、卡片、拼音）。
  * 所有动画都由 frame(i) 按时间算出来：没有 CSS 动画、过渡、定时器，同一帧号永远画出同一个样子（截图慢也不影响）。
  * 声音：audio() 用 OfflineAudioContext 一次渲染——背景乐（照 battle/music.ts 赛跑与 Boss 战两首曲子的音色和旋律重新编排）、
  * 音效（battle/sfx.ts 的 playSfx 本身，把它用的 AudioContext 换成带虚拟时钟的离线上下文）、旁白（Edge 神经语音，
  * promo.mjs 按 window.__promo.voice 合成好传进来）；时间点和画面共用下面的时间表。
- * 地址参数：lang = zh | en；kp = 知识点总数；grades = 「1-6」；subjects = 「math,chinese」；site = 片尾网址（没有就不画）。
+ * 地址参数：lang = zh | en；kp = 知识点总数；acts = 学习活动总数；grades = 「1-6」；subjects = 「math,chinese」；site = 片尾网址（没有就不画）。
  */
 import '@/styles/tokens.css'
 import { createApp } from 'vue'
@@ -30,6 +30,7 @@ const DT = 1 / FPS
 const params = new URLSearchParams(location.search)
 const LANG: 'zh' | 'en' = params.get('lang') === 'en' ? 'en' : 'zh'
 const KP = Number(params.get('kp') ?? 0)
+const ACTS = Number(params.get('acts') ?? 0)
 const [GRADE_LO, GRADE_HI] = (params.get('grades') ?? '1-6').split('-').map(Number) as [number, number]
 const SUBJECT_IDS = (params.get('subjects') ?? 'math,chinese').split(',').filter(Boolean)
 const SITE = params.get('site') ?? ''
@@ -109,7 +110,7 @@ const TEXT = {
     ]
       .filter(Boolean)
       .join(' · '),
-    badges: ['免费', '无广告', '不用注册'],
+    badges: [ACTS ? `${ACTS} 个小活动` : '', '免费', '无广告', '不用注册'].filter(Boolean),
   },
   en: {
     captions: [
@@ -138,7 +139,7 @@ const TEXT = {
     name: 'Chapter Practice',
     edition: 'Battle',
     sub: [GRADE_LO === GRADE_HI ? `Grade ${GRADE_LO}` : `Grades ${GRADE_LO}–${GRADE_HI}`, subjects(1, ', '), KP ? `${KP} topics` : ''].filter(Boolean).join(' · '),
-    badges: ['Free', 'No ads', 'No sign-up'],
+    badges: [ACTS ? `${ACTS} activities` : '', 'Free', 'No ads', 'No sign-up'].filter(Boolean),
   },
 }[LANG]
 
@@ -436,21 +437,24 @@ const modeCards = MODE_IDS.map((id, i) => {
 
 // —— 片尾 ——
 const endLayer = el('div', 'layer', stage)
-function coverRow(subject: string, top: number): HTMLElement {
-  const row = el('div', 'cover-row', endLayer)
+function coverRow(srcs: string[], top: number, cls = ''): HTMLElement {
+  const row = el('div', `cover-row ${cls}`, endLayer)
   style(row, { top: `${top}px` })
-  const ids = [1, 2, 3, 4, 5, 6].flatMap((g) => [`${subject}-g${g}-s1`, `${subject}-g${g}-s2`])
   // 两遍接起来，往一个方向一直走也不露底
-  for (const id of [...ids, ...ids]) {
-    const img = el('img', '', row)
-    img.src = `/covers/${id}.webp`
+  for (const src of [...srcs, ...srcs]) {
+    const img = el('img', '', el('span', '', row))
+    img.src = src
     img.alt = ''
   }
   return row
 }
-const COVER_ROW_W = 12 * (112 + 18)
-const rowTop = coverRow('math', -18)
-const rowBottom = coverRow('chinese', 578)
+/** 上一排课本（数学、语文各六本上册），下一排学习活动的插画（挑画面各不相同的） */
+const BOOKS = [1, 2, 3, 4, 5, 6].flatMap((g) => [`/covers/math-g${g}-s1.webp`, `/covers/chinese-g${g}-s1.webp`])
+const PLAYS = 'm005 c023 m055 c062 m059 c004 m063 c080 m030 m013 m072 m081'.split(' ').map((id) => `/play/covers/${id}.webp`)
+const BOOK_ROW_W = 12 * (112 + 18)
+const PLAY_ROW_W = 12 * (172 + 18)
+const rowTop = coverRow(BOOKS, -18)
+const rowBottom = coverRow(PLAYS, 576, 'plays')
 const endFade = el('div', 'layer', endLayer)
 endFade.id = 'end-fade'
 const brand = el('div', `brand${LANG === 'en' ? ' en' : ''}`, endLayer)
@@ -934,11 +938,11 @@ function frameEnd(t: number): void {
   const vis = t >= END_IN - 0.05
   show(endLayer, vis)
   if (!vis) return
-  // 两排课本封面（上数学、下语文）：一排往左、一排往右；每帧整 1 像素地走、不转角度，编码时只是平移，几乎不占码率
+  // 上一排课本封面、下一排活动插画：一排往左、一排往右；每帧整 1 像素地走、不转角度，编码时只是平移，几乎不占码率
   const k = ease.outCubic(seg(t, END_IN, END_IN + 0.5))
   const drift = Math.round((t - END_IN) * FPS)
-  style(rowTop, { transform: `translate(${-(drift % COVER_ROW_W) - 40}px, ${Math.round(-120 * (1 - k))}px)`, opacity: k })
-  style(rowBottom, { transform: `translate(${-COVER_ROW_W + (drift % COVER_ROW_W) - 40}px, ${Math.round(120 * (1 - k))}px)`, opacity: k })
+  style(rowTop, { transform: `translate(${-(drift % BOOK_ROW_W) - 40}px, ${Math.round(-120 * (1 - k))}px)`, opacity: k })
+  style(rowBottom, { transform: `translate(${-PLAY_ROW_W + (drift % PLAY_ROW_W) - 40}px, ${Math.round(120 * (1 - k))}px)`, opacity: k })
   style(endFade, { opacity: k })
   const ik = popScale(t, END_IN + 0.08, 0.5, 2.6)
   style(icon, { transform: `scale(${ik}) rotate(${lerp(-30, 0, ik)}deg)`, opacity: t >= END_IN + 0.08 ? 1 : 0 })
@@ -1050,7 +1054,7 @@ function sfxCues(): Cue[] {
   cues.push([KO_AT + 0.08, 'deflate', 1, 0.8], [KO_AT + 0.2, 'cheer', 1, 0.6], [KO_AT + 0.35, 'jingle', 1, 0.8])
   cues.push([FLASH_AT, 'whoosh', 1.2, 0.5])
   cues.push([END_IN + 0.08, 'boing', 1, 0.7], [END_IN + 0.1, 'sparkle', 1, 0.6], [END_IN + 0.36, 'pop', 1.2, 0.5])
-  for (let i = 0; i < 3; i++) cues.push([END_IN + 0.62 + i * 0.1, 'tap', 1.2 + i * 0.1, 0.5])
+  for (let i = 0; i < badges.length; i++) cues.push([END_IN + 0.62 + i * 0.1, 'tap', 1.2 + i * 0.1, 0.5])
   return cues.sort((a, b) => a[0] - b[0])
 }
 

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m127" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0953" />
+    <meta
+      name="description"
+      content="探索五颗星球的计时法，拨动星球时钟，学习时间换算、进位、借位和跨天计算。"
+    />
+    <title>星球计算法 · 星际计时大冒险</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="space.css?v=5d871de24" />
+    <script src="flight.js?v=4778797f9" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true" width="0" height="0">
+      <defs>
+        <linearGradient id="gold" x2=".25" y2="1">
+          <stop stop-color="#fff69a" />
+          <stop offset=".5" stop-color="#ffdd26" />
+          <stop offset="1" stop-color="#ff990a" />
+        </linearGradient>
+        <linearGradient id="ice" x2=".7" y2="1">
+          <stop stop-color="white" />
+          <stop offset=".6" stop-color="#ebfbff" />
+          <stop offset="1" stop-color="#a6bfff" />
+        </linearGradient>
+        <linearGradient id="aqua" x2=".7" y2="1">
+          <stop stop-color="#a9ffff" />
+          <stop offset="1" stop-color="#0b97f5" />
+        </linearGradient>
+        <linearGradient id="pink" x2="0" y2="1">
+          <stop stop-color="#ffac91" />
+          <stop offset=".6" stop-color="#ff6654" />
+          <stop offset="1" stop-color="#d6355d" />
+        </linearGradient>
+        <linearGradient id="vio" x2="0.25" y2="1">
+          <stop stop-color="#fdbeff" />
+          <stop offset=".46" stop-color="#c479fb" />
+          <stop offset="1" stop-color="#633dd4" />
+        </linearGradient>
+        <symbol id="rocket" viewBox="0 0 48 48">
+          <path fill="#ec6453" d="M10 28 21 38Q13 46 1 47Q2 36 10 28Z" />
+          <path fill="url(#gold)" d="M13 28 20 35Q16 42 5 43Q6 31 13 28" />
+          <path
+            stroke="#ba2458"
+            stroke-width="1.3"
+            fill="url(#pink)"
+            d="M13 27 1 26Q5 12 22 16L32 26Q36 43 22 47L21 35Z"
+          />
+          <path fill="#5252ac" d="m10 29 3-5 11 11-5 3Z" />
+          <path fill="url(#ice)" stroke="white" stroke-width="1" d="M12 25Q24 1 46 2Q47 24 23 36Z" />
+          <path fill="url(#pink)" d="M31 4Q38 1 46.5 1.5Q47 10 44 17Q35 13 31 4Z" />
+          <circle cx="29" cy="19" r="7.1" fill="#7168d2" />
+          <circle cx="29" cy="19" r="5.4" fill="url(#aqua)" />
+          <circle cx="27" cy="17" r="2.1" fill="white" />
+          <path fill="url(#pink)" d="M22 26Q21 34 10 38Q13 27 22 26" />
+        </symbol>
+        <symbol id="star" viewBox="0 0 40 40">
+          <path
+            fill="#ec8315"
+            stroke="#ad5209"
+            stroke-width="1.5"
+            d="M17 5Q20 0 23 5L27 12 36 14Q40 15 37 20L31 26 32 35Q32 39 27 37L20 33 12 37Q7 39 8 34L9 26 3 20Q0 15 4 14L13 12Z"
+          />
+          <path
+            fill="url(#gold)"
+            stroke="#ffbe29"
+            stroke-width="1.6"
+            d="M17 4Q20-1 23 4L27 12 36 13Q40 14 37 18L30 24 32 33Q32 37 27 35L20 31 12 35Q7 37 8 33L10 24 3 18Q0 14 4 13L13 12Z"
+          />
+          <path stroke="#fffddd" stroke-width="3" stroke-linecap="round" d="M17 12 20 6M7 16 12 15" />
+        </symbol>
+        <symbol id="planet" viewBox="0 0 40 40">
+          <g transform="rotate(-24 20 20)">
+            <ellipse cx="20" cy="20" rx="19.2" ry="5.1" stroke="#ffac34" stroke-width="2.7" fill="none" />
+            <circle cx="20" cy="20" r="14" fill="url(#vio)" stroke="#e7c6ff" stroke-width="1.4" />
+            <path
+              d="M11 11Q15 8 20 8"
+              stroke="#ffe8ff"
+              fill="none"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <circle cx="26" cy="15" r="2.7" fill="#8650cf" />
+            <path d="M.8 20A19.2 5.1 0 0 0 39.2 20" fill="none" stroke="url(#gold)" stroke-width="3.3" />
+          </g>
+        </symbol>
+        <symbol id="lab" viewBox="0 0 40 40">
+          <path
+            d="M15 5V17L5 31Q2 36 10 36H31Q38 36 35 31L25 17V5Z"
+            fill="#637df6"
+            stroke="#cef6ff"
+            stroke-width="3"
+          />
+          <path d="M12 24Q16 21 21 24T28 23L34 33Q34 35 30 35H10Q5 35 7 32Z" fill="#38f8f9" />
+          <path stroke="url(#ice)" d="M13 5H27" stroke-width="5" stroke-linecap="round" />
+          <circle cx="19" cy="17" r="2" fill="#b5faff" />
+          <circle cx="15" cy="30" r="2.5" fill="white" />
+          <circle cx="31" cy="11" r="3" fill="#57ffdc" />
+        </symbol>
+        <symbol id="notebook" viewBox="0 0 40 40">
+          <g transform="rotate(9 20 20)">
+            <rect x="7" y="4" width="27" height="34" rx="5" fill="#a63565" />
+            <rect x="7" y="4" width="27" height="32" rx="5" fill="#fff6e9" />
+            <rect
+              x="7"
+              y="2"
+              width="27"
+              height="31"
+              rx="5"
+              fill="url(#pink)"
+              stroke="#ffcab0"
+              stroke-width="1.6"
+            />
+            <path d="M18 13 26 21M18 21 26 13" stroke="#fff9e8" stroke-width="3.4" stroke-linecap="round" />
+            <path stroke="#dceaff" stroke-width="4" stroke-linecap="round" d="M4 9H11M4 18H11M4 27H11" />
+          </g>
+        </symbol>
+        <symbol id="bulb" viewBox="0 0 36 36">
+          <path
+            fill="url(#gold)"
+            stroke="#f3990b"
+            stroke-width="2"
+            d="M13 26C13 21 7 21 7 13A11 11 0 0 1 29 13C29 21 23 21 23 26Z"
+          />
+          <path d="M12 12Q13 7 17 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path fill="none" stroke="#d88408" stroke-width="2" d="M14 14 18 18 22 14M18 18V26" />
+          <path fill="#7e93e0" stroke="#4c5793" stroke-width="2" d="M12 25H24V30Q18 37 12 30Z" />
+          <path stroke="#c7d7ff" stroke-width="1.7" d="M13 28H23" />
+        </symbol>
+        <symbol id="speaker" viewBox="0 0 32 32">
+          <path fill="currentColor" d="M2 12Q2 10 5 10H9L15 5Q18 3 18 7V25Q18 29 15 27L9 22H5Q2 22 2 20Z" />
+          <path
+            d="M22 11Q26 16 22 21M26 6Q34 16 26 26"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2.7"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="silent" viewBox="0 0 32 32">
+          <path fill="currentColor" d="M2 12Q2 10 5 10H9L15 5Q18 3 18 7V25Q18 29 15 27L9 22H5Q2 22 2 20Z" />
+          <path d="M22 12 30 20M22 20 30 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path
+            d="M5 9 12 16 19 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3.5"
+          />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+          <path
+            d="M5 5 19 19M5 19 19 5"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3"
+          />
+        </symbol>
+        <symbol id="minus" viewBox="0 0 24 24">
+          <path d="M5 12H19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24">
+          <path d="M5 12H19M12 5V19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+        </symbol>
+        <symbol id="flag" viewBox="0 0 36 36">
+          <path fill="url(#gold)" d="M7 5C17-2 20 13 34 5L30 20C18 27 15 13 9 21Z" />
+          <path d="M6 4 10 32" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="6" cy="4" r="3" fill="#fff1a4" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="scene">
+      <div class="universe" aria-hidden="true">
+        <picture
+          ><source media="(max-width:820px)" srcset="img/panorama870.webp" />
+          <img fetchpriority="high" src="img/panorama1586.webp" alt=""
+        /></picture>
+        <div class="terrain"></div>
+      </div>
+      <div class="glints" aria-hidden="true"></div>
+      <header>
+        <h1>
+          <svg class="icon" aria-hidden="true"><use href="#rocket" /></svg><span>星球<b>计算法</b></span>
+        </h1>
+        <div class="indicators">
+          <button class="glass" id="score" data-act="stats">
+            <svg class="icon" aria-hidden="true"><use href="#star" /></svg><b id="total">0</b></button
+          ><button class="glass circle" id="sound" data-act="sound" aria-label="关闭声音">
+            <svg class="icon" aria-hidden="true"><use href="#speaker" /></svg></button
+          ><button class="glass circle help" data-act="help" aria-label="游戏说明"><b>?</b></button>
+        </div>
+      </header>
+      <div class="journey">
+        <div class="deck">
+          <button id="world" class="glass" data-act="map">
+            <svg class="icon" aria-hidden="true"><use href="#planet" /></svg><span id="name"></span
+            ><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></button
+          ><button id="pilot" data-act="hint" aria-label="请小宇航员提示">
+            <picture
+              ><source media="(max-width:820px)" srcset="img/pilot256.webp" />
+              <img src="img/pilot590.webp" fetchpriority="high" alt=""
+            /></picture></button
+          ><button id="clock" data-act="lab" aria-label="星球时钟，打开拨钟实验室">
+            <i class="bolt"></i><i class="bolt"></i><i class="bolt"></i><i class="bolt"></i>
+            <div class="screen"><div id="face" class="face"></div></div></button
+          ><button class="glass" id="rules" data-act="lab"></button>
+        </div>
+        <section class="card" aria-label="星球任务">
+          <div class="status">
+            <button id="mission" data-act="levels">
+              <svg class="icon" aria-hidden="true"><use href="#flag" /></svg><span id="number"></span>
+            </button>
+            <div id="trail" aria-hidden="true"></div>
+            <button class="small" id="speak" data-act="read">
+              <svg class="icon" aria-hidden="true"><use href="#speaker" /></svg><span>读题</span></button
+            ><button class="small" id="hint" data-act="hint">
+              <svg class="icon" aria-hidden="true"><use href="#bulb" /></svg>提示
+            </button>
+          </div>
+          <div id="question" aria-live="polite"></div>
+          <form id="quiz" autocomplete="off">
+            <div id="fields"></div>
+            <button type="submit" class="launch" id="send">
+              <svg class="icon" aria-hidden="true"><use href="#rocket" /></svg><span>提交答案</span><i></i>
+            </button>
+          </form>
+        </section>
+        <nav aria-label="星际工具">
+          <button class="glass" data-act="map">
+            <svg class="icon" aria-hidden="true"><use href="#planet" /></svg>星球地图</button
+          ><button class="glass" data-act="lab">
+            <svg class="icon" aria-hidden="true"><use href="#lab" /></svg>拨钟实验室</button
+          ><button class="glass" data-act="book">
+            <svg class="icon" aria-hidden="true"><use href="#notebook" /></svg>错题本<span
+              id="badge"
+              hidden
+            ></span>
+          </button>
+        </nav>
+      </div>
+    </main>
+    <div id="overlay" hidden>
+      <section id="box" role="dialog" aria-modal="true" aria-labelledby="title" tabindex="-1">
+        <button class="x" data-act="close" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+        </button>
+        <h2 id="title"></h2>
+        <div id="content"></div>
+      </section>
+    </div>
+    <div id="stars" aria-hidden="true"></div>
+    <div id="message" role="status" hidden></div>
+  </body>
+</html>

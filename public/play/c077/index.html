@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c077" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>儿童识字乐园</title>
+    <meta name="theme-color" content="#e4f6ff" />
+    <meta
+      name="description"
+      content="跟小熊猫一起认字，探索动物、水果、家人、自然、学习、生活六个主题。听例句、看笔顺、描红、趣味闯关。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="park.css?v=05c71a7956" />
+    <script defer src="park.js?v=6af992729a"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+      <defs>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4.5v15L7 15H3z" fill="currentColor" />
+          <path d="M16 9q2 3 0 6m3-9q5 6 0 12" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3zM16 9l6 6m0-6-6 6" /></symbol>
+        <symbol id="pen" viewBox="0 0 24 24">
+          <path d="M4 15 16 3q1.5-1.5 3 0l2 2q1.5 1.5 0 3L9 20l-6 1zM14 5l5 5M4 15l5 5" />
+        </symbol>
+        <symbol id="heart" viewBox="0 0 24 24">
+          <path d="M12 21C9 18 2 14 2 8.3 2 2.5 9 1 12 6c3-5 10-3.5 10 2.3C22 14 15 18 12 21Z" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor" /></symbol>
+        <symbol id="stop" viewBox="0 0 24 24">
+          <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" />
+        </symbol>
+        <symbol id="game" viewBox="0 0 24 24">
+          <path d="M8 5h8c4 0 4 3 5 7l1 5c.3 3-2.1 4.2-4 2l-2-3H8l-2 3c-2 2.2-4.3 1-4-2l1-5c1-4 1-7 5-7Z" />
+          <path d="M6 10.5h4M8 8.5v4M15 11.5h.1M17.6 9h.1" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke-width="3.3" /></symbol>
+        <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+        <symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></symbol>
+        <symbol id="prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+        <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v7h7" /></symbol>
+        <symbol id="undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M4 9h9q8 0 8 7v3" /></symbol>
+        <symbol id="star" viewBox="0 0 24 24">
+          <path
+            d="m12 2 3.2 6.6 7.1.9-5.1 5.2 1.3 7.1L12 18.5l-6.5 3.3 1.3-7.1-5.1-5.2 7.1-.9z"
+            fill="currentColor"
+            stroke-width="1.7"
+          />
+        </symbol>
+        <symbol id="paw" viewBox="0 0 32 32">
+          <g fill="currentColor" stroke="none">
+            <ellipse cx="5" cy="13" rx="3.5" ry="5" transform="rotate(-28 5 13)" />
+            <ellipse cx="12" cy="7" rx="3.5" ry="5" />
+            <ellipse cx="21" cy="7" rx="3.5" ry="5" />
+            <ellipse cx="28" cy="13" rx="3.5" ry="5" transform="rotate(28 28 13)" />
+            <path d="M7 21q9-15 18 0c6 9-2 10-6 8q-3-1.6-6 0c-5 2-12 0-6-8" />
+          </g>
+        </symbol>
+        <symbol id="apple" viewBox="0 0 32 32">
+          <g stroke="none">
+            <path fill="#28bc76" d="M15 9q1-9 11-8Q24 10 15 9" />
+            <path fill="#ff5965" d="M16 10C-3 1 2 30 11 30q5-2 10 0c9 0 15-29-5-20Z" />
+          </g>
+          <path d="m16 11-3-7" stroke="#a96a37" stroke-width="2.9" />
+          <path d="M8 17q0-3 3-4" stroke="white" stroke-width="2.5" />
+        </symbol>
+        <symbol id="house" viewBox="0 0 32 32">
+          <path fill="#ffb248" stroke="none" d="M5 12h22v15q0 3-3 3H8q-3 0-3-3z" />
+          <path d="M3 15 16 4l13 11" stroke="#fe704e" stroke-width="5.5" />
+          <path d="M16 16q-6-4-6 1t6 7q6-3 6-7t-6-1" fill="white" stroke="none" />
+        </symbol>
+        <symbol id="leaf" viewBox="0 0 32 32">
+          <path fill="#42c786" stroke="none" d="M6 26C-6 2 22 8 29 2c2 14-3 30-23 24" />
+          <path d="M4 29q7-12 18-17" stroke="#19965d" stroke-width="3.1" />
+        </symbol>
+        <symbol id="book" viewBox="0 0 32 32">
+          <path d="M16 8Q9 3 2 5v21q6-2 14 2 8-4 14-2V5Q23 3 16 8" fill="#8d78f8" stroke="none" />
+          <path d="M16 9v17M6 12l5 1m10 0 5-1" stroke="white" />
+        </symbol>
+        <symbol id="car" viewBox="0 0 32 32">
+          <path d="M4 15 7 7q1-3 4-3h10q3 0 4 3l3 8" stroke="none" fill="#409bfa" />
+          <path d="m8 14 2-6h12l2 6Z" fill="#ddf8ff" stroke="none" />
+          <path d="M6 23v4m20-4v4" stroke="#355779" stroke-width="6" />
+          <rect x="1" y="13" width="30" height="12" rx="5" fill="#51affe" stroke="none" />
+          <path d="M7 19h1m16 0h1" stroke="white" stroke-width="4" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="app">
+      <header>
+        <picture
+          ><source media="(max-width:660px)" srcset="art/mini.webp" />
+          <img
+            src="art/garden.webp"
+            width="1890"
+            height="630"
+            fetchpriority="high"
+            alt="小熊猫和白兔打开星星故事书"
+        /></picture>
+        <div class="welcome">
+          <h1 aria-label="儿童识字乐园">
+            <span>儿</span><span>童</span><span>识</span><span>字</span><span>乐</span><span>园</span>
+          </h1>
+          <p>点图听读，跟着笔顺写一写</p>
+          <button class="sunny" data-action="games">
+            <svg class="ico"><use href="#game" /></svg>趣味闯关<svg class="ico arrow">
+              <use href="#next" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <main>
+        <nav id="topics" aria-label="选择识字主题"></nav>
+        <div class="bar">
+          <div class="heading">
+            <h2 id="name"></h2>
+            <span id="count"></span>
+          </div>
+          <div class="controls">
+            <button data-action="pinyin">拼音<i></i></button><button data-action="auto"></button
+            ><button data-action="faves">
+              <svg class="ico"><use href="#heart" /></svg>收藏
+            </button>
+          </div>
+        </div>
+        <section id="cards" aria-labelledby="name"></section>
+        <button id="up" data-action="up">回到顶部 ↑</button>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="audioBar" role="status" hidden></div>
+    <div id="shade" hidden>
+      <section id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogname">
+        <div class="mhead">
+          <button class="round" data-action="menu" aria-label="返回游戏菜单" hidden>
+            <svg class="ico"><use href="#prev" /></svg>
+          </button>
+          <h2 id="dialogname"></h2>
+          <button class="round" data-action="close" aria-label="关闭">
+            <svg class="ico"><use href="#x" /></svg>
+          </button>
+        </div>
+        <div id="body"></div>
+      </section>
+    </div>
+    <div id="toast" role="status"></div>
+    <noscript>请在浏览器中启用 JavaScript 后打开识字乐园。</noscript>
+  </body>
+</html>

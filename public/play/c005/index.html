@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c005" data-subject="chinese" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#321475" />
+    <meta name="author" content="play" />
+    <title>你演我猜 · 成语小剧场</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" media="(orientation:landscape)" href="./art/stage.webp" />
+    <link rel="preload" as="image" media="(orientation:portrait)" href="./art/stage-s.webp" />
+    <link rel="stylesheet" href="./assets/style.css?v=7443fc89c4" />
+    <script defer src="./assets/game.js?v=87d14637b9"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main id="world">
+      <div class="sparkles" aria-hidden="true"></div>
+      <header>
+        <button data-do="setup" class="glass" id="setup"><i data-icon="gear"></i>游戏设置</button
+        ><button data-do="back" class="glass" id="back" hidden><i data-icon="home"></i>大厅</button
+        ><b id="status"></b>
+        <div class="tools">
+          <button data-do="sound" class="glass circle" aria-label="音效" id="sound"></button
+          ><button data-do="help" class="glass circle" aria-label="游戏玩法"><i data-icon="help"></i></button>
+        </div>
+      </header>
+      <div id="hall">
+        <h1>
+          <picture
+            ><source media="(max-width:620px)" srcset="./art/sign-s.webp" />
+            <img src="./art/sign.webp" alt="你演我猜" fetchpriority="high" draggable="false" /></picture
+          ><span class="ribbon"><b>成语小剧场</b></span>
+        </h1>
+        <div class="cast" aria-hidden="true">
+          <div class="actor boy">
+            <picture
+              ><source media="(max-width:620px)" srcset="./art/boy-s.webp" />
+              <img src="./art/boy.webp" draggable="false" alt=""
+            /></picture>
+          </div>
+          <div class="actor girl">
+            <picture
+              ><source media="(max-width:620px)" srcset="./art/girl-s.webp" />
+              <img src="./art/girl.webp" draggable="false" alt="" /></picture
+            ><span>?</span>
+          </div>
+        </div>
+        <div class="starts">
+          <button data-do="coop" class="launch yellow"><i data-icon="play"></i>合作挑战</button
+          ><button data-do="team" class="launch blue"><i data-icon="team"></i>分组比赛</button>
+        </div>
+        <nav aria-label="更多玩法">
+          <button data-do="solo"><i></i>看图猜</button><button data-do="library"><i></i>成语库</button
+          ><button data-do="record"><i></i>成绩单</button>
+        </nav>
+      </div>
+      <section id="game" hidden></section>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+      <div id="fireworks" aria-hidden="true"></div>
+    </main>
+    <dialog aria-labelledby="modalTitle" id="modal"></dialog>
+    <audio id="fx" playsinline preload="none"></audio>
+    <div id="toast" role="status"></div>
+    <noscript>请开启 JavaScript 进入成语小剧场。</noscript>
+  </body>
+</html>

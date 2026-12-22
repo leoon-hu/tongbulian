@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m112" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#dcf4ec" />
+    <title>物体等分小课堂</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/game.css?v=7e7301bc19" />
+    <script src="./assets/game.js?v=7e7301bc19" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="scene" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 4/5)" srcset="./assets/mobile.webp" />
+      <img src="./assets/kitchen.webp" alt="" fetchpriority="high"
+    /></picture>
+    <div class="app">
+      <header>
+        <h1>
+          <img class="chef" src="./assets/a0.webp" alt="" fetchpriority="high" /><img
+            class="logo"
+            src="./assets/logo.webp"
+            alt="物体等分小课堂"
+            fetchpriority="high"
+          />
+        </h1>
+        <div class="hud">
+          <button id="awards" data-act="awards" class="hudbtn" aria-label="查看我的星星">
+            <i data-icon="star"></i><b id="score">0</b><small>/ 15</small></button
+          ><button id="sound" class="hudbtn" data-act="sound" aria-label="声音"></button
+          ><button id="help" class="hudbtn" data-act="help" aria-label="玩法说明">
+            <i data-icon="help"></i>
+          </button>
+        </div>
+      </header>
+      <nav aria-label="选择玩法">
+        <button data-act="mode:0" aria-pressed="true"><i data-icon="pie"></i>切一切</button
+        ><button data-act="mode:1" aria-pressed="false"><i data-icon="share"></i>分一分</button
+        ><button data-act="mode:2" aria-pressed="false"><i data-icon="flag"></i>闯一闯</button>
+      </nav>
+      <main id="stage">
+        <section id="table" aria-label="操作台"></section>
+        <section class="card" aria-label="任务与操作"><div id="panel"></div></section>
+      </main>
+    </div>
+    <dialog id="pop" aria-labelledby="caption"></dialog>
+    <div id="toast" role="status"></div>
+    <div id="party" aria-hidden="true"></div>
+    <div id="announce" aria-live="polite" class="sr"></div>
+    <noscript>请用支持 JavaScript 的浏览器打开。</noscript>
+  </body>
+</html>

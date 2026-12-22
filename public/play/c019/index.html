@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c019" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#d2eeff" />
+    <title>古诗天气预报</title>
+    <meta
+      name="description"
+      content="跟着古诗走过春夏秋冬，听趣味天气播报、猜诗中的天气，再来当一次小小播报员。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./art/s0.webp" />
+    <link rel="preload" as="image" media="(max-width: 680px)" href="./art/hostm.webp" />
+    <link rel="preload" as="image" media="(min-width: 681px)" href="./art/host.webp" />
+    <link href="./assets/play.css?v=ac583681a33a" rel="stylesheet" />
+    <script defer src="./assets/play.js?v=ad0d3a5f816e"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+      <defs>
+        <linearGradient id="sun" x2=".3" y2="1">
+          <stop stop-color="#fff488" />
+          <stop offset=".4" stop-color="#ffcd36" />
+          <stop offset="1" stop-color="#ff9418" />
+        </linearGradient>
+        <linearGradient id="cloud" x2=".3" y2="1">
+          <stop stop-color="#fff" />
+          <stop offset=".5" stop-color="#e4f6ff" />
+          <stop offset="1" stop-color="#8cc8ff" />
+        </linearGradient>
+        <linearGradient id="rain" x2=".2" y2="1">
+          <stop stop-color="#b6e6ff" />
+          <stop offset=".5" stop-color="#80bfff" />
+          <stop offset="1" stop-color="#4684e3" />
+        </linearGradient>
+        <linearGradient id="leaf" x2=".4" y2="1">
+          <stop stop-color="#adeb45" />
+          <stop offset="1" stop-color="#1bb477" />
+        </linearGradient>
+        <linearGradient id="fall" x2=".2" y2="1">
+          <stop stop-color="#ffc147" />
+          <stop offset="1" stop-color="#fc613d" />
+        </linearGradient>
+        <g id="sunny">
+          <path
+            d="M40 4v6M40 70v6M4 40h6M70 40h6M14.5 14.5l4.3 4.3M61.2 61.2l4.3 4.3M14.5 65.5l4.3-4.3M61.2 18.8l4.3-4.3"
+            stroke="#ffad17"
+            stroke-width="5.3"
+            stroke-linecap="round"
+          />
+          <circle cx="40" cy="40" r="23" fill="url(#sun)" stroke="#ffb01d" stroke-width="1.6" />
+          <path d="M24 35q3-11 15-12" fill="none" stroke="#fff6b0" stroke-width="4" stroke-linecap="round" />
+        </g>
+        <path id="puff" d="M18 60C-2 59 1 33 17 34C22 10 54 11 60 33C79 32 82 59 63 60Z" stroke-width="1.4" />
+        <path
+          id="moon"
+          d="M50 7C8 9 10 65 47 65Q69 65 75 41C56 52 36 31 50 7Z"
+          fill="url(#sun)"
+          stroke="#ffc04a"
+          stroke-width="1.4"
+        />
+        <path
+          id="flake"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linecap="round"
+          fill="none"
+          d="M40 5v70M31 12l9 8 9-8m-18 56 9-8 9 8M10 22l60 36M12 34l11-4-2-12M59 62l-2-12 11-4M10 58l60-36M12 46l11 4-2 12M59 18l-2 12 11 4"
+        />
+        <path id="sparkle" d="M8 0Q9 7 16 8Q9 9 8 16Q7 9 0 8Q7 7 8 0" fill="#ffbb25" />
+      </defs>
+    </svg>
+    <header class="wrap" id="top"></header>
+    <main class="wrap" id="main"></main>
+    <footer>
+      诗中天气由诗句想象而来，仅供学习和游戏。<b
+        >&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</b
+      >
+    </footer>
+    <div id="shade" hidden>
+      <section tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="title" id="modal"></section>
+    </div>
+    <div id="notice" role="status"></div>
+    <audio id="voice" preload="none"></audio><audio id="effect" preload="none"></audio
+    ><noscript>请在浏览器中开启 JavaScript，收听古诗和天气播报。</noscript>
+  </body>
+</html>

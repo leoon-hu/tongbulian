@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c022" data-subject="chinese" data-paper>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#faf8ec" />
+    <meta name="author" content="play" />
+    <title>古诗“不正常”研究所</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./art/small.webp" as="image" media="(max-width:700px)" fetchpriority="high" />
+    <link rel="preload" href="./art/scholar.webp" as="image" media="(min-width:701px)" fetchpriority="high" />
+    <link href="./assets/lab.css?v=102681ac7c26" rel="stylesheet" />
+    <script src="./assets/lab.js?v=b7713cfb3851" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 64 60" width="36" height="39"><g stroke="#563222" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24Q5 2 10 3q4-1 15 10 7-2 14 0Q50 2 54 3q5-1 1 21l6 8-4 1 4 5Q50 54 32 55 13 54 3 38l4-5-4-1z" fill="#ff922b" stroke-width="3.4"/><path fill="#733b26" stroke="none" d="m12 9 8 7-7 4zm40 0-8 7 7 4z"/><path fill="#fff9e5" stroke="none" d="M6 38q12-7 26-1 14-6 26 1-10 15-26 15Q16 53 6 38"/><path fill="#553122" d="M29 33q3-1 6 0 0 3-3 3t-3-3M26 40q6 2 12 0-1 8-6 8t-6-8"/><path fill="#f07564" stroke="none" d="M28.5 45q3.5-3 7 0-3.5 5-7 0"/><path stroke-width="4.5" d="M20 27v3m24-3v3"/><path stroke="#ff9675" stroke-width="3" d="M15 37h4m26 0h4"/></g></svg
+        >同步练
+      </div>
+      <div class="tools">
+        <button data-do="book" id="journal"></button
+        ><button class="circle" data-do="sound" id="sound" aria-label="游戏音效"></button
+        ><button class="circle" data-do="help" id="about" aria-label="玩法说明">?</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="slogan">
+          <h1>古诗<mark>“不正常”</mark><span>研究所</span></h1>
+          <p>诗里的怪事，你能解释吗？</p>
+          <div id="progress" aria-label="研究进度"></div>
+        </div>
+        <picture
+          ><source media="(max-width:700px)" srcset="./art/small.webp" />
+          <img
+            src="./art/scholar.webp"
+            width="650"
+            height="394"
+            draggable="false"
+            alt="拿放大镜研究诗句的小诗人和小白鹭"
+            fetchpriority="high"
+        /></picture>
+      </section>
+      <nav id="tabs" aria-label="研究主题"></nav>
+      <section id="desk" aria-label="课题卡片"></section>
+      <section id="bottom"></section>
+    </main>
+    <footer class="wrap">
+      &ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;
+    </footer>
+    <dialog id="modal" aria-labelledby="caption"></dialog>
+    <div id="confetti" aria-hidden="true"></div>
+    <div id="status" role="status"></div>
+    <audio id="speaker" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio
+    ><noscript>请在支持 JavaScript 的浏览器中打开游戏。</noscript>
+  </body>
+</html>

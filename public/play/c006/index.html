@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c006" data-subject="chinese" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#062463" />
+    <meta name="author" content="play" />
+    <title>补充成语 · 花灯会</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="img/sign.webp?v=a13d5c977e" />
+    <link rel="stylesheet" href="style.css?v=0734629a22" />
+    <script defer src="app.js?v=9cc1787b7e"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="back"
+      ><source media="(max-aspect-ratio:9/10)" srcset="img/phone.webp?v=971944c2a2" />
+      <img src="img/day.webp?v=fb64d8f03d" alt="" fetchpriority="high"
+    /></picture>
+    <div id="sky" aria-hidden="true"></div>
+    <div class="wrap">
+      <header>
+        <button class="round" data-a="sound" id="sound" aria-label="游戏音效"></button>
+        <h1>
+          <img
+            src="img/sign.webp?v=a13d5c977e"
+            width="834"
+            height="278"
+            alt="补充成语"
+            fetchpriority="high"
+          />
+        </h1>
+        <button id="help" data-a="help" class="round" aria-label="怎么玩"></button>
+      </header>
+      <nav aria-label="游戏设置">
+        <button id="level" data-a="levels"></button>
+        <div id="modes">
+          <button data-a="mode" data-n="0">补一字</button><button data-a="mode" data-n="1">补两字</button>
+        </div>
+        <button id="points" data-a="stats"></button>
+      </nav>
+      <main>
+        <section id="hanging" aria-label="补全花灯上的成语">
+          <svg class="string" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 3Q400 119 800 3" stroke="#854423" fill="none" stroke-width="6" />
+            <path d="M0 2Q400 118 800 2" stroke="#ffbf5e" fill="none" stroke-width="3" />
+            <g fill="#fff4a8" stroke="#ffac38" stroke-width="2">
+              <circle cx="64" cy="19" r="5" />
+              <circle cx="240" cy="51" r="5" />
+              <circle cx="400" cy="60" r="5" />
+              <circle cx="560" cy="51" r="5" />
+              <circle cx="736" cy="19" r="5" />
+            </g>
+          </svg>
+          <div id="lanterns"></div>
+          <div id="pinyin" aria-live="polite"></div>
+        </section>
+        <section class="page" aria-label="答题区">
+          <div id="badge"></div>
+          <div id="game"></div>
+        </section>
+      </main>
+      <div class="links">
+        <button data-a="levels" id="gallery"></button><button data-a="book" id="book"></button
+        ><button data-a="mistakes" id="mistakes"></button>
+      </div>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="veil" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgtitle" tabindex="-1"></section>
+    </div>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

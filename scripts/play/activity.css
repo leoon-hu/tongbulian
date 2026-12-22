@@ -1,0 +1,884 @@
+/*
+ * 学习活动的公共样式（需求 P6）：每个活动页最后加载这一份，把按钮、标题栏、纸卡、对话框换成和本站一样的样子。
+ * 颜色、圆角、线框取自 src/styles/tokens.css 与 themes.css，那边改了这里跟着改。
+ * 各活动自己的样式管尺寸、排版和游戏画面；这里只管外观，不改位置。data-activity 是活动编号，data-subject 是学科。
+ * 改完跑 npm run play 更新 public/play/。
+ */
+:root[data-activity] {
+  --tbl-corner: 20px;
+  --tbl-key: 14px;
+  --tbl-bounce: 3px;
+  --tbl-ink: #233750;
+  --tbl-rgb: 35, 55, 80;
+  --tbl-focus: #1766b7;
+  --tbl-page: #fffcf5;
+  --tbl-line: #e5e3dc;
+  --tbl-wash: rgba(var(--tbl-rgb), 0.05);
+  --tbl-rim: 0 0 0 1px var(--tbl-line);
+  --tbl-lift: 0 4px 0 rgba(var(--tbl-rgb), 0.05);
+  --tbl-frame-shadow: 0 0 0 1px rgba(var(--tbl-rgb), 0.1), 0 4px 0 rgba(var(--tbl-rgb), 0.1);
+  --tbl-tool-face: #fff;
+  --tbl-tool-ink: var(--tbl-ink);
+  --tbl-tool-edge: var(--tbl-line);
+  --tbl-display: 'Yuanti SC', 'YouYuan', 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  /* 不分学科的活动（活动乐园里的） */
+  --tbl-accent: #ef671e;
+  --tbl-base: #b3460c;
+  --tbl-mist: #ffefd7;
+  --tbl-light: #ffc38b;
+}
+:root[data-subject="math"] {
+  --tbl-accent: #e9741b;
+  --tbl-base: #a84b09;
+  --tbl-mist: #fff1cf;
+  --tbl-light: #f4cd83;
+}
+:root[data-subject="chinese"] {
+  --tbl-accent: #db534c;
+  --tbl-base: #ae373a;
+  --tbl-mist: #ffe6df;
+  --tbl-light: #f4bbb0;
+}
+:root[data-subject="english"] {
+  --tbl-accent: #317bc7;
+  --tbl-base: #205d9e;
+  --tbl-mist: #dff1ff;
+  --tbl-light: #aad5f4;
+}
+:root[data-subject="morality"] {
+  --tbl-accent: #25875e;
+  --tbl-base: #146547;
+  --tbl-mist: #dff5e5;
+  --tbl-light: #a6dcba;
+}
+/* 夜空、海底这些深色画面：按钮跟着深色，别在画面上贴一排白块 */
+:root[data-night] {
+  --tbl-tool-face: #2b4166e6;
+  --tbl-tool-ink: #fbfdff;
+  --tbl-tool-edge: #cbdcff4d;
+  --tbl-focus: #ffda79;
+  --tbl-frame-shadow: 0 0 0 1px #bfd9ff38, 0 4px 0 #0a113747;
+  --tbl-lift: 0 4px 0 #08153536;
+  --tbl-rim: 0 0 0 1px #bcd3ff3b;
+}
+
+/* 标题栏、对话框的标题用本站的标题字体；课文、诗句、算式不动 */
+:root[data-activity] :is(header, dialog, [role="dialog"]) :is(h1, h2, .brand, .logo, #logo, #brand):not(.kai, .poem, .verse) {
+  font-family: var(--tbl-display);
+}
+
+/* 阅读、笔记和工具页：和本站一样的米白底。插画和全屏场景用各自的背景 */
+:root[data-paper] body {
+  background: transparent;
+}
+:root[data-paper] {
+  background: var(--tbl-page);
+}
+:root[data-masthead] :where(body > header, #page > header.top, #app > header, #shell > header, #web > header) {
+  background: #fff;
+  border-color: var(--tbl-line);
+  box-shadow: 0 1px 0 var(--tbl-line);
+}
+:root[data-masthead] header :is(.brand, .logo, #logo, #brand) {
+  color: var(--tbl-base);
+}
+:root[data-masthead] header nav button:is(.active, .current, .selected, .sel, .chosen, [aria-current="page"]) {
+  background: var(--tbl-mist);
+  border-color: var(--tbl-light);
+  color: var(--tbl-base);
+  box-shadow: inset 0 -2px 0 var(--tbl-accent);
+  text-shadow: none;
+}
+:root[data-activity] ::selection {
+  color: #192e49;
+  background: #ffe398;
+}
+:root[data-activity] :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress) {
+  accent-color: var(--tbl-accent);
+}
+:root[data-activity] :where(textarea, input[type="text"], input[type="search"]):focus:not(.bad, .wrong, .correct, .incorrect) {
+  border-color: var(--tbl-accent);
+  box-shadow: 0 0 0 3px rgba(var(--tbl-rgb), 0.14);
+}
+:root[data-paper] :where(textarea, input[type="text"], input[type="search"]):not(:disabled) {
+  border-radius: 12px;
+}
+:root[data-activity] :where(button, a, summary, input, select, textarea, [tabindex], [role="button"]):focus-visible {
+  outline: 3px solid var(--tbl-focus);
+  outline-offset: 3px;
+}
+
+/* 工具区只处理导航和设置控件，保留游戏中带有图片、颜色含义和位置含义的操作。 */
+:root[data-activity] :where(header, #bar, #hud, .top, .hero .tools, #tools, .topbtns, .tools)
+  button:is(.circle, .round, .orb, .cream, .glass, .bubble, .tool, .roundBtn, .btnIcon, .disc,
+  .ico, .ring, .float, .topbtn, .utilityBtn, .icon, .capbtn, .goldrim, .roundel,
+  #sound, #help, #mute, #rules, #volume, #audioToggle, #audio, #speaker, #sfx, #effects, #audioSettings,
+  #soundBtn, #audioSwitch, #audioBtn, #fxButton, #audioButton, #gear, #volumeBtn, #how, #mistakes,
+  #history, #library, #print, #printBtn, #full, #toc, #record, #guide, #info, #about, #fx):not(
+    .stars, .score, .counter, .collection, .points, .total, [data-act="tool"],
+    .active, .current, .sel, .selected, .chosen, .on, [aria-current="true"], [aria-current="page"], #stars, #score, #points, #record.orb) {
+  background: var(--tbl-tool-face);
+  border-color: var(--tbl-tool-edge);
+  border-radius: var(--tbl-key);
+  color: var(--tbl-tool-ink);
+  text-shadow: none;
+  box-shadow: 0 0 0 1px var(--tbl-tool-edge), 0 var(--tbl-bounce) 0 var(--tbl-tool-edge);
+}
+:is(
+  [data-activity="c006"] header,
+  [data-activity="c007"] #tools,
+  [data-activity="c008"] .tools,
+  [data-activity="c013"] header .tools,
+  [data-activity="c015"] header nav,
+  [data-activity="c018"] header nav,
+  [data-activity="c021"] header .tools,
+  [data-activity="c030"] header nav,
+  [data-activity="c031"] header .tools,
+  [data-activity="c035"] .top .tools,
+  [data-activity="c037"] header,
+  [data-activity="c042"] header nav,
+  [data-activity="c044"] header .tools,
+  [data-activity="c045"] header nav,
+  [data-activity="c048"] header .topActions,
+  [data-activity="c051"] header nav,
+  [data-activity="c055"] header nav,
+  [data-activity="c057"] header nav,
+  [data-activity="c067"] header .tools,
+  [data-activity="c069"] header nav,
+  [data-activity="c080"] header nav,
+  [data-activity="c082"] #tools,
+  [data-activity="c083"] header nav,
+  [data-activity="c091"] header nav,
+  [data-activity="m005"] header,
+  [data-activity="m028"] header,
+  [data-activity="m032"] header,
+  [data-activity="m034"] header,
+  [data-activity="m035"] header
+) button:not(.brand, .logo, .stars, .score, .total, .counter, .starcount, .points, .grade, .play, .primary,
+  .active, .current, .sel, .selected, .chosen, .on, [aria-current="true"], [aria-current="page"], #score, #stars, #brand, #grade, #start, #record.orb) {
+  background: var(--tbl-tool-face);
+  border-color: var(--tbl-tool-edge);
+  border-radius: var(--tbl-key);
+  color: var(--tbl-tool-ink);
+  text-shadow: none;
+  box-shadow: 0 0 0 1px var(--tbl-tool-edge), 0 var(--tbl-bounce) 0 var(--tbl-tool-edge);
+}
+:is(
+  [data-activity="m041"] header,
+  [data-activity="m044"] header,
+  [data-activity="m046"] header,
+  [data-activity="m047"] header,
+  [data-activity="m049"] nav .tools,
+  [data-activity="m054"] header,
+  [data-activity="m056"] header,
+  [data-activity="m058"] header .options,
+  [data-activity="m062"] header nav,
+  [data-activity="m066"] header nav,
+  [data-activity="m071"] header,
+  [data-activity="m072"] .top,
+  [data-activity="m073"] .tools,
+  [data-activity="m075"] header nav,
+  [data-activity="m080"] header,
+  [data-activity="m086"] #bar,
+  [data-activity="m092"] header,
+  [data-activity="m104"] header .tools,
+  [data-activity="m114"] header .tools,
+  [data-activity="m120"] header .actions,
+  [data-activity="m123"] #hud,
+  [data-activity="m124"] header nav,
+  [data-activity="m125"] header nav,
+  [data-activity="m141"] header
+) button:not(.brand, .logo, .stars, .score, .total, .counter, .starcount, .points, .grade, .play, .primary,
+  .active, .current, .sel, .selected, .chosen, .on, [aria-current="true"], [aria-current="page"], #score, #stars, #brand, #grade, #start, #record.orb),
+:is(
+  [data-activity="c043"] #search, [data-activity="c058"] #find, [data-activity="c077"] .sunny,
+  [data-activity="c089"] #progress, [data-activity="m074"] header .wood,
+  [data-activity="m033"] #tools button, [data-activity="m115"] nav .circle, [data-activity="m115"] .wronglink
+) {
+  background: var(--tbl-tool-face);
+  border-color: var(--tbl-tool-edge);
+  border-radius: var(--tbl-key);
+  color: var(--tbl-tool-ink);
+  text-shadow: none;
+  box-shadow: 0 0 0 1px var(--tbl-tool-edge), 0 var(--tbl-bounce) 0 var(--tbl-tool-edge);
+}
+
+/* 这两个活动的原图标为浅色，需要与新的浅色按钮同步换色。 */
+[data-activity="m074"] header .wood .icon,
+[data-activity="c011"] header #audio .ic {
+  color: var(--tbl-tool-ink);
+}
+
+/* 有色徽章保留原来的填色，便于分辨星星、分数、等级和进度。 */
+:root[data-activity] header :is(button.stars, button.score, button.points, button.counter, button.total,
+  button#stars, button#score, button#points, button#record.orb, .starcount, .collection.bubble) {
+  box-shadow: inset 0 1px 0 #ffffff85, 0 3px 0 #71491c22, 0 6px 12px -6px #4729134d;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 对话框的遮罩和内容分开处理，避免改变原活动的显示与隐藏方式。 */
+:root[data-activity] :is(dialog, [aria-modal="true"][role="dialog"]):not(.veil, .mask, .overlay, .shade, #mask, #cover, #veil, #shade, #overlay) {
+  border-color: var(--tbl-line);
+  box-shadow: 0 -2px 28px #23375024, 0 4px 0 #23375014;
+}
+:root[data-activity] dialog::backdrop {
+  background-color: rgb(61 44 30 / 35%);
+}
+:root[data-activity] :where(dialog, [role="dialog"]) :is(h2, h3) {
+  text-wrap: balance;
+}
+:root[data-activity] :where(dialog, [role="dialog"]) :where(p, li) {
+  text-wrap: pretty;
+}
+:root[data-activity] :is(#toast, #snack, #notice, .toast):not(:empty) {
+  text-wrap: pretty;
+}
+
+/* 阅读页和工具页的白色纸卡。题目绘图区、可拖动的图块不套用此规则。 */
+:is(
+  [data-activity="c002"] .paper,
+  [data-activity="c006"] .page,
+  [data-activity="c008"] main,
+  [data-activity="c011"] #file,
+  [data-activity="c012"] :is(.read, .rule),
+  [data-activity="c014"] :is(article, .experiment),
+  [data-activity="c017"] :is(#shelf, #reader),
+  [data-activity="c019"] .paper,
+  [data-activity="c020"] #panel,
+  [data-activity="c023"] main,
+  [data-activity="c027"] :is(.sheet, #write),
+  [data-activity="c028"] main,
+  [data-activity="c035"] .box,
+  [data-activity="c044"] :is(.watch, #write),
+  [data-activity="c045"] :is(.playcard, .coach, .album),
+  [data-activity="c051"] :is(#read, #work),
+  [data-activity="c052"] main,
+  [data-activity="c053"] main,
+  [data-activity="c057"] :is(#reader, #panel),
+  [data-activity="c065"] .paper,
+  [data-activity="c067"] :is(#write, #list, #month),
+  [data-activity="c069"] :is(.reader, #quiz, #extras),
+  [data-activity="c073"] .sheet,
+  [data-activity="c074"] :is(.page, #notes, .practice),
+  [data-activity="c075"] .panel,
+  [data-activity="c079"] :is(#form, #result),
+  [data-activity="c084"] .card,
+  [data-activity="c086"] #sidebar,
+  [data-activity="c093"] .box,
+  [data-activity="c094"] .box
+) {
+  border-color: var(--tbl-line);
+  border-radius: var(--tbl-corner);
+  box-shadow: var(--tbl-rim), var(--tbl-lift);
+}
+:is(
+  [data-activity="c095"] .box,
+  [data-activity="c096"] .box,
+  [data-activity="c097"] .box,
+  [data-activity="m003"] .board,
+  [data-activity="m007"] .board,
+  [data-activity="m014"] .work,
+  [data-activity="m019"] :is(#left, #right),
+  [data-activity="m020"] :is(.paper, #calculator),
+  [data-activity="m024"] .panel,
+  [data-activity="m025"] #lab,
+  [data-activity="m027"] :is(#experiment, #record),
+  [data-activity="m029"] :is(#list, #shelf),
+  [data-activity="m033"] #register,
+  [data-activity="m036"] main,
+  [data-activity="m038"] :is(.board, .explainer),
+  [data-activity="m040"] .card,
+  [data-activity="m043"] #side,
+  [data-activity="m049"] :is(.paper, .panel),
+  [data-activity="m050"] .mission,
+  [data-activity="m061"] :is(#sheet, #quiz, #notes),
+  [data-activity="m063"] :is(#studio, #editor),
+  [data-activity="m065"] .panel,
+  [data-activity="m085"] .paper,
+  [data-activity="m086"] :is(.settings, .peek),
+  [data-activity="m102"] :is(.simulation, .parameter),
+  [data-activity="m104"] #puzzle,
+  [data-activity="m105"] :is(#calendar, #stats),
+  [data-activity="m112"] .card,
+  [data-activity="m124"] :is(#quiz, .panel),
+  [data-activity="m126"] .paper,
+  [data-activity="m135"] :is(#notebook, #coach),
+  [data-activity="m136"] :is(#settings, #practice)
+) {
+  border-color: var(--tbl-line);
+  border-radius: var(--tbl-corner);
+  box-shadow: var(--tbl-rim), var(--tbl-lift);
+}
+
+/* 画框仅调整边缘和投影，保留底图、圆角、渐变和内部定位。 */
+:is(
+  [data-activity="c003"] #surface,
+  [data-activity="c005"] .launch,
+  [data-activity="c006"] #modes,
+  [data-activity="c007"] .board,
+  [data-activity="c008"] .scene,
+  [data-activity="c009"] .hero,
+  [data-activity="c010"] .rooms > button,
+  [data-activity="c011"] .banner,
+  [data-activity="c012"] .hero,
+  [data-activity="c013"] #game,
+  [data-activity="c014"] #hero,
+  [data-activity="c015"] :is(.paper, .practicebar),
+  [data-activity="c016"] .modes > .action,
+  [data-activity="c019"] .hero,
+  [data-activity="c020"] #bubble,
+  [data-activity="c021"] #grades,
+  [data-activity="c022"] :is(#task0, #task1, #task2, #task3),
+  [data-activity="c024"] .panel,
+  [data-activity="c025"] .pool,
+  [data-activity="c026"] .board,
+  [data-activity="c027"] .scene,
+  [data-activity="c028"] #sentence:not(.won),
+  [data-activity="c029"] :is(.game, .tray),
+  [data-activity="c030"] #scroll,
+  [data-activity="c031"] #box,
+  [data-activity="c032"] .scroll,
+  [data-activity="c033"] .rack,
+  [data-activity="c035"] .paper,
+  [data-activity="c036"] .tile.han:not(.playing),
+  [data-activity="c037"] #paper,
+  [data-activity="c038"] #paper,
+  [data-activity="c040"] #tray
+) {
+  box-shadow: var(--tbl-frame-shadow);
+}
+:is(
+  [data-activity="c041"] :is(#chart, .piece),
+  [data-activity="c043"] :is(.hero, .shelf > .row),
+  [data-activity="c046"] #panel,
+  [data-activity="c047"] #days,
+  [data-activity="c050"] .folder,
+  [data-activity="c051"] .hero,
+  [data-activity="c054"] :is(#desk, #panel),
+  [data-activity="c055"] #board,
+  [data-activity="c058"] :is(#feature, #shelf > article),
+  [data-activity="c059"] .slip,
+  [data-activity="c060"] .board,
+  [data-activity="c061"] #ticket,
+  [data-activity="c062"] #card,
+  [data-activity="c064"] .hero,
+  [data-activity="c066"] #paper,
+  [data-activity="c070"] #scroll,
+  [data-activity="c071"] main,
+  [data-activity="c072"] #sentenceBox,
+  [data-activity="c074"] .hero,
+  [data-activity="c075"] #hero,
+  [data-activity="c077"] #audioBar,
+  [data-activity="c078"] .scroll,
+  [data-activity="c079"] .hero,
+  [data-activity="c080"] #sections > section,
+  [data-activity="c081"] .hero,
+  [data-activity="c082"] .paper,
+  [data-activity="c084"] .hero,
+  [data-activity="c085"] .hero,
+  [data-activity="c086"] #hero,
+  [data-activity="c087"] #board,
+  [data-activity="c088"] .hero,
+  [data-activity="c089"] #tabs
+) {
+  box-shadow: var(--tbl-frame-shadow);
+}
+:is(
+  [data-activity="c090"] #tray,
+  [data-activity="c091"] #range,
+  [data-activity="c092"] .grades,
+  [data-activity="c093"] .hero,
+  [data-activity="c094"] .hero,
+  [data-activity="c095"] .hero,
+  [data-activity="c096"] .hero,
+  [data-activity="c097"] .hero,
+  [data-activity="c098"] :is(.box, .hero),
+  [data-activity="m001"] #panel,
+  [data-activity="m002"] main,
+  [data-activity="m004"] :is(.stage, .quiz),
+  [data-activity="m006"] :is(#lab, #quiz),
+  [data-activity="m008"] #machine,
+  [data-activity="m009"] :is(#stage, #game),
+  [data-activity="m010"] #frame,
+  [data-activity="m011"] #ribbon,
+  [data-activity="m012"] #board,
+  [data-activity="m013"] #panel,
+  [data-activity="m015"] #board,
+  [data-activity="m016"] .ticket,
+  [data-activity="m017"] .ticket,
+  [data-activity="m018"] .sheet,
+  [data-activity="m021"] .game,
+  [data-activity="m022"] .pouch,
+  [data-activity="m023"] #board,
+  [data-activity="m026"] .controls,
+  [data-activity="m028"] #notebook,
+  [data-activity="m030"] .question,
+  [data-activity="m031"] #quiz,
+  [data-activity="m032"] #board,
+  [data-activity="m034"] .panel
+) {
+  box-shadow: var(--tbl-frame-shadow);
+}
+:is(
+  [data-activity="m035"] #board,
+  [data-activity="m037"] .book,
+  [data-activity="m039"] :is(#desk, #stage),
+  [data-activity="m041"] #console,
+  [data-activity="m042"] .stats,
+  [data-activity="m043"] #arena,
+  [data-activity="m044"] .deck,
+  [data-activity="m045"] .ticket,
+  [data-activity="m046"] #panel,
+  [data-activity="m047"] .order,
+  [data-activity="m048"] #card,
+  [data-activity="m049"] .hero,
+  [data-activity="m050"] .play,
+  [data-activity="m051"] #machine,
+  [data-activity="m052"] #ticket,
+  [data-activity="m053"] #card,
+  [data-activity="m054"] #game,
+  [data-activity="m055"] #ticket,
+  [data-activity="m056"] .slate,
+  [data-activity="m057"] .question,
+  [data-activity="m058"] .board,
+  [data-activity="m059"] #board,
+  [data-activity="m060"] #board,
+  [data-activity="m062"] article,
+  [data-activity="m064"] .folder,
+  [data-activity="m065"] .playfield,
+  [data-activity="m066"] #book,
+  [data-activity="m067"] #pad,
+  [data-activity="m068"] .board,
+  [data-activity="m069"] #panel,
+  [data-activity="m070"] #banner,
+  [data-activity="m071"] :is(.board, .question)
+) {
+  box-shadow: var(--tbl-frame-shadow);
+}
+:is(
+  [data-activity="m072"] .settings,
+  [data-activity="m073"] .lab,
+  [data-activity="m074"] #panel,
+  [data-activity="m075"] #paper,
+  [data-activity="m076"] .hero,
+  [data-activity="m077"] .slate,
+  [data-activity="m078"] #hero,
+  [data-activity="m079"] .board,
+  [data-activity="m080"] #ticket,
+  [data-activity="m081"] #hud,
+  [data-activity="m082"] .file,
+  [data-activity="m083"] #frame,
+  [data-activity="m084"] :is(.mission, .market),
+  [data-activity="m085"] .board,
+  [data-activity="m087"] .card,
+  [data-activity="m088"] #panel,
+  [data-activity="m089"] #stage,
+  [data-activity="m090"] #hud,
+  [data-activity="m091"] .shell,
+  [data-activity="m092"] #ticket,
+  [data-activity="m094"] main,
+  [data-activity="m095"] .tray,
+  [data-activity="m096"] :is(#paper, #method),
+  [data-activity="m097"] .game,
+  [data-activity="m098"] #status,
+  [data-activity="m099"] .paper,
+  [data-activity="m100"] .game,
+  [data-activity="m101"] .panel,
+  [data-activity="m103"] #board,
+  [data-activity="m104"] .hero,
+  [data-activity="m106"] #how,
+  [data-activity="m107"] .board
+) {
+  box-shadow: var(--tbl-frame-shadow);
+}
+:is(
+  [data-activity="m108"] :is(#frame, .box),
+  [data-activity="m110"] :is(.stage, #report),
+  [data-activity="m111"] #mat,
+  [data-activity="m113"] .arena,
+  [data-activity="m114"] #main,
+  [data-activity="m115"] .shelf > article,
+  [data-activity="m116"] .hero,
+  [data-activity="m117"] .ticket,
+  [data-activity="m118"] #panel,
+  [data-activity="m119"] .scroll,
+  [data-activity="m120"] .tile,
+  [data-activity="m121"] #panel,
+  [data-activity="m122"] #paper,
+  [data-activity="m123"] .grades > .grade,
+  [data-activity="m125"] main,
+  [data-activity="m127"] .screen,
+  [data-activity="m128"] .board,
+  [data-activity="m129"] #wood,
+  [data-activity="m130"] .record,
+  [data-activity="m131"] #desk,
+  [data-activity="m132"] .board,
+  [data-activity="m133"] #question,
+  [data-activity="m134"] main,
+  [data-activity="m135"] .experiment,
+  [data-activity="m136"] .hero,
+  [data-activity="m137"] :is(.hero, .grade),
+  [data-activity="m138"] main,
+  [data-activity="m139"] .frame,
+  [data-activity="m140"] :is(.mission, .panel),
+  [data-activity="m141"] .box
+) {
+  box-shadow: var(--tbl-frame-shadow);
+}
+
+/* 长卷与插画使用随轮廓变化的投影。 */
+:is(
+  [data-activity="c002"] .gallery img,
+  [data-activity="c004"] .grounds .ride img,
+  [data-activity="c018"] .framed,
+  [data-activity="c034"] #paper,
+  [data-activity="c039"] .scroll,
+  [data-activity="c048"] #panel,
+  [data-activity="c049"] #scroll,
+  [data-activity="c063"] .scroll,
+  [data-activity="m093"] .scroll
+) {
+  filter: drop-shadow(0 5px 5px rgba(var(--tbl-rgb), 0.14));
+}
+
+/* 核心操作按钮。禁用、判题和已选择的状态由活动自身表示。 */
+:is(
+  [data-activity="c002"] .primary,
+  [data-activity="c009"] .primary,
+  [data-activity="c012"] .primary,
+  [data-activity="c014"] .solid,
+  [data-activity="c017"] #play,
+  [data-activity="c021"] #start,
+  [data-activity="c022"] .primary,
+  [data-activity="c027"] .primary,
+  [data-activity="c028"] #check,
+  [data-activity="c034"] .primary,
+  [data-activity="c035"] .primary,
+  [data-activity="c036"] .primary,
+  [data-activity="c038"] #check,
+  [data-activity="c045"] .primary,
+  [data-activity="c047"] .primary,
+  [data-activity="c048"] :is(#confirm, #saveOwn),
+  [data-activity="c049"] #start,
+  [data-activity="c051"] .primary,
+  [data-activity="c054"] #primary,
+  [data-activity="c057"] :is(#toggle, #submit),
+  [data-activity="c058"] .cta,
+  [data-activity="c063"] #submit,
+  [data-activity="c065"] .solid,
+  [data-activity="c067"] .primary,
+  [data-activity="c069"] .primary,
+  [data-activity="c073"] .primary,
+  [data-activity="c074"] .primary,
+  [data-activity="c075"] .primary,
+  [data-activity="c076"] .primary,
+  [data-activity="c079"] .primary
+):where(button):not(:disabled, [aria-disabled="true"], [aria-pressed="true"],
+  .wrong, .bad, .ok, .good, .correct, .error, .danger, .playing, .selected, .done, .success,
+  .incorrect, .right, .won, .win, .missed, .chosen, .checked, .warning,
+  .waiting, .light, .locked, .secondary, .off, .busy, .active, .on, .current) {
+  color: #fff;
+  text-shadow: none;
+  background: var(--tbl-accent);
+  border-color: transparent;
+  border-radius: var(--tbl-key);
+  box-shadow: 0 var(--tbl-bounce) 0 var(--tbl-base);
+}
+:is(
+  [data-activity="c083"] .primary,
+  [data-activity="c084"] .primary,
+  [data-activity="c086"] .primary,
+  [data-activity="c091"] .start,
+  [data-activity="m002"] .primary,
+  [data-activity="m004"] .primary,
+  [data-activity="m005"] .primary,
+  [data-activity="m007"] .primary,
+  [data-activity="m013"] .primary,
+  [data-activity="m014"] #confirm,
+  [data-activity="m016"] .mainBtn,
+  [data-activity="m018"] .primary,
+  [data-activity="m020"] #submit,
+  [data-activity="m025"] .primary,
+  [data-activity="m026"] .primary,
+  [data-activity="m027"] .primary,
+  [data-activity="m033"] .primary,
+  [data-activity="m038"] .go,
+  [data-activity="m039"] .primary,
+  [data-activity="m040"] #submit,
+  [data-activity="m043"] .primary,
+  [data-activity="m044"] .go,
+  [data-activity="m047"] #ship,
+  [data-activity="m050"] .primary,
+  [data-activity="m053"] .primary,
+  [data-activity="m054"] .primary,
+  [data-activity="m055"] .primary,
+  [data-activity="m058"] .primary,
+  [data-activity="m059"] .primary,
+  [data-activity="m060"] .primary,
+  [data-activity="m062"] .go,
+  [data-activity="m065"] #check
+):where(button):not(:disabled, [aria-disabled="true"], [aria-pressed="true"],
+  .wrong, .bad, .ok, .good, .correct, .error, .danger, .playing, .selected, .done, .success,
+  .incorrect, .right, .won, .win, .missed, .chosen, .checked, .warning,
+  .waiting, .light, .locked, .secondary, .off, .busy, .active, .on, .current) {
+  color: #fff;
+  text-shadow: none;
+  background: var(--tbl-accent);
+  border-color: transparent;
+  border-radius: var(--tbl-key);
+  box-shadow: 0 var(--tbl-bounce) 0 var(--tbl-base);
+}
+:is(
+  [data-activity="m066"] .solid,
+  [data-activity="m067"] .primary,
+  [data-activity="m069"] .primary,
+  [data-activity="m073"] .primary,
+  [data-activity="m078"] .solid,
+  [data-activity="m080"] .primary,
+  [data-activity="m084"] .primary,
+  [data-activity="m085"] .primary,
+  [data-activity="m086"] .primary,
+  [data-activity="m089"] .primary,
+  [data-activity="m092"] #serve,
+  [data-activity="m094"] .primary,
+  [data-activity="m095"] .primary,
+  [data-activity="m099"] .primary,
+  [data-activity="m100"] .primary,
+  [data-activity="m101"] .primary,
+  [data-activity="m105"] #challenge,
+  [data-activity="m106"] #check,
+  [data-activity="m107"] .primary,
+  [data-activity="m110"] .primary,
+  [data-activity="m112"] .primary,
+  [data-activity="m113"] .primary,
+  [data-activity="m114"] .primary,
+  [data-activity="m122"] .primary,
+  [data-activity="m124"] #send,
+  [data-activity="m125"] .primary,
+  [data-activity="m128"] .primary,
+  [data-activity="m129"] .primary,
+  [data-activity="m134"] .cta,
+  [data-activity="m135"] .primary,
+  [data-activity="m139"] .primary
+):where(button):not(:disabled, [aria-disabled="true"], [aria-pressed="true"],
+  .wrong, .bad, .ok, .good, .correct, .error, .danger, .playing, .selected, .done, .success,
+  .incorrect, .right, .won, .win, .missed, .chosen, .checked, .warning,
+  .waiting, .light, .locked, .secondary, .off, .busy, .active, .on, .current) {
+  color: #fff;
+  text-shadow: none;
+  background: var(--tbl-accent);
+  border-color: transparent;
+  border-radius: var(--tbl-key);
+  box-shadow: 0 var(--tbl-bounce) 0 var(--tbl-base);
+}
+
+/* 学习模式和分类导航。只强调当前项，跳过闯关成绩、棋盘格和判题选项。 */
+:root[data-activity]:not([data-night]) :is(nav#tabs, nav#modes, nav#nav, #topics, nav#menu, nav#grades, #tabs, #modes, #grades, .modes, .tabs, .grades)
+  > button:is(.active, .current, .here, .on, .sel, .chosen, .selected, [aria-pressed="true"], [aria-selected="true"]):not(header *):not(:has(img, picture, canvas, p, small, strong, h2, h3, em, b)) {
+  background: var(--tbl-accent);
+  border-color: transparent;
+  color: #fff;
+  text-shadow: none;
+  box-shadow: 0 var(--tbl-bounce) 0 var(--tbl-base);
+}
+:root[data-paper] :is(header nav, #tabs, #modes, #nav, #topics)
+  > button:where(.active, .current, .here, .on, .sel, .chosen, .selected,
+    [aria-pressed="true"]:is([data-tab], [data-mode], [data-nav], [data-act="mode"])) {
+  color: var(--tbl-base);
+  background: var(--tbl-mist);
+  border-color: var(--tbl-line);
+  text-shadow: none;
+  box-shadow: inset 0 -3px 0 var(--tbl-accent);
+}
+:root[data-paper] :where(h2, h3) {
+  text-wrap: pretty;
+}
+:root[data-activity] :where(header .tools, header .utility, .topbtns, .quizHead, .readerTools, .progressRow) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 听读和练习。题号、答案项和朗读进度使用同一组强调色。 */
+[data-activity="c057"] .answers .answer:not(.chosen, .correct, .incorrect, :disabled),
+[data-activity="c069"] .options button:not(.good, .bad, .selected, .quiet, :disabled) {
+  background-color: #fff;
+  border-color: var(--tbl-line);
+  box-shadow: 0 2px 0 var(--tbl-wash);
+  border-radius: var(--tbl-key);
+}
+[data-activity="c057"] .answers .answer.chosen:not(.correct, .incorrect),
+[data-activity="c069"] .options .selected:not(.good, .bad) {
+  /* 选中用蓝：语文的学科色是红，像答错 */
+  border-color: #337dce;
+  box-shadow: 0 0 0 2px #337dce26;
+}
+[data-activity="c069"] .sentence.chosen {
+  background-color: #fff1bd;
+  color: #553d13;
+  box-shadow: inset 0 -2px 0 #efb747;
+}
+
+:root[data-activity] :where(.g1, .g2, .g3, .g4, .g5, .g6) .top .brand,
+:root[data-activity] :where(.g1, .g2, .g3, .g4, .g5, .g6) .top .brand strong {
+  color: var(--tbl-base);
+}
+:root[data-activity] .topInner .topbtns i {
+  color: inherit;
+}
+:root[data-activity] .topInner .brand > i {
+  background: var(--tbl-accent);
+  color: white;
+  border-color: transparent;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--tbl-base);
+}
+:root[data-activity="c098"] .topInner .brand,
+:root[data-activity="c098"] .topInner .brand strong {
+  color: #edf3ff;
+}
+:root[data-activity="c098"] .topInner .brand > i {
+  background: #263759;
+  color: #b6e7ff;
+}
+:root[data-activity="c097"] .layout {
+  border-color: var(--tbl-line);
+  border-radius: var(--tbl-corner);
+  box-shadow: var(--tbl-lift);
+}
+:root[data-activity="c097"] .layout :is(.box, .hero) {
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-activity] body:is(.g1, .g2, .g3, .g4, .g5) {
+  --main: var(--tbl-accent);
+  --sub: #4b5b6b;
+  --edge: var(--tbl-line);
+  --lite: var(--tbl-mist);
+  --elev: var(--tbl-lift);
+  --b: var(--tbl-key);
+  --hi: #ffe4a0;
+}
+:root[data-paper] .layout .reading .player {
+  background: var(--tbl-mist);
+  border-color: var(--tbl-line);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 #ffffffb3;
+}
+:root[data-paper] body:is(.g1, .g2, .g3, .g4, .g5) #page :is(#shortcuts button.here, #steps .active, .mainBtn, #play, #continue):not(:disabled) {
+  background: var(--tbl-accent);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 3px 0 var(--tbl-base);
+}
+:root[data-paper] body:is(.g1, .g2, .g3, .g4, .g5) #page :is(#steps, #shortcuts) button {
+  border-radius: 11px;
+}
+:root[data-paper] #quiz #task .choice:not(.correct, .wrong, .selected):enabled {
+  background: #fff;
+  color: var(--tbl-ink);
+  border-color: var(--tbl-line);
+  border-radius: 14px;
+  box-shadow: 0 2px 0 var(--tbl-wash);
+}
+:root[data-paper] #quiz #task .choice:not(.correct, .wrong, .selected):enabled b {
+  background: var(--tbl-mist);
+  color: var(--tbl-base);
+  border-radius: 10px;
+  border-color: transparent;
+}
+:root[data-activity] #quiz #task .feedback {
+  border-radius: var(--tbl-key);
+}
+:root[data-activity] #quiz #task .feedback.good {
+  box-shadow: inset 3px 0 0 #2d9b70;
+}
+:root[data-activity] #quiz #task .feedback.redo {
+  box-shadow: inset 3px 0 0 #e5854a;
+}
+:root[data-paper] #writing #draft {
+  background-color: #fffefa;
+  border-color: var(--tbl-line);
+}
+
+/* 全景活动的入口、选择区和关卡状态。 */
+[data-activity="c026"] #themes .theme,
+[data-activity="c077"] #cards .card:not(.playing) {
+  border-radius: var(--tbl-corner);
+  box-shadow: var(--tbl-rim), 0 4px 0 var(--tbl-line), 0 9px 20px -10px #2444664d;
+}
+[data-activity="m087"] #map .ride strong,
+[data-activity="c004"] #stage .ride .sign {
+  box-shadow: inset 0 2px 0 #fff7, 0 3px 0 #773a2142, 0 6px 11px -3px #293b634d;
+}
+[data-activity="c031"] #game nav button,
+[data-activity="c058"] #searchBox {
+  border-radius: var(--tbl-key);
+  box-shadow: var(--tbl-rim), var(--tbl-lift);
+}
+[data-activity="c046"] #app nav button[aria-pressed="true"] {
+  background: linear-gradient(160deg, #246767, #12394e);
+  color: #ffedaf;
+  box-shadow: inset 0 0 0 1px #99ecdd99, 0 0 16px #42e2cb2b;
+}
+[data-activity="m005"] main > .paper {
+  box-shadow: 0 -2px 0 #d7a869, 0 -9px 21px -10px #482a1470;
+}
+[data-activity="m005"] #progress .current {
+  color: #923b24;
+}
+[data-activity="m001"] .stats .streak {
+  border-radius: var(--tbl-key);
+  background: var(--tbl-tool-face);
+  box-shadow: var(--tbl-rim), 0 3px 0 var(--tbl-tool-edge);
+}
+[data-activity="m001"] #choices .choice:not(.missed, .win) {
+  border-radius: clamp(12px, 1.6vw, 20px);
+}
+[data-activity="c036"] #app .modes .mode:not(.selected) {
+  border-radius: var(--tbl-key);
+}
+[data-activity="c042"] #book::before {
+  box-shadow: 0 9px 17px 6px #200d0366, 4px 21px 34px 3px #1d10034d;
+}
+[data-activity="c083"] .book::before {
+  box-shadow: inset 0 0 0 3px #f2c582, 0 5px #462581, 0 14px 27px -6px #54287475;
+}
+[data-activity="c076"] .stage > article.print {
+  box-shadow: var(--tbl-rim), var(--tbl-lift);
+}
+[data-activity="m092"] #modes button[aria-pressed="true"] {
+  color: #65351c;
+  background: #ffeaad;
+  box-shadow: inset 0 -2px 0 #eba653;
+}
+
+/* 新增的悬停、按压反馈只改变绘制，不改点击区域和动画时序。 */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-activity] button:enabled:hover {
+    --tbl-bounce: 4px;
+    --tbl-tool-face: var(--tbl-mist);
+  }
+  :root[data-night] button:enabled:hover {
+    --tbl-tool-face: #3b5682;
+  }
+  :root[data-paper] #quiz #task .choice:not(.correct, .wrong, .selected):enabled:hover,
+  [data-activity="c057"] .answers .answer:not(.chosen, .correct, .incorrect):enabled:hover,
+  [data-activity="c069"] .options button:not(.good, .bad, .selected, .quiet):enabled:hover {
+    border-color: var(--tbl-accent);
+    background: var(--tbl-mist);
+  }
+}
+:root[data-activity] button:enabled:active {
+  --tbl-bounce: 1px;
+}
+@media (max-width: 600px) {
+  :root[data-activity] {
+    --tbl-key: 12px;
+    --tbl-bounce: 2px;
+    --tbl-corner: 17px;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-activity] :where(button, [role="button"], input, textarea, select):focus-visible {
+    outline-color: Highlight;
+  }
+}

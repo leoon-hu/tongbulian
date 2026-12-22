@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c013" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#eeecff" />
+    <meta name="author" content="play" />
+    <title>ABAB 动作模仿秀 · 小学语文</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./6685102ea8.css" />
+    <script src="./b6bdd778d0.js" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="brand">
+        <div class="letters" aria-label="ABAB"><i>A</i><i>B</i><i>A</i><i>B</i></div>
+        <h1>动作<span>模仿秀</span></h1>
+      </div>
+      <div class="tools">
+        <button data-act="help" aria-label="游戏玩法" title="游戏玩法"></button
+        ><button id="volume" data-act="sound"></button
+        ><button data-act="settings" title="游戏设置" aria-label="游戏设置"></button
+        ><button id="full" data-act="full" title="全屏上课" aria-label="全屏上课"></button>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav aria-label="游戏模式"></nav>
+      <section id="game"></section>
+      <div id="bottom"></div>
+    </main>
+    <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    <audio id="voice" preload="none" playsinline></audio><audio id="sound" preload="none" playsinline></audio>
+    <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+    <aside id="toast" role="status"></aside>
+    <div id="celebrate" aria-hidden="true"></div>
+    <template id="decor"
+      ><svg
+        viewBox="0 0 680 500"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        class="venue"
+      >
+        <defs>
+          <linearGradient id="wall" x2="0" y2="1">
+            <stop stop-color="#302779" />
+            <stop offset=".65" stop-color="#6851bf" />
+            <stop offset="1" stop-color="#bf8dd9" />
+          </linearGradient>
+          <radialGradient id="aura">
+            <stop stop-color="#f3caf6" stop-opacity=".75" />
+            <stop offset="1" stop-color="#d8b8ff" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="beam" x2="0" y2="1">
+            <stop stop-color="#fff7ce" stop-opacity=".03" />
+            <stop offset=".17" stop-color="#f0efff" stop-opacity=".22" />
+            <stop offset="1" stop-color="#fffbd7" stop-opacity=".05" />
+          </linearGradient>
+          <linearGradient id="planks" x2="0" y2="1">
+            <stop stop-color="#dc673b" />
+            <stop offset=".2" stop-color="#fe9e58" />
+            <stop offset=".7" stop-color="#ffc16b" />
+            <stop offset="1" stop-color="#fa8b43" />
+          </linearGradient>
+          <linearGradient id="velvet" x2="1" y2=".2">
+            <stop stop-color="#ad1749" />
+            <stop offset=".22" stop-color="#f74756" />
+            <stop offset=".36" stop-color="#ff6461" />
+            <stop offset=".52" stop-color="#c1194d" />
+            <stop offset=".72" stop-color="#ff5f58" />
+            <stop offset="1" stop-color="#ac174a" />
+          </linearGradient>
+          <linearGradient id="swag" x2=".03" y2="1">
+            <stop stop-color="#d11748" />
+            <stop offset=".57" stop-color="#fa4b53" />
+            <stop offset="1" stop-color="#ae1745" />
+          </linearGradient>
+          <linearGradient id="gold" x2="0" y2="1">
+            <stop stop-color="#fff39b" />
+            <stop offset=".5" stop-color="#ffbd3e" />
+            <stop offset="1" stop-color="#e87819" />
+          </linearGradient>
+          <radialGradient id="glow">
+            <stop offset=".2" stop-color="#ffffc0" />
+            <stop offset="1" stop-color="#ffc056" stop-opacity="0" />
+          </radialGradient>
+          <g id="light">
+            <circle r="23" fill="url(#glow)" opacity=".65" />
+            <circle r="7" fill="#fffcb8" stroke="#ffcd67" stroke-width="2" />
+          </g>
+          <g id="spark"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#fff4b5" /></g>
+          <g id="drop">
+            <path
+              d="M0-17 5-6 17-5 8 4 10 16 0 10-11 16-8 4-17-5-5-6Z"
+              fill="url(#gold)"
+              stroke="#ffef95"
+              stroke-width="2.3"
+              stroke-linejoin="round"
+            />
+            <path d="M-2-9-5-3-10-2" fill="none" stroke="#fffdd3" stroke-width="3" stroke-linecap="round" />
+          </g>
+          <g id="drape">
+            <path d="M-4-15H143Q141 158 52 264L95 408Q38 442-15 415Z" fill="#4a2062" opacity=".36" />
+            <path d="M-20 0H149Q136 141 37 259Q45 275 80 397Q53 425-4 410Z" fill="#851645" />
+            <path d="M-15 0H131Q113 157 38 257Q44 267 72 399Q47 395 35 407T-20 416Z" fill="url(#velvet)" />
+            <path
+              d="M-8 17 28 9Q21 162 8 251ZM63 0H96Q69 179 21 251 58 137 63 0M20 279Q41 340 41 406L18 420Q28 349 20 279"
+              fill="#8e1143"
+              opacity=".64"
+            />
+            <path
+              d="M94 102Q72 193 35 241M54 62Q45 165 21 223M36 295Q56 351 58 378"
+              fill="none"
+              stroke="#ff8a73"
+              opacity=".68"
+              stroke-width="7"
+            />
+            <path
+              d="M126 72Q105 181 33 262M35 263Q58 325 76 399"
+              fill="none"
+              stroke="#ffae46"
+              stroke-width="5"
+            />
+            <path
+              d="M-5 236Q16 235 42 250L37 267Q18 252-6 256"
+              fill="url(#gold)"
+              stroke="#b9631f"
+              stroke-width="2.5"
+            />
+            <path d="M38 257Q54 245 66 261T68 289" fill="none" stroke="#f8ab36" stroke-width="5" />
+            <circle cx="66" cy="290" r="7" fill="url(#gold)" />
+            <path d="m60 296-5 26q9 6 20 2l-4-28" fill="url(#gold)" />
+            <path d="M-20-20H224Q157 125 6 130L-16 137" fill="#8f1544" stroke="#f8a12c" stroke-width="5" />
+            <path d="M-20-20H215Q146 119-10 123" fill="url(#swag)" />
+            <path d="M-10 71Q94 88 186 4 95 106-7 92Z" fill="#d82049" />
+            <path d="M-5 97Q74 111 159 47" fill="none" stroke="#ff7661" stroke-width="8" opacity=".73" />
+            <path d="M-10 117Q110 126 206 7" stroke="#ffdd79" stroke-width="6" fill="none" />
+          </g>
+        </defs>
+        <rect width="680" height="500" fill="url(#wall)" />
+        <ellipse cx="340" cy="267" rx="300" ry="242" fill="url(#aura)" />
+        <path d="M92 5H177L563 437 198 446ZM588 5H505L123 432 453 447Z" fill="url(#beam)" />
+        <path d="M282 0H398L527 443H153Z" fill="url(#beam)" />
+        <g opacity=".86" fill="#eee4ff">
+          <circle cx="119" cy="205" r="3" />
+          <circle cx="576" cy="232" r="4" />
+          <circle cx="192" cy="152" r="3" />
+          <circle cx="118" cy="331" r="3" />
+          <circle cx="493" cy="115" r="2.7" />
+          <circle cx="537" cy="366" r="3.2" />
+          <circle cx="600" cy="306" r="2.5" />
+          <circle cx="175" cy="361" r="3" />
+          <circle cx="213" cy="81" r="2.7" />
+        </g>
+        <g stroke="#ffdb88" stroke-width="2" opacity=".78">
+          <path d="M151 0V155M212 0V93M528 0V146M573 0V178M470 0V93" />
+        </g>
+        <use href="#drop" transform="translate(151 161) rotate(-13) scale(1.18)" />
+        <use href="#drop" transform="translate(212 93) rotate(9) scale(.68)" />
+        <use href="#drop" transform="translate(528 146) rotate(14) scale(1.06)" />
+        <use href="#drop" transform="translate(573 178) rotate(-10) scale(.65)" />
+        <use href="#drop" transform="translate(470 93) rotate(12) scale(.56)" />
+        <use href="#spark" transform="translate(116 274) scale(1.27)" />
+        <use href="#spark" transform="translate(567 307) scale(1.2)" />
+        <use href="#spark" transform="translate(525 231) scale(.75)" />
+        <use href="#spark" transform="translate(178 232) scale(.7)" />
+        <use href="#spark" transform="translate(578 270) scale(.55)" />
+        <path d="M0 395Q340 381 680 395V500H0" fill="url(#planks)" />
+        <path
+          d="M0 399H680M0 422H680M0 459H680M-12 468 155 390M117 473 238 389M304 475 323 390M693 468 525 390M563 473 442 389M384 478 371 390"
+          stroke="#ba6238"
+          stroke-width="2.3"
+          opacity=".45"
+          fill="none"
+        />
+        <ellipse cx="340" cy="426" rx="236" ry="32" fill="#ffeb98" opacity=".86" />
+        <ellipse cx="340" cy="423" rx="169" ry="20" fill="#fffad6" opacity=".46" />
+        <use href="#drape" />
+        <use href="#drape" transform="translate(680 0) scale(-1 1)" />
+        <path d="M144-38Q187 66 340 67T536-38Z" fill="#8c1144" stroke="#e99132" stroke-width="7" />
+        <path d="M146-34Q190 57 340 57T534-34Z" fill="url(#swag)" stroke="#ffd35b" stroke-width="6" />
+        <path d="M176-20Q248 28 340 28T510-20Q457 40 340 40T176-20" fill="#b91946" />
+        <g>
+          <use href="#light" x="40" y="92" />
+          <use href="#light" x="89" y="76" />
+          <use href="#light" x="132" y="49" />
+          <use href="#light" x="170" y="17" />
+          <use href="#light" x="640" y="92" />
+          <use href="#light" x="591" y="76" />
+          <use href="#light" x="548" y="49" />
+          <use href="#light" x="510" y="17" />
+          <use href="#light" x="224" y="12" />
+          <use href="#light" x="276" y="27" />
+          <use href="#light" x="404" y="27" />
+          <use href="#light" x="456" y="12" />
+        </g>
+        <use href="#drop" transform="translate(340 40) scale(1.55)" />
+        <path d="M-5 448Q340 484 685 448V510H-5Z" fill="#902947" stroke="#813152" stroke-width="5" />
+        <path d="M-5 454Q340 490 685 454" fill="none" stroke="#ffca58" stroke-width="11" />
+        <path d="M-5 450Q340 486 685 450" fill="none" stroke="#fff09c" stroke-width="3" />
+        <g>
+          <use href="#light" x="53" y="479" />
+          <use href="#light" x="124" y="484" />
+          <use href="#light" x="196" y="487" />
+          <use href="#light" x="267" y="489" />
+          <use href="#light" x="340" y="489" />
+          <use href="#light" x="413" y="489" />
+          <use href="#light" x="484" y="487" />
+          <use href="#light" x="556" y="484" />
+          <use href="#light" x="627" y="479" />
+        </g></svg></template
+    ><noscript>请在支持 JavaScript 的浏览器中打开游戏。</noscript>
+  </body>
+</html>

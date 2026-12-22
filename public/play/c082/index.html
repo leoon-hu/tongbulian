@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c082" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#111a43" />
+    <meta
+      name="description"
+      content="同步练 睡前语文话题库。90 个亲子话题，听一听、聊一聊，收藏孩子说过的闪光句子。"
+    />
+    <title>睡前语文话题库</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" media="(max-width:640px)" href="./art/mini.webp" />
+    <link rel="preload" as="image" media="(min-width:641px)" href="./art/night.webp" />
+    <link rel="stylesheet" href="./assets/style.css?v=92cded7f03" />
+    <script defer src="./assets/reader.js?v=95e4eb8279"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="universe">
+      <div class="sky" aria-hidden="true"></div>
+      <main>
+        <div class="tools" id="tools"></div>
+        <header>
+          <picture
+            ><source media="(max-width:640px)" srcset="./art/mini.webp" />
+            <img
+              width="1584"
+              height="598"
+              draggable="false"
+              fetchpriority="high"
+              src="./art/night.webp"
+              alt="熊妈妈陪小熊在星光下读书"
+          /></picture>
+          <div class="intro">
+            <h1><span>睡前</span>语文话题库</h1>
+            <p>每晚一题，听听孩子的奇思妙想</p>
+          </div>
+        </header>
+        <nav aria-label="主要功能"></nav>
+        <div id="screen"></div>
+        <noscript>请开启 JavaScript 查看话题。</noscript>
+        <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+      </main>
+    </div>
+    <div id="overlay" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio>
+  </body>
+</html>

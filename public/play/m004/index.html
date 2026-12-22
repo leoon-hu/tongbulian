@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m004" data-subject="math" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#151669" />
+    <meta
+      name="description"
+      content="输入灯号，听一串会唱歌的彩灯，玩找颜色、数彩灯和接着排游戏。还可以推算星期和生肖。"
+    />
+    <title>彩灯循环乐园</title>
+    <link rel="stylesheet" href="./assets/02dce5bdbbd0.css" />
+    <script defer src="./assets/2a9af71bca59.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="scene"
+      ><source media="(max-aspect-ratio:4/5)" srcset="./images/sky.webp" />
+      <img src="./images/night.webp" alt="" fetchpriority="high"
+    /></picture>
+    <main>
+      <header>
+        <button class="stars glass" data-do="awards" aria-label="我的星星">
+          <img src="./images/14.webp" alt="" /><b id="score">0</b>
+        </button>
+        <h1><img src="./images/logo.webp" alt="彩灯循环乐园" fetchpriority="high" /></h1>
+        <div class="tools">
+          <button data-do="mute" class="glass" aria-label="声音"></button
+          ><button data-do="help" class="glass" aria-label="玩法说明">?</button>
+        </div>
+      </header>
+      <nav aria-label="游戏分类"></nav>
+      <div class="layout">
+        <section class="stage" aria-label="观察规律">
+          <div id="settings"></div>
+          <div id="display"></div>
+          <div id="controls"></div>
+        </section>
+        <section class="quiz" aria-label="答题区">
+          <div id="kind"></div>
+          <div id="prompt"></div>
+          <div id="entry"></div>
+          <div id="feedback" aria-live="polite"></div>
+          <div id="actions"></div>
+        </section>
+      </div>
+    </main>
+    <div id="overlay" hidden>
+      <article tabindex="-1" aria-modal="true" role="dialog" aria-labelledby="modalTitle"></article>
+    </div>
+    <output role="status"></output><audio id="reader" preload="none"></audio
+    ><audio id="fx" preload="none"></audio>
+  </body>
+</html>

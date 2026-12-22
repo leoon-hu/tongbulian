@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m064" data-subject="math" data-night>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e3136" />
+    <meta name="description" content="跟着小猫侦探解开六个时间谜案，读时钟、拨指针、算时长。" />
+    <title>时间侦探 · 小学数学时钟游戏</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/61bd590f3fac.css" />
+    <script defer src="./assets/8c06985ef5cf.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="scenery"
+      ><source media="(max-aspect-ratio: 1/1)" srcset="./art/f4de407baa8d.webp" />
+      <img fetchpriority="high" alt="" src="./art/e88db52bd329.webp"
+    /></picture>
+    <div class="frame" id="main">
+      <header>
+        <h1><img src="./art/c436ad65d7c9.webp" alt="时间侦探" width="665" height="177" /></h1>
+        <nav aria-label="侦探工具">
+          <button class="tool" id="cases" aria-label="案件簿"><i data-shape="book"></i>案件簿</button
+          ><button class="tool" id="practice" aria-label="拨钟练习">
+            <i data-shape="clock"></i>拨钟<span>练习</span></button
+          ><button class="tool sound" id="sound" title="音效" aria-label="音效"></button>
+        </nav>
+      </header>
+      <main>
+        <section class="scene" aria-label="线索时钟">
+          <div class="watch">
+            <picture
+              ><source media="(max-width:720px)" srcset="./art/e6c9737b31d8.webp" />
+              <img
+                src="./art/fa63d1ad2651.webp"
+                fetchpriority="high"
+                alt=""
+                draggable="false"
+                width="824"
+                height="1074" /></picture
+            ><svg id="dial" viewBox="-180 -180 360 360" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <img
+            class="kitty"
+            src="./art/5abbced5f371.webp"
+            alt="拿着放大镜的小猫侦探"
+            draggable="false"
+            width="440"
+            height="450"
+          />
+          <div class="legend"><span>短针 · 时针</span><span>长针 · 分针</span></div>
+        </section>
+        <section class="folder" aria-label="调查记录">
+          <div class="paper"><div id="sheet"></div></div>
+        </section>
+      </main>
+    </div>
+    <div id="cover" hidden>
+      <section id="modal" tabindex="-1" role="dialog" aria-labelledby="heading" aria-modal="true"></section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

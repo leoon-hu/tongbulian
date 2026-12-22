@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m080" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffe5d3" />
+    <title>数学甜品店 · 小学数学点单游戏</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/559d4b08a27f.css" />
+    <script defer src="./assets/58aee809ed16.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="shop" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 1/1)" srcset="./images/fedb00e6038e.webp" />
+      <img src="./images/fee2c28070aa.webp" fetchpriority="high" alt=""
+    /></picture>
+    <div id="app">
+      <header>
+        <div id="score"></div>
+        <h1>
+          <img
+            src="./images/1cfe262fd160.webp"
+            alt="数学甜品店"
+            width="720"
+            height="222"
+            fetchpriority="high"
+          />
+        </h1>
+        <div id="settings"></div>
+      </header>
+      <main>
+        <section id="ticket" aria-label="当前订单"></section>
+        <section id="table" aria-label="摆盘区">
+          <div id="tips" role="status"></div>
+          <div id="dishes"></div>
+        </section>
+        <section id="counter" aria-label="甜品柜与答题区"></section>
+        <section id="actions" aria-label="操作"></section>
+      </main>
+    </div>
+    <div id="mask" hidden>
+      <article id="modal" role="dialog" aria-modal="true" aria-labelledby="caption"></article>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="sound" preload="none" playsinline></audio
+    ><noscript>请在开启 JavaScript 的浏览器中打开数学甜品店。</noscript>
+  </body>
+</html>

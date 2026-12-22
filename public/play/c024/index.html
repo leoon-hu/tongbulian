@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c024" data-subject="chinese">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#97e7fc" />
+    <title>汉字拼音消消乐</title>
+    <meta
+      name="description"
+      content="小学一至六年级生字配对游戏，选出汉字和它的拼音，一起消除卡片。支持生字朗读和错字复习。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./assets/i-f8c72900bd.webp" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/i-ddcc6689ca.webp"
+      media="(orientation:landscape)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/i-8b0237a4a4.webp"
+      media="(orientation:portrait)"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="./assets/g-cdf3bc5276.css" />
+    <script defer src="./assets/g-42b90dca40.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="view" aria-hidden="true"
+      ><source media="(orientation:portrait)" srcset="./assets/i-8b0237a4a4.webp" />
+      <img draggable="false" alt="" src="./assets/i-ddcc6689ca.webp" fetchpriority="high"
+    /></picture>
+    <div class="screen">
+      <header>
+        <div class="left">
+          <button id="book" class="pill" aria-label="切换年级和关卡">
+            <i data-icon="book"></i><span>一年级上册</span><i data-icon="down"></i></button>
+        </div>
+        <h1>
+          <img src="./assets/i-f8c72900bd.webp" draggable="false" alt="汉字拼音消消乐" fetchpriority="high" />
+        </h1>
+        <div class="right">
+          <button class="pill round" id="sound" aria-label="声音设置"><i data-icon="sound"></i></button
+          ><button class="pill round" id="help" aria-label="游戏说明"><i data-icon="help"></i></button>
+        </div>
+      </header>
+      <main>
+        <div class="panel">
+          <div class="stats">
+            <button id="level" class="pill">
+              <i data-icon="flag"></i><span>第 1 关</span><i data-icon="down"></i>
+            </button>
+            <div class="progress">
+              <i data-icon="star"></i>
+              <div id="track" aria-hidden="true"><b></b></div>
+              <span id="count">0/6</span>
+            </div>
+          </div>
+          <div id="info" role="status" aria-live="polite"></div>
+          <div id="tiles" role="group" aria-label="汉字和拼音配对区"></div>
+          <nav aria-label="游戏工具">
+            <button id="hint" class="action"><i data-icon="bulb"></i>提示</button
+            ><button id="shuffle" class="action"><i data-icon="shuffle"></i>洗牌</button
+            ><button id="notes" class="action"><i data-icon="note"></i>错字本<sup hidden></sup></button>
+          </nav>
+        </div>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="overlay" hidden>
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        id="modal"
+        tabindex="-1"
+      ></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="fx" playsinline preload="none"></audio><audio id="read" playsinline preload="none"></audio
+    ><noscript>请使用支持 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

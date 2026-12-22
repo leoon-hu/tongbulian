@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m101" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#087d6b" />
+    <title>松鼠文具店 · 小学数学购物乐园</title>
+    <meta name="description" content="来松鼠文具店学购物，算总价、付钱、找零、比较价格和计算预算。" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./art/first.webp" />
+    <link rel="stylesheet" href="./assets/style.css?v=99ce7d767e" />
+    <script defer src="./assets/reader.js?v=ca462e9b8d"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="canopy" aria-hidden="true"></div>
+    <main>
+      <header>
+        <div id="record"></div>
+        <div id="brand">
+          <button id="greet" type="button" data-do="hear:18" aria-label="听松鼠店员问好">
+            <img src="./art/clerk.webp" width="408" height="272" alt="松鼠店员" draggable="false" />
+          </button>
+          <div class="sign">
+            <h1><span data-title="松鼠">松鼠</span><span data-title="文具店">文具店</span></h1>
+            <p>选文具 · 算总价 · 学找零</p>
+          </div>
+        </div>
+        <div id="tools"></div>
+      </header>
+      <nav id="modes" aria-label="选择玩法"></nav>
+      <section id="game"></section>
+      <div id="dock"></div>
+      <noscript>请使用支持 JavaScript 的浏览器。</noscript>
+    </main>
+    <div id="layer" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <div id="confetti" aria-hidden="true"></div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio>
+  </body>
+</html>

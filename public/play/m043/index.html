@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m043" data-paper data-masthead>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>口算挑战 · 小学数学</title>
+    <meta name="theme-color" content="#f1f6ff" />
+    <meta name="description" content="小学生口算挑战，自己选题型和题数，支持语音听题与错题重练。" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./assets/mini.webp" media="(max-width: 600px)" />
+    <link rel="preload" as="image" href="./assets/race.webp" media="(min-width: 601px)" />
+    <link rel="stylesheet" href="./assets/main.css?v=d54fbf2c80" />
+    <script defer src="./assets/main.js?v=6e30ccffd6"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"><i></i><i></i></div>
+    <header>
+      <div class="bar wrap">
+        <h1 aria-label="口算挑战">
+          <svg class="logo" viewBox="0 0 54 50" aria-hidden="true">
+            <defs>
+              <linearGradient id="blue" x2=".3" y2="1">
+                <stop stop-color="#40abff" />
+                <stop offset="1" stop-color="#1752eb" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(9 3) skewX(-9)">
+              <rect y="2" width="43" height="43" rx="13" fill="#2446c5" />
+              <rect width="43" height="42" rx="13" fill="url(#blue)" />
+              <path d="M11 35V10" stroke="white" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M11 11c8-7 14 6 23 0v16c-9 6-15-7-23 0z" fill="white" />
+              <path
+                d="M12 11q3-1.9 5.1-1v5.3q-3-1-5.1 1zm5.1 4.3 5.7 2v5.3l-5.7-2zm5.7 2V12l5.7 1.2v5.3zm5.7 1.2 5.5-2v5.4q-2.4 1.6-5.5 1.8zM12 21.6q2-2.1 5.1-1V26q-3-1-5.1 1zm10.8 1 5.7 1.1V29l-5.7-1.1z"
+                fill="#1540b4"
+              />
+              <path
+                d="M33 20 21 32h7l-3 9 14-14h-7l4-7z"
+                stroke="#1952d8"
+                stroke-width="2.4"
+                fill="#ffdf25"
+                paint-order="stroke"
+                stroke-linejoin="round"
+              />
+            </g></svg
+          ><span>口算<em>挑战</em></span>
+        </h1>
+        <nav id="nav" aria-label="学习工具"></nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="compact"></div>
+      <section id="arena" aria-label="答题区">
+        <div class="hero">
+          <picture
+            ><source media="(max-width: 600px)" srcset="./assets/mini.webp" />
+            <img src="./assets/race.webp" alt="小熊猫赛车手" fetchpriority="high" width="1488" height="496"
+          /></picture>
+          <div class="heroContent">
+            <div class="chips" id="chips"></div>
+            <div class="math" id="math" aria-live="polite"></div>
+          </div>
+          <div class="progress" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="panel">
+          <div class="stats" id="stats"></div>
+          <div class="pad" id="pad" aria-label="数字键盘"></div>
+          <div id="command"></div>
+        </div>
+      </section>
+      <aside>
+        <section class="side" id="side" aria-label="挑战设置"></section>
+        <section class="best" aria-label="当前设置下的最佳成绩">
+          <div id="best"></div>
+          <img src="./assets/cup.webp" alt="" width="150" height="150" />
+        </section>
+      </aside>
+    </main>
+    <div id="layer" hidden></div>
+    <div id="notice" role="status" hidden></div>
+    <noscript>请在浏览器中开启 JavaScript 后使用口算挑战。</noscript>
+  </body>
+</html>

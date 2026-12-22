@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c030" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>每日诗词 · 一年三百六十五首</title>
+    <meta name="theme-color" content="#f4f3eb" />
+    <link rel="icon" href="data:," />
+    <meta
+      name="dcterms.rights"
+      content="选编诗文及译注数据按 CC BY-SA 4.0 共享， 。已整理异体字、标点和分行。程序、插画和音效除外。"
+    />
+    <meta
+      name="dcterms.contributor"
+      content="维基文库贡献者，《宋词三百首》 与《古诗十九首》 。汤圆《Junior-Middle-School-poetry》 。Clover Yan《gaokao-poetry》 。"
+    />
+    <link rel="stylesheet" href="./assets/f93cd70415.css" />
+    <script defer src="./assets/3a123c19fb.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="site">
+      <header>
+        <div class="logo">
+          <svg viewBox="0 0 66 58" aria-hidden="true">
+            <defs>
+              <clipPath id="mark"><circle cx="32" cy="29" r="27" /></clipPath>
+            </defs>
+            <circle cx="32" cy="29" r="27" fill="#fbf8e9" stroke="#b9ac8d" stroke-width="1.5" />
+            <g clip-path="url(#mark)">
+              <circle cx="43" cy="15" r="7.2" fill="#c95138" />
+              <path fill="#a8beb0" d="M1 36 12 18 19 22 30 8 43 29 51 21 67 37" />
+              <path fill="#628e81" d="M-5 41 13 25 20 30 30 19 39 32 53 24 68 41" />
+              <path fill="#305e57" d="M0 21Q31 33 39 39L5 44M65 25Q56 27 41 40L64 42" />
+              <path fill="#d6e0cb" d="M1 42 65 40 65 59H1Z" />
+              <path
+                d="M12 45h25m0 4h17m-34 3h18"
+                stroke="#658b7e"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+              <path d="M45 42q-6 2-12-1l2 3h9Z" fill="#92533c" />
+              <path d="M12 14q3-1 5 2c2-3 4-3 6-3" fill="none" stroke="#243e37" stroke-width="1.5" />
+            </g>
+          </svg>
+          <h1>每日诗词</h1>
+        </div>
+        <nav>
+          <button id="openDate"></button><button id="openAll"></button><button id="openFav"></button
+          ><button id="sound" aria-label="音效"></button>
+        </nav>
+      </header>
+      <main>
+        <section class="scroll" id="scroll" aria-label="诗词日笺">
+          <div class="paper" id="paper">
+            <img id="art" fetchpriority="high" alt="" />
+            <div class="inner" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <button id="day" title="选择日期"></button><button id="like" aria-label="收藏此诗"></button
+            ><button id="prev" class="turn" aria-label="前一天"></button
+            ><button id="next" class="turn" aria-label="后一天"></button>
+            <article aria-live="polite">
+              <div class="title">
+                <h2 id="title"></h2>
+                <span id="season"></span>
+              </div>
+              <div id="byline"></div>
+              <div id="lines"></div>
+            </article>
+            <div id="recallTip" hidden></div>
+          </div>
+          <div class="dock">
+            <button id="read"></button><button id="recall"></button><button id="card"></button
+            ><button id="checkin"></button>
+          </div>
+        </section>
+        <div class="info"><button id="days" aria-label="打卡日历"></button></div>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="shade" hidden>
+      <section role="dialog" aria-labelledby="cap" aria-modal="true" id="dialog"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="audio" preload="none" playsinline></audio><noscript>请启用 JavaScript 阅读诗词日历。</noscript>
+  </body>
+</html>

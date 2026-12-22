@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m062" data-subject="chinese" data-paper data-masthead>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ecf9f3" />
+    <title>生字小检查 · 同步练 小学语文</title>
+    <link rel="icon" href="assets/logo.svg?v=75fa035335" />
+    <link rel="stylesheet" href="assets/app.css?v=e4d6439777" />
+    <script defer src="assets/app.js?v=eaa4847235"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg aria-hidden="true" style="position:absolute" width="0" height="0">
+      <defs>
+        <symbol id="g-edit" viewBox="0 0 24 24">
+          <path d="m4 16 13-13q1-1 2 0l2 2q1 1 0 2L8 20l-5 1Zm10-10 4 4M14 21h7" />
+        </symbol>
+        <symbol id="g-listen" viewBox="0 0 24 24">
+          <path d="M3 16v-4a9 9 0 0 1 18 0v4M3 14q0-2 2-2h3v8H5q-2 0-2-2zm18 0q0-2-2-2h-3v8h3q2 0 2-2z" />
+        </symbol>
+        <symbol id="g-card" viewBox="0 0 24 24">
+          <rect x="6" y="3" width="15" height="17" rx="3" />
+          <path d="m3 7-1 11q0 3 3 3m5-13h7m-3.5 0v7m-4 0h8" />
+        </symbol>
+        <symbol id="g-note" viewBox="0 0 24 24">
+          <rect x="5" y="3" width="16" height="18" rx="3" />
+          <path d="M3 8h4m-4 4h4m-4 4h4M12 3v8l3-2 3 2V3" />
+        </symbol>
+        <symbol id="g-sound" viewBox="0 0 24 24">
+          <path d="m3 9 4-.1L12 5v14l-5-4H3Zm13-1q4 4 0 8m3-11q6.5 7 0 14" />
+        </symbol>
+        <symbol id="g-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5" /></symbol>
+        <symbol id="g-book" viewBox="0 0 24 24">
+          <path d="M12 6q-5-3-10-1v15q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v15" />
+        </symbol>
+        <symbol id="g-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6" stroke-width="2.7" /></symbol>
+        <symbol id="g-undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M4 9h11a5 5 0 0 1 0 10h-4" /></symbol>
+        <symbol id="g-erase" viewBox="0 0 24 24">
+          <path d="m9 20-6-6q-1-1 0-2L13 2l8 8-10 10Zm-2-12 8 8m-5 4h11" />
+        </symbol>
+        <symbol id="g-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+        <symbol id="g-key" viewBox="0 0 24 24">
+          <rect x="1.6" y="5" width="20.8" height="14" rx="3" />
+          <path d="M6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12.5h.1m4 0h.1m4 0h.1m4 0h.1m-10 3h8" />
+        </symbol>
+        <symbol id="g-new" viewBox="0 0 24 24">
+          <path d="M21 9v-6m0 6h-6m6 0a9.3 9.3 0 0 0-17-1m-1 7v6m0-6h6m-6 0a9.3 9.3 0 0 0 17 1" />
+        </symbol>
+        <symbol id="g-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="g-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+        <symbol id="g-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+        <symbol id="g-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.6 9.3c0-3.4 5.5-3.4 5.5-.2 0 2.6-3.1 2-3.1 4.2M12 17h.06" />
+        </symbol>
+        <symbol id="g-play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z" fill="currentColor" /></symbol>
+        <symbol id="g-stop" viewBox="0 0 24 24">
+          <rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" />
+        </symbol>
+        <symbol id="g-star" viewBox="0 0 24 24">
+          <path
+            d="M10.8 3q1.2-2.4 2.5 0L16 8l5 .8q2.5.5.6 2.3L18 15l.6 5q.2 2.4-2 1.2L12 18.8l-4.8 2.4q-2 1-2-1.4L6 15l-3.7-4q-1.6-1.7.6-2.2L8 8Z"
+            stroke="#ec9716"
+            stroke-width="1.4"
+            fill="#ffcd39"
+          />
+          <path d="M9.2 10 11 9l.8-2.3" stroke="white" stroke-width="1.8" />
+        </symbol>
+        <symbol id="g-search" viewBox="0 0 24 24">
+          <circle cx="10.4" cy="10.4" r="7.4" />
+          <path d="m16 16 5 5" />
+        </symbol>
+        <symbol id="g-list" viewBox="0 0 24 24">
+          <path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1" />
+        </symbol>
+        <symbol id="g-flag" viewBox="0 0 24 24"><path d="M5 21V4q4-2 8 0t8 0v10q-4 2-8 0t-8 0" /></symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="bar">
+        <h1>
+          <img src="assets/logo.svg?v=75fa035335" width="48" height="48" alt="" />生字小检查<svg
+            viewBox="0 0 27 27"
+            aria-hidden="true"
+          >
+            <path
+              d="m4 12 3-9m5 12 9-8m-6 14 9-1"
+              fill="none"
+              stroke="#ffb329"
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </h1>
+        <nav>
+          <button data-op="miss">
+            <svg class="ic" aria-hidden="true"><use href="#g-note" /></svg>错字本<span
+              id="count"
+              hidden
+            ></span></button
+          ><button id="audioToggle" data-op="fx" aria-label="音效开关">
+            <svg class="ic" aria-hidden="true"><use href="#g-sound" /></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="top">
+        <button id="scope" data-op="range">
+          <svg class="ic" aria-hidden="true"><use href="#g-book" /></svg><span id="grade">一年级上册</span
+          ><i></i><span id="portion">全册随机</span
+          ><svg class="ic" aria-hidden="true"><use href="#g-down" /></svg></button
+        ><button data-op="reset" id="change">
+          <svg class="ic" aria-hidden="true"><use href="#g-new" /></svg>换一组
+        </button>
+      </div>
+      <article>
+        <div id="modes" role="group" aria-label="检查方式">
+          <button data-mode="0" aria-pressed="true">
+            <svg class="ic" aria-hidden="true"><use href="#g-edit" /></svg>看拼音写字</button
+          ><button data-mode="1" aria-pressed="false">
+            <svg class="ic" aria-hidden="true"><use href="#g-listen" /></svg>听写生字</button
+          ><button data-mode="2" aria-pressed="false">
+            <svg class="ic" aria-hidden="true"><use href="#g-card" /></svg>认读抽查
+          </button>
+        </div>
+        <div id="paper">
+          <div class="meter">
+            <span id="fraction"></span>
+            <div class="track"><i id="fill"></i></div>
+            <span id="score"></span>
+          </div>
+          <section id="lesson">
+            <div class="board">
+              <div class="left">
+                <div class="scene">
+                  <svg class="sky" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+                    <path
+                      fill="#fff"
+                      opacity=".86"
+                      d="M0 67q6-16 23-11 10-26 34-7 21-5 24 15Z M275 42q8-11 19-9 12-22 30-9 12-21 35-14 14-1 20 16 12-5 21 3v17Z"
+                    />
+                    <path fill="#b4edcc" d="M0 157Q52 122 124 162T281 158Q361 100 400 127V200H0Z" />
+                    <path fill="#89d8ac" d="M0 190q84 10 157-10t137-4q55 8 106-26v50H0Z" />
+                    <path fill="#c9ee92" d="M0 174Q82 191 146 187T265 173Q344 162 400 186v14H0Z" />
+                  </svg>
+                  <div class="skyart" aria-hidden="true">
+                    <svg viewBox="0 0 90 72">
+                      <path
+                        d="M1 63Q33 67 45 46T30 36Q20 47 55 31"
+                        stroke="#58b7a3"
+                        fill="none"
+                        stroke-dasharray="3 5"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="m42 28 45-22-18 34-6-10-7 7-2-8z"
+                        fill="white"
+                        stroke="#61b9a8"
+                        stroke-width="2.2"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M57 36v-9L80 12 63 29z" fill="#89dbcd" />
+                    </svg>
+                  </div>
+                  <div class="spark" aria-hidden="true">✦</div>
+                  <div class="sprig" aria-hidden="true">✿</div>
+                  <div class="clue">
+                    <div id="riddle"></div>
+                    <button id="say" data-op="say">
+                      <svg class="ic" aria-hidden="true"><use href="#g-sound" /></svg>听读音
+                    </button>
+                  </div>
+                  <button data-op="say" id="buddy" aria-label="点小鸡听读音">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 244 225"
+                      class="chick"
+                      aria-hidden="true"
+                    >
+                      <defs>
+                        <linearGradient id="sunny" x1=".2" x2=".55" y2="1">
+                          <stop stop-color="#fff090" />
+                          <stop offset="1" stop-color="#ffc448" />
+                        </linearGradient>
+                        <linearGradient id="cap" x1=".3" x2=".7" y2="1">
+                          <stop stop-color="#7fe6ad" />
+                          <stop offset="1" stop-color="#21b990" />
+                        </linearGradient>
+                      </defs>
+                      <ellipse cx="117" cy="212" rx="85" ry="10" fill="#4eaa6c" opacity=".3" />
+                      <g stroke="#583827" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M132 124q55-16 59 16l1 38q0 15-27 16l-36-6" fill="#2baf87" />
+                        <path d="M167 150q31-6 32 5l1 19q-8 12-30 8" fill="#6fddb0" />
+                        <path d="M180 161h15" fill="none" stroke-width="3" />
+                        <path
+                          d="M65 207q-6-15 28-20 12 4 12 15-3 12-32 11-7 0-8-6m71-19-4 16q5 8 28 7 12-1 7-9l-9-8"
+                          fill="#ff892f"
+                        />
+                        <path d="M72 135q-12 10-15 42-2 20 38 24 39 6 68-8 17-13 2-60" fill="url(#sunny)" />
+                        <path d="M76 190q2-37 34-37 35 2 34 42-35 12-68-5" fill="#fff7d8" stroke="none" />
+                        <path d="m135 147 13 31 8-8 15 8-8-36" fill="#e34832" />
+                        <path d="M62 130q-4 9 3 14 9 9 36 14l13 1 36-6 17-12-3-14" fill="#ff714b" />
+                        <path d="M157 141q8 15-6 16t-17-9l7-7" fill="#ff9961" />
+                        <g class="head">
+                          <path
+                            d="M49 81q-17 20-5 41 11 24 65 24 52 3 71-23 17-18-2-46-31-19-129 4"
+                            fill="url(#sunny)"
+                          />
+                          <path
+                            d="M49 117q14-14 52-13 23 0 40 13l18 19q-19 9-52 8-43 1-58-27"
+                            stroke="none"
+                            fill="#ffef9c"
+                          />
+                          <ellipse cx="60" cy="117" rx="11" ry="6" fill="#ff9962" stroke="none" />
+                          <ellipse cx="143" cy="117" rx="13" ry="7" fill="#ff9b60" stroke="none" />
+                          <g class="eyes" stroke="none">
+                            <ellipse cx="73" cy="103" rx="7.7" ry="10" fill="#442d28" />
+                            <ellipse cx="126" cy="103" rx="7.7" ry="10" fill="#442d28" />
+                            <circle cx="75" cy="99" r="2.7" fill="#fff" />
+                            <circle cx="128" cy="99" r="2.7" fill="#fff" />
+                          </g>
+                          <path
+                            class="happy"
+                            d="M65 106q7-14 15-1m38 0q8-13 16 1"
+                            fill="none"
+                            stroke-width="5"
+                          />
+                          <path d="M89 116q2 14 11 13 9-2 10-14" fill="#ff7444" stroke-width="3" />
+                          <path d="M87 115q8-13 22-3l3 3q-10 7-25 0" fill="#ffa127" stroke-width="3" />
+                          <g transform="rotate(-6 111 78)">
+                            <path d="M119 30q-2-18 15-24 8 16-15 24" fill="#8eda49" />
+                            <path d="M117 29Q91 31 91 9q23-2 26 20" fill="#bcdf4d" />
+                            <ellipse cx="116" cy="30" rx="11" ry="6" fill="#139570" />
+                            <path d="M42 79q8-47 72-48 60-3 72 53Z" fill="url(#cap)" />
+                            <path
+                              d="M114 33q31 6 36 40M112 33Q83 42 79 71"
+                              stroke="#1d9276"
+                              fill="none"
+                              stroke-width="3"
+                            />
+                            <path d="M59 60q6-10 19-15" stroke="#d2ffda" fill="none" stroke-width="6" />
+                            <path
+                              d="M38 72q42-8 84-2 46 4 74 14 13 8-12 13l-58-11Q65 79 36 85 9 81 38 72Z"
+                              fill="#36c992"
+                            />
+                            <path d="M41 74q46-9 110 4-74-8-113 2" fill="#9decac" stroke="none" />
+                            <path
+                              d="m110 41 6.5 10 12 2-9 8 1 12-11-6-11 5 3-12-8-9 12-1z"
+                              fill="#ffe061"
+                              stroke-width="3"
+                            />
+                          </g>
+                        </g>
+                        <path d="M161 149q21 7 18 26-2 13-12 8-8 8-14-1-9 1-10-11l6-10" fill="url(#sunny)" />
+                        <g transform="rotate(-17 51 156)">
+                          <rect x="33" y="89" width="26" height="85" rx="4" fill="#ffab31" />
+                          <path d="M39 108v58" stroke="#ffe179" stroke-width="7" />
+                          <path d="M33 103V88q11-8 26 0v15" fill="#f97b68" />
+                          <path d="M32 99h28v11H32z" fill="#bde9dc" stroke-width="3" />
+                          <path d="M33 171l13 28 13-28q-7-5-13 1-7-6-13-1" fill="#fae3ab" stroke-width="3" />
+                          <path d="m41 189 5 9 5-9" fill="#563224" stroke-width="2" />
+                        </g>
+                        <path d="M64 139q-12-7-22 1-15 14 1 23 10 4 23-6" fill="url(#sunny)" />
+                      </g>
+                    </svg>
+                  </button>
+                </div>
+                <div id="under" hidden></div>
+              </div>
+              <div class="hand">
+                <div class="sheet" id="sheet">
+                  <canvas id="ink" width="640" height="640" aria-label="请在田字格中写一个字"></canvas
+                  ><input
+                    id="typing"
+                    aria-label="输入生字"
+                    placeholder="?"
+                    autocomplete="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    hidden
+                  />
+                  <div id="readchar" hidden></div>
+                  <div id="water" aria-hidden="true">在这里写字</div>
+                </div>
+                <div id="toolbox">
+                  <button data-op="undo">
+                    <svg class="ic" aria-hidden="true"><use href="#g-undo" /></svg>撤销</button
+                  ><button data-op="erase">
+                    <svg class="ic" aria-hidden="true"><use href="#g-erase" /></svg>清空</button
+                  ><button data-op="toggle" id="type">
+                    <svg class="ic" aria-hidden="true"><use href="#g-key" /></svg>打字
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="response" hidden aria-live="polite"></div>
+            <div id="actions"></div>
+          </section>
+          <section id="finished" hidden></section>
+        </div>
+      </article>
+      <div id="lower">
+        <button data-op="guide">
+          <svg class="ic" aria-hidden="true"><use href="#g-help" /></svg>使用说明</button
+        ><span id="record"></span>
+      </div>
+      <noscript>请开启浏览器的 JavaScript 功能后使用。</noscript>
+    </main>
+    <footer>© 同步练</footer>
+    <div id="scrim" hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalName">
+        <div class="dhd">
+          <h2 id="modalName"></h2>
+          <button id="close" data-op="close" aria-label="关闭">
+            <svg class="ic" aria-hidden="true"><use href="#g-close" /></svg>
+          </button>
+        </div>
+        <div id="modalBody"></div>
+        <div id="modalEnd"></div>
+      </section>
+    </div>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

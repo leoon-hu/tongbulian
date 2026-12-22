@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m095" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#92d8fc" />
+    <title>数字积木</title>
+    <meta name="description" content="把数字搭成小塔，亲手拼出0到100，练习进位、退位和加减法。" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/e8dc730d4226.css" />
+    <script defer src="./assets/ddc09f6451a6.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="sky"
+      ><source media="(max-aspect-ratio:4/5)" srcset="./images/sky.webp" />
+      <img fetchpriority="high" src="./images/land.webp" alt=""
+    /></picture>
+    <main>
+      <header>
+        <button class="stars glass" data-act="record" aria-label="我的星星"></button>
+        <h1><img src="./images/sign.webp" alt="数字积木" fetchpriority="high" /></h1>
+        <div class="tools">
+          <button class="glass" data-act="sound" aria-label="声音"></button
+          ><button class="glass" data-act="help" aria-label="怎么玩">?</button>
+        </div>
+      </header>
+      <nav aria-label="玩法"></nav>
+      <div id="info"></div>
+      <div id="stage"></div>
+      <div id="desk"></div>
+      <div id="actions"></div>
+    </main>
+    <div id="veil" hidden>
+      <article tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="title"></article>
+    </div>
+    <output role="status"></output><audio id="voice" preload="none"></audio
+    ><audio id="fx" preload="none"></audio>
+  </body>
+</html>

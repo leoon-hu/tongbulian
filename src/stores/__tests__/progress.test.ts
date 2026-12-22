@@ -149,9 +149,27 @@ describe('存储：健壮性', () => {
   it('v1 的老数据（没有 rounds）升到当前版本，这一轮的表为空', () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, progress: { completed: { 's1-01-count': true } } }))
     const state = loadState()
-    expect(state.version).toBe(2)
+    expect(state.version).toBe(3)
     expect(state.progress.completed).toEqual({ 's1-01-count': true })
     expect(state.progress.rounds).toEqual({})
+    expect(state.progress.played).toEqual({})
+  })
+
+  it('打开过的学习活动（P12）：记一次就留着，不影响完成；v2 的旧存档照样读，坏掉的条目清掉', async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, progress: { completed: { 's1-01-count': true }, rounds: { 's1-01-count': { seed: 5, results: [true] } } } }))
+    setActivePinia(createPinia())
+    const p = useProgressStore()
+    expect(p.isPlayed('m058')).toBe(false)
+    p.markPlayed('m058')
+    p.markPlayed('m058')
+    await nextTick()
+    expect(loadState().progress).toEqual({ completed: { 's1-01-count': true }, rounds: { 's1-01-count': { seed: 5, results: [true] } }, played: { m058: true } })
+    // 之后答题、标完成都不会把它冲掉
+    p.markCompleted('s1-02-compare')
+    await nextTick()
+    expect(loadState().progress.played).toEqual({ m058: true })
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 3, progress: { played: { c002: true, m001: 'yes', m002: false, 'M 1': true } } }))
+    expect(loadState().progress.played).toEqual({ c002: true })
   })
 
   it('rounds 里坏掉的条目（超过一轮题数、非布尔、坏 seed、非对象）会被清掉', () => {

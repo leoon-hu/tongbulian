@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m113" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#b5dcff" />
+    <title>概率实验室 · 小学数学</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/game.css?v=dadebb6e4b" />
+    <script defer src="./assets/game.js?v=dadebb6e4b"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="sky" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 4/5)" srcset="./assets/mobile.webp" />
+      <img src="./assets/room.webp" alt="" fetchpriority="high"
+    /></picture>
+    <div id="app">
+      <header>
+        <button data-a="quiz" class="orb" id="quiz"><i data-icon="cup"></i><span>小测验</span></button>
+        <h1>
+          <img class="cat" src="./assets/cat.webp" alt="" /><img
+            class="logo"
+            src="./assets/logo.webp"
+            alt="概率实验室"
+          />
+        </h1>
+        <div id="tools">
+          <button data-a="sound" id="sound" class="orb" aria-label="声音"></button
+          ><button data-a="help" class="orb" aria-label="玩法说明"><i data-icon="help"></i></button>
+        </div>
+      </header>
+      <nav aria-label="实验项目" id="tabs"></nav>
+      <main>
+        <section id="bench" aria-label="实验操作"></section>
+        <section id="results" aria-label="实验记录"></section>
+      </main>
+    </div>
+    <dialog id="pop" aria-labelledby="caption"></dialog>
+    <div id="notice" role="status"></div>
+    <div id="live" role="status" class="sr"></div>
+    <noscript>请用支持 JavaScript 的浏览器打开。</noscript>
+  </body>
+</html>

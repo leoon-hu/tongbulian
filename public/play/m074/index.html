@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m074" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#19643c" />
+    <title>数学迷宫 · 小熊猫的森林寻宝</title>
+    <link rel="icon" href="img/panda.webp?v=71a224de4a" />
+    <link rel="stylesheet" href="style.css?v=aa9bc5a13a" />
+    <script defer src="app.js?v=cfb9d62398"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="forest" aria-hidden="true"></div>
+    <header>
+      <div id="toolsL"></div>
+      <h1>
+        <img
+          src="img/logo.webp?v=e2af063893"
+          alt="数学迷宫"
+          fetchpriority="high"
+          draggable="false"
+          width="760"
+          height="253"
+        />
+      </h1>
+      <div id="toolsR"></div>
+    </header>
+    <main>
+      <section id="terrain" aria-label="数字迷宫">
+        <div id="board">
+          <div id="tiles"></div>
+          <div id="panda"><img draggable="false" src="img/panda.webp?v=71a224de4a" alt="小熊猫" /></div>
+        </div>
+      </section>
+      <section id="panel" aria-label="闯关任务">
+        <div id="top"></div>
+        <div id="blackboard"></div>
+        <div class="bottom">
+          <div id="guide" role="status"></div>
+          <div id="controls"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript>请使用支持 JavaScript 的浏览器打开。</noscript>
+  </body>
+</html>

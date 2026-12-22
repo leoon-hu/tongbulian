@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m105" data-subject="math">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#afdfff" />
+    <meta name="description" content="给日期盖天气章，用画正字的方法数天数，看条形统计图，练习比较和计算。" />
+    <title>天气统计 · 小学数学</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/2fccb47cd3.css" />
+    <script src="./assets/7fcdefb531.js" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="scenery"
+      ><source media="(max-width:800px) and (orientation: portrait)" srcset="./assets/coast.webp" />
+      <img src="./assets/shore.webp" alt="" draggable="false" fetchpriority="high"
+    /></picture>
+    <div class="wrap">
+      <header>
+        <h1>
+          <img src="./assets/logo.webp" alt="" draggable="false" /><span>天气<b>统计</b></span>
+        </h1>
+        <nav aria-label="选择记录本">
+          <button id="demo" aria-pressed="true"><i data-icon="spark"></i>示例练习</button
+          ><button id="mine" aria-pressed="false"><i data-icon="pen"></i>我的记录</button>
+        </nav>
+        <div id="route" hidden>
+          <button id="return"><i data-icon="left"></i>返回统计</button>
+        </div>
+        <div class="tools">
+          <button id="print" aria-label="打印统计单" title="打印统计单"><i data-icon="print"></i></button
+          ><button id="audio" aria-label="音效" title="音效"></button
+          ><button id="help" aria-label="怎么玩" title="怎么玩"><i data-icon="help"></i></button>
+        </div>
+      </header>
+      <main>
+        <section id="calendar" class="paper" aria-label="天气日历">
+          <div class="row top">
+            <div class="date">
+              <button id="prev" aria-label="上个月"><i data-icon="left"></i></button>
+              <h2 id="month"></h2>
+              <button id="next" aria-label="下个月"><i data-icon="right"></i></button>
+            </div>
+            <button id="shuffle" class="little"><i data-icon="shuffle"></i>换一组</button
+            ><button id="today" class="little" hidden><i data-icon="today"></i>回到本月</button>
+          </div>
+          <div class="weekday" aria-hidden="true">
+            <span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span
+            ><span>周六</span><span>周日</span>
+          </div>
+          <div id="dates" role="group" aria-label="选择日期"></div>
+          <div class="row hint">
+            <p><i data-icon="hand"></i>选天气，点日期盖章</p>
+            <div class="utilities">
+              <button id="undo"><i data-icon="undo"></i>撤销</button
+              ><button id="clear"><i data-icon="bin"></i>清空</button>
+            </div>
+          </div>
+          <div id="stamps" role="group" aria-label="天气印章"></div>
+        </section>
+        <section id="stats" class="paper" aria-label="天气统计结果">
+          <div class="row report">
+            <h2><i data-icon="chart"></i><span id="headText">条形统计图</span></h2>
+            <div class="views" role="group" aria-label="统计方式">
+              <button id="view0" aria-pressed="true">统计图</button
+              ><button id="view1" aria-pressed="false">统计表</button>
+            </div>
+            <div class="counts">
+              <span id="count"></span
+              ><button id="listen" title="听统计" aria-label="听统计">
+                <i data-icon="sound"></i><span>听统计</span>
+              </button>
+            </div>
+          </div>
+          <div id="chart" role="group" aria-label="条形统计图">
+            <div class="units">天数</div>
+            <div class="plot">
+              <div id="guides" aria-hidden="true"></div>
+              <div id="bars"></div>
+            </div>
+          </div>
+          <div id="tableWrap">
+            <div class="row caption">
+              <h2><i data-icon="table"></i>天气统计表</h2>
+              <small>点“正”字，数一数</small>
+            </div>
+            <table aria-label="天气统计表">
+              <thead id="colnames"></thead>
+              <tbody id="summary"></tbody>
+            </table>
+          </div>
+          <div class="reportNote" id="reportNote" hidden></div>
+        </section>
+        <div id="friend">
+          <img src="./assets/duck.webp" alt="" draggable="false" />
+          <p id="speech" role="status"></p>
+          <button class="primary" id="challenge">
+            <i data-icon="cup"></i>读图挑战<i data-icon="right"></i>
+          </button>
+        </div>
+        <section id="game" class="paper" aria-label="读图挑战" hidden></section>
+      </main>
+      <p id="warning" hidden>当前浏览器无法保存记录，请在离开前打印或截图。</p>
+      <div class="printOnly" id="printhead"></div>
+    </div>
+    <div id="shade" hidden>
+      <section id="dialog" aria-labelledby="title" role="dialog" aria-modal="true" class="paper">
+        <div class="row">
+          <h2 id="title"></h2>
+          <button id="close" aria-label="关闭"><i data-icon="x"></i></button>
+        </div>
+        <div id="inside"></div>
+      </section>
+    </div>
+    <noscript>请在浏览器中启用 JavaScript 再开始记录。</noscript>
+  </body>
+</html>

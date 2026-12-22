@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c054" data-subject="chinese" data-paper>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fff8e8" />
+    <title>小学语文缩句扩句训练营</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="app.css?v=1525f1e1e" />
+    <script defer src="app.js?v=cc30aa92a"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body id="camp">
+    <main>
+      <header class="hero">
+        <picture
+          ><source media="(max-width: 640px)" srcset="img/forest-s.webp" />
+          <img fetchpriority="high" src="img/forest.webp" alt="" width="1800" height="600"
+        /></picture>
+        <div class="title">
+          <span data-i="flag">小学语文</span>
+          <h1>缩句扩句<br /><em>训练营</em></h1>
+        </div>
+        <button id="sound" aria-label="关闭音效"></button>
+      </header>
+      <nav aria-label="训练类型">
+        <button data-i="scissors" aria-pressed="true">缩句</button><button data-i="wand">扩句</button
+        ><button data-i="trophy">综合挑战</button>
+      </nav>
+      <section id="desk">
+        <div class="row between" id="levelBar">
+          <div class="row" id="meter">
+            <span id="position"></span>
+            <div id="track"><div></div></div>
+          </div>
+          <label class="pick" data-i="down"
+            ><select aria-label="选择难度" id="level">
+              <option value="0">基础篇</option>
+              <option value="1">进阶篇</option>
+              <option value="2">挑战篇</option>
+            </select></label
+          ><button id="back" hidden data-i="undo">退出错题</button>
+        </div>
+        <div id="play">
+          <div id="prompt" class="row between">
+            <h2></h2>
+            <button id="undo" data-i="undo">重置</button>
+          </div>
+          <div id="field"></div>
+          <div id="feed" role="status" hidden></div>
+          <div class="controls">
+            <button id="hint" class="secondary"></button><button id="primary" class="solid"></button>
+          </div>
+          <button hidden id="explain">看答案和讲解</button>
+        </div>
+        <div id="finish" hidden></div>
+      </section>
+      <div class="extras">
+        <button id="help" data-i="book">学习锦囊</button
+        ><button id="errors" data-i="note">错题本<span></span></button
+        ><button id="skip" data-i="shuffle">换一题</button>
+      </div>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <div id="shade" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="panelTitle" id="panel">
+        <header>
+          <h2 id="panelTitle"></h2>
+          <button id="close" data-i="close" aria-label="关闭"></button>
+        </header>
+        <div id="inside"></div>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

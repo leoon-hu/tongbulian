@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c061" data-subject="chinese" data-night>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0a62" />
+    <meta name="author" content="play" />
+    <title>拼音大转盘 · 16 个整体认读音节</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="img/logo.webp?v=2aea3f0ce0" as="image" />
+    <link rel="preload" href="img/c15.webp?v=8a0db63695" as="image" />
+    <link rel="stylesheet" href="style.css?v=3d2fb4f34a" />
+    <script defer src="app.js?v=3721eb5801"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="sky"
+      ><source media="(max-aspect-ratio:9/10)" srcset="img/sky-m.webp?v=d5ee7a18a0" />
+      <img alt="" src="img/sky.webp?v=2492e08612" fetchpriority="high"
+    /></picture>
+    <div id="sparkles" aria-hidden="true"></div>
+    <div class="wrap">
+      <header>
+        <button class="glass" data-a="album" id="album" aria-label="打开音节图鉴"></button>
+        <h1>
+          <img
+            src="img/logo.webp?v=2aea3f0ce0"
+            alt="拼音大转盘"
+            width="752"
+            height="196"
+            fetchpriority="high"
+          />
+        </h1>
+        <div class="settings">
+          <button data-a="sound" id="sound" class="glass" aria-label="游戏音效"></button
+          ><button class="glass" id="help" aria-label="玩法说明" data-a="help"></button>
+        </div>
+      </header>
+      <nav aria-label="练习模式">
+        <button data-a="learn" id="learn">转盘认读</button><button data-a="quiz" id="quiz">看图挑战</button>
+      </nav>
+      <main>
+        <section id="wheel" aria-label="整体认读音节转盘">
+          <div class="base"></div>
+          <svg id="dial" viewBox="0 0 600 600" role="group" aria-label="16 个整体认读音节"></svg
+          ><button id="spin" data-a="spin" aria-label="转一转">
+            <svg viewBox="0 0 84 30" fill="none" aria-hidden="true">
+              <path
+                d="M13 24Q39 0 72 20M68 7l7 15-17 1"
+                stroke="#fff7b1"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            ><span id="spinText">转一转</span><i>✦ <b>★</b> ✦</i></button
+          ><svg id="arrow" viewBox="0 0 92 114" aria-hidden="true">
+            <defs>
+              <linearGradient id="point" x2=".32" y2="1">
+                <stop stop-color="#fff9ad" />
+                <stop offset=".37" stop-color="#ffdc51" />
+                <stop offset="1" stop-color="#fa8516" />
+              </linearGradient>
+              <linearGradient id="gem" x2=".1" y2="1">
+                <stop stop-color="#ff7377" />
+                <stop offset=".56" stop-color="#ff3745" />
+                <stop offset="1" stop-color="#bf082d" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#point)"
+              stroke="#9b481e"
+              stroke-width="2"
+              d="M41 106C24 79 4 56 4 43a42 41 0 1 1 84 0c0 13-20 36-37 63q-5 8-10 0Z"
+            />
+            <path
+              fill="url(#gem)"
+              stroke="#fff596"
+              stroke-width="3"
+              d="M46 99C29 71 11 54 11 43a35 34 0 1 1 70 0c0 11-18 28-35 56Z"
+            />
+            <path
+              fill="#fff48c"
+              stroke="#cb431d"
+              stroke-width="2"
+              stroke-linejoin="round"
+              d="m46 20 7 14 16 2-11 12 3 16-15-8-15 8 3-16-11-12 16-2z"
+            />
+            <path
+              d="M18 33q5-16 24-18"
+              stroke="#fff"
+              opacity=".75"
+              fill="none"
+              stroke-linecap="round"
+              stroke-width="5"
+            />
+          </svg>
+        </section>
+        <section id="ticket" aria-label="拼音图卡">
+          <div id="ribbon"><i>★</i><span id="label">整体认读音节</span><i>★</i></div>
+          <div id="panel" aria-live="polite"></div>
+        </section>
+      </main>
+      <footer>
+        <button id="how" data-a="help">玩法说明</button
+        ><span>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</span>
+      </footer>
+    </div>
+    <div id="veil" hidden>
+      <section id="dialog" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="dlgtitle"></section>
+    </div>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

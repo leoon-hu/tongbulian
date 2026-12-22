@@ -15,6 +15,7 @@ dist-server
 /public/chinese/
 /public/english/
 /public/morality/
+/public/activities/
 
 # 对战排版普查的截图（npm run battle:survey）
 /screenshots/survey/

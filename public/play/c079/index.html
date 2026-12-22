@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c079" data-subject="chinese" data-paper>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e8f7f2" />
+    <title>满分作文生成器</title>
+    <meta
+      name="description"
+      content="一到六年级作文练习，听写作提示、选题材、填素材，生成自己的作文和提纲。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" media="(max-width:650px)" href="./art/mini.webp" />
+    <link rel="preload" as="image" media="(min-width:651px)" href="./art/cover.webp" />
+    <link rel="stylesheet" href="./assets/style.css?v=ba3e0d501b" />
+    <script defer src="./assets/reader.js?v=c4dc853e8e"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main id="page">
+      <header class="bar" id="bar"></header>
+      <section class="hero">
+        <picture
+          ><source media="(max-width:650px)" srcset="./art/mini.webp" />
+          <img src="./art/cover.webp" alt="" width="1500" height="500" fetchpriority="high" draggable="false"
+        /></picture>
+        <div class="headline">
+          <h1><span>满分</span>作文生成器</h1>
+          <p>把生活里的小事，写成好故事</p>
+        </div>
+      </section>
+      <div class="workspace">
+        <section id="form" class="panel"></section>
+        <section id="result" class="panel"></section>
+      </div>
+      <noscript>请开启 JavaScript，开始写作。</noscript>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <div id="overlay" hidden></div>
+    <div role="status" id="toast" hidden></div>
+    <audio id="voice" playsinline preload="none"></audio
+    ><audio id="effects" playsinline preload="none"></audio>
+  </body>
+</html>

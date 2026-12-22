@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c016" data-subject="chinese" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>古诗大乱斗 · 小学语文</title>
+    <meta name="theme-color" content="#4ab7ed" />
+    <meta name="author" content="play" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./art/sky.webp" media="(orientation:landscape)" />
+    <link rel="preload" as="image" href="./art/cliff.webp" media="(orientation:portrait)" />
+    <link rel="stylesheet" href="./assets/style.css?v=b51d3d5099" />
+    <script src="./assets/game.js?v=f233d1966a" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="glint" x2="0" y2="1">
+          <stop stop-color="#fffce5" />
+          <stop offset=".25" stop-color="#fff7a4" />
+          <stop offset=".5" stop-color="#ffdb39" />
+          <stop offset=".54" stop-color="#ffad07" />
+          <stop offset=".81" stop-color="#ff8516" />
+          <stop offset="1" stop-color="#ffe46a" />
+        </linearGradient>
+        <path
+          id="type"
+          d="M9 50 58 38 54 45 60 101 108 17 147 4 136 22 66 132 77 123 58 146 31 155 27 130 22 58Z M113 72 C124 40 171 24 203 28 L180 60 177 53 Q152 53 142 67 Q140 71 162 77 Q202 88 161 126 Q140 145 84 151 L105 117 104 125 Q137 118 144 107 Q148 100 125 94 Q106 89 113 72Z"
+        />
+      </defs>
+    </svg>
+    <main id="app">
+      <div id="petals" aria-hidden="true"></div>
+      <section id="home" aria-label="对战大厅">
+        <header>
+          <button class="goldrim" data-act="config">
+            <i data-icon="book"></i><span id="grade">全部年级</span><i data-icon="arrow"></i>
+          </button>
+          <div class="tools">
+            <button class="goldrim sound" data-act="sound" aria-label="游戏音效"></button
+            ><button class="goldrim" data-act="help" aria-label="玩法说明"><i data-icon="help"></i></button>
+          </div>
+        </header>
+        <h1>
+          <picture
+            ><source media="(max-width:620px)" srcset="./art/mark.webp" />
+            <img src="./art/logo.webp" alt="古诗大乱斗" fetchpriority="high" draggable="false"
+          /></picture>
+        </h1>
+        <div class="duel" aria-hidden="true">
+          <picture class="blue"
+            ><source media="(max-width:620px)" srcset="./art/ink-s.webp" />
+            <img src="./art/ink.webp" alt="" draggable="false"
+          /></picture>
+          <div class="vs">
+            <svg viewBox="-22 -10 253 192">
+              <path
+                fill="#fffbc5"
+                d="M4 118 67 81 -15 73 62 66 42 44 98 64 171 -6 150 48 179 40 155 68 227 50 177 93 212 111 164 110 206 153 133 122 96 179 96 146 27 178 64 135 23 152 47 124Z"
+              />
+              <path
+                fill="#ffa016"
+                d="M19 117 86 80 0 72 103 68 165 2 139 74 210 59 159 99 191 104 149 106 186 141 123 115 41 171 80 121Z"
+              />
+              <g stroke-linejoin="round">
+                <use href="#type" y="3" stroke="#fff6ac" stroke-width="14" />
+                <use href="#type" y="4" stroke="#1f203e" stroke-width="10" />
+                <use href="#type" stroke="#412036" stroke-width="7" />
+                <use href="#type" stroke="#ffe583" stroke-width="2" fill="url(#glint)" />
+              </g>
+            </svg>
+          </div>
+          <picture class="red"
+            ><source media="(max-width:620px)" srcset="./art/fan-s.webp" />
+            <img src="./art/fan.webp" alt="" draggable="false"
+          /></picture>
+        </div>
+        <div class="modes">
+          <button class="action cyan" data-act="cpu">
+            <i data-icon="bot"></i>人机对战<i data-icon="go"></i></button
+          ><button class="action scarlet" data-act="duo">
+            <i data-icon="duo"></i>双人对战<i data-icon="go"></i>
+          </button>
+        </div>
+        <nav aria-label="学习记录">
+          <button data-act="library"><i></i>古诗库</button
+          ><button data-act="errors"><i></i>错题本<em id="counter" hidden></em></button
+          ><button data-act="stats"><i></i>战绩榜</button>
+        </nav>
+      </section>
+      <section id="match" hidden></section>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+      <div id="spray" aria-hidden="true"></div>
+    </main>
+    <dialog id="panel" aria-labelledby="caption"></dialog>
+    <div id="toast" role="status"></div>
+    <audio id="sfx" preload="none" playsinline></audio><audio id="voice" preload="none" playsinline></audio>
+  </body>
+</html>

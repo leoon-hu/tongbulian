@@ -3,8 +3,8 @@ import { ROUND_SIZE } from './session'
 
 /** 本地存储的唯一根 key。改名 / 换项目时改这里；旧 key 的数据不再读取。 */
 const STORAGE_KEY = 'tongbulian:v1'
-/** v1 只有 completed；v2（2026-09-16）加了 progress.rounds（每个知识点当前这一轮：seed 与逐题对错） */
-const CURRENT_VERSION = 2
+/** v1 只有 completed；v2（2026-09-16）加了 progress.rounds（每个知识点当前这一轮：seed 与逐题对错）；v3（2026-12-23）加了 progress.played（打开过的学习活动） */
+const CURRENT_VERSION = 3
 
 export interface PersistedState {
   version: number
@@ -15,7 +15,7 @@ export interface PersistedState {
 function defaultState(): PersistedState {
   return {
     version: CURRENT_VERSION,
-    progress: { completed: {}, rounds: {} },
+    progress: { completed: {}, rounds: {}, played: {} },
     settings: { soundEnabled: true, lang: 'zh' },
   }
 }
@@ -26,6 +26,8 @@ function defaultState(): PersistedState {
  */
 const migrations: Array<(state: Record<string, unknown>) => Record<string, unknown>> = [
   // v1 → v2：新增 progress.rounds，老数据没有就是空表，sanitize 会补默认值，这里原样放行
+  (state) => state,
+  // v2 → v3：新增 progress.played，同上
   (state) => state,
 ]
 
@@ -41,23 +43,25 @@ function isCount(v: unknown): v is number {
   return typeof v === 'number' && Number.isInteger(v) && v >= 0
 }
 
+/** 存档里当键用的知识点 id、活动 id：只认目录里那种样子，`__proto__` 之类的键不进对象（N6） */
+const KP_KEY = /^[a-z0-9][a-z0-9-]{0,63}$/
+
+/** 「id → true」的表：别的值、奇怪的键都不要 */
+function trueKeys(v: unknown): Record<string, boolean> {
+  const out: Record<string, boolean> = {}
+  if (isRecord(v)) for (const [id, on] of Object.entries(v)) if (on === true && KP_KEY.test(id)) out[id] = true
+  return out
+}
+
 /**
  * 把（可能缺字段、被改坏的）原始对象整理成合法状态：逐字段校验，
  * 缺失或类型不对的一律回退默认值，保证启动时不会因为一条坏数据整站打不开。
  */
-/** 存档里当键用的知识点 id：只认目录里那种样子，`__proto__` 之类的键不进对象（N6） */
-const KP_KEY = /^[a-z0-9][a-z0-9-]{0,63}$/
-
 function sanitize(raw: Record<string, unknown>): PersistedState {
   const base = defaultState()
   const progress = isRecord(raw.progress) ? raw.progress : {}
   const settings = isRecord(raw.settings) ? raw.settings : {}
-  const completed: Record<string, boolean> = {}
-  if (isRecord(progress.completed)) {
-    for (const [kpId, done] of Object.entries(progress.completed)) {
-      if (done === true && KP_KEY.test(kpId)) completed[kpId] = true
-    }
-  }
+  const completed = trueKeys(progress.completed)
   // 当前这一轮：逐题对错是布尔数组，长度不能超过一轮的题数
   const rounds: Record<string, RoundState> = {}
   if (isRecord(progress.rounds)) {
@@ -76,7 +80,7 @@ function sanitize(raw: Record<string, unknown>): PersistedState {
   }
   return {
     version: CURRENT_VERSION,
-    progress: { completed, rounds },
+    progress: { completed, rounds, played: trueKeys(progress.played) },
     settings: {
       soundEnabled:
         typeof settings.soundEnabled === 'boolean' ? settings.soundEnabled : base.settings.soundEnabled,

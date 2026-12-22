@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c033" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#71dbfa" />
+    <title>偏旁接龙</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23058778'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='27' fill='%23fff3ab'%3E龙%3C/text%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="跟着小青龙找偏旁，选汉字，接龙闯关。36 关小学语文识字游戏，支持汉字点读与错题重练。"
+    />
+    <link rel="stylesheet" href="./assets/game.css?v=50109c046" />
+    <script defer src="./assets/game.js?v=50109c046"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="view" aria-hidden="true"
+      ><source media="(orientation:portrait)" srcset="./assets/narrow.webp" />
+      <img src="./assets/sky.webp" fetchpriority="high" alt=""
+    /></picture>
+    <main>
+      <header>
+        <div class="hud">
+          <button class="shell" id="levels" data-act="levels" aria-label="选择关卡">
+            <i>grid</i><span id="stage"></span><i>down</i></button
+          ><span class="points shell"><i>star</i><strong id="points">0</strong>分</span
+          ><button class="round shell" data-act="audio" id="sound" aria-label="关闭声音"><i>sound</i></button
+          ><button class="round shell" data-act="help" aria-label="玩法说明"><i>help</i></button>
+        </div>
+        <h1><img alt="偏旁接龙" src="./assets/title.webp" draggable="false" /></h1>
+      </header>
+      <nav id="modes" aria-label="玩法">
+        <button data-act="mode" data-v="0"><i>link</i>同旁接龙</button
+        ><button data-act="mode" data-v="1"><i>swap</i>换旁接龙</button>
+      </nav>
+      <section class="play" aria-label="接龙区">
+        <div class="hero">
+          <img src="./assets/long.webp" id="pet" width="495" height="495" alt="小青龙" draggable="false" />
+          <div class="bubble" id="bubble" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        <div class="chain" id="line" aria-label="接龙进度"></div>
+        <div class="rack"><div id="tiles" aria-label="选择下一个字"></div></div>
+        <div id="tools">
+          <button class="shell" data-act="hint" id="hint"><i>bulb</i>提示</button
+          ><button class="shell" data-act="retry"><i>again</i>重玩</button
+          ><button class="shell" data-act="book" id="book"><i>book</i>生字本<em hidden></em></button>
+        </div>
+      </section>
+    </main>
+    <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    <div id="veil" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading" tabindex="-1">
+        <div class="head">
+          <h2 id="heading"></h2>
+          <button class="shell round" data-act="close" aria-label="关闭"><i>close</i></button>
+        </div>
+        <div id="content"></div>
+        <div id="actions"></div>
+      </section>
+    </div>
+    <div role="status" id="toast" hidden></div>
+    <noscript>请开启 JavaScript 后再开始接龙。</noscript>
+  </body>
+</html>

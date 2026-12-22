@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c072" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#89dafe" />
+    <title>组词小火车</title>
+    <meta
+      name="description"
+      content="适合小学一到六年级的组词小游戏，和小熊列车员一起看句组词、听音选字、拼出词语。"
+    />
+    <link rel="icon" type="image/webp" href="./assets/icon.webp" />
+    <link rel="stylesheet" href="./assets/game.css?v=e8c53431" />
+    <script defer src="./assets/game.js?v=e8c53431"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-width="3" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" stroke-width="3" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="M3 9h4l5.5-4.5v15L7 15H3z" fill="currentColor" />
+        <path d="M16 8q4 4 0 8m3-11q6 7 0 14" />
+      </symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24">
+        <path d="M3 9h4l5.5-4.5v15L7 15H3z" fill="currentColor" />
+        <path d="m17 10 5 5m-5 0 5-5" />
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <path d="M7.3 8.1a4.8 4.8 0 1 1 6.9 4.4c-2 1-2.2 1.6-2.2 3M12 20v.1" stroke-width="3.2" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 32 32">
+        <path
+          d="M13.8 3q2-3.4 4.3 0l3.2 6.6 7.2 1.1q4.1.7 1.1 3.8l-5.1 5.2 1.2 7.4q.4 3.7-3 2.2L16 25.7l-6.7 3.6q-3.4 1.5-3-2.2l1.2-7.4-5.1-5.2q-3-3.1 1.1-3.8l7.2-1.1z"
+          fill="#ffce32"
+          stroke="#e38a11"
+        />
+        <path d="m6.2 14 6.3-1.1 2.8-5.7" stroke="#fff6a0" stroke-width="2.5" />
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24">
+        <path d="M5 21V3" stroke="#6d4f44" stroke-width="2.2" />
+        <path d="M6 4q4-3 8-.5t7-.5v10q-3 3-7 .5t-8 .5Z" fill="#fa6b48" stroke="#d75030" stroke-width="1.5" />
+      </symbol>
+      <symbol id="i-bulb" viewBox="0 0 28 28">
+        <path
+          d="M10.5 20c0-3.9-4-4.3-4-9.6a7.5 7.5 0 0 1 15 0c0 5.3-4 5.7-4 9.6Z"
+          stroke="#c77b0d"
+          stroke-width="1.8"
+          fill="#ffd641"
+        />
+        <path d="m11 22.5 6 0m-4.5 2.8h3" stroke="#785438" />
+        <path d="M10 10q0-2 2-3" stroke="#fffcdf" stroke-width="2.5" />
+        <path d="M3 5 1.7 3.9M3.5 14l-2 .4M25 5l1.3-1.1M25 14l1.8.4" stroke="#ed9927" />
+      </symbol>
+      <symbol id="i-notebook" viewBox="0 0 28 28">
+        <rect x="5" y="3" width="19" height="22" rx="4" stroke="#cd4a3a" fill="#ff8465" />
+        <path d="M3 8h4m-4 6h4m-4 6h4" stroke="#835047" />
+        <path d="M12 9h7m-7 5h5" stroke="white" stroke-width="2.3" />
+        <path d="M11 20h9" stroke="#ffbe99" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 28 28">
+        <path d="M2 5q6-2.4 12 1.7Q20 2.6 26 5v18q-6-2-12 1-6-3-12-1Z" fill="#8ce5c4" stroke="#20876a" />
+        <path d="M14 7v16" stroke="#20876a" />
+        <path d="m5.5 9 5 1m-5 3 5 1m7-4 5-1m-5 5 5-1" stroke="#fafff2" />
+      </symbol>
+      <symbol id="i-grade" viewBox="0 0 28 28">
+        <path d="M6 13v7q8 5 16 0v-7" fill="#398dc8" stroke="#24659c" />
+        <path d="m1 10 13-6 13 6-13 6z" fill="#57b6f5" stroke="#256698" />
+        <path d="M25 12v7m0 0-1 3h2Z" stroke="#dd9016" />
+      </symbol>
+      <symbol id="i-pad" viewBox="0 0 28 28">
+        <path
+          d="M9 7h10q4 0 5 4l2 8a3.6 3.6 0 0 1-6 3l-3-3h-6l-3 3a3.6 3.6 0 0 1-6-3l2-8q1-4 5-4Z"
+          fill="#9d86e8"
+          stroke="#624db1"
+          stroke-width="1.7"
+        />
+        <path d="M7 13h5m-2.5-2.5v5m8-1.3v.2m3-3v.2" stroke="#fff" stroke-width="2.4" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3" /></symbol>
+      <symbol id="i-again" viewBox="0 0 24 24"><path d="M4 9a9 9 0 1 1 .2 7M4 4v5h5" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+      <defs>
+        <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#445b77" />
+          <stop offset=".5" stop-color="#283349" />
+          <stop offset="1" stop-color="#2e2232" />
+        </linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#ffea8a" />
+          <stop offset=".33" stop-color="#ffbe29" />
+          <stop offset=".8" stop-color="#ec8b1a" />
+          <stop offset="1" stop-color="#ffb831" />
+        </linearGradient>
+        <linearGradient id="wheel" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#526d93" />
+          <stop offset=".44" stop-color="#26365b" />
+          <stop offset="1" stop-color="#162548" />
+        </linearGradient>
+        <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#ff994c" />
+          <stop offset=".34" stop-color="#ec5526" />
+          <stop offset="1" stop-color="#b62214" />
+        </linearGradient>
+        <g id="axle">
+          <circle r="24" fill="url(#gold)" stroke="#783f18" stroke-width="2" />
+          <circle r="19.8" fill="url(#wheel)" stroke="#ffed98" stroke-width="1.4" />
+          <path d="M-18 0h36M0-18v36M-13-13l26 26m0-26-26 26" stroke="#465579" stroke-width="4.5" />
+          <circle r="10" fill="url(#deck)" stroke="#471e24" stroke-width="1.5" />
+          <circle r="5" fill="url(#gold)" stroke="#693c24" />
+          <circle r="2" cy="-2" cx="-1" fill="#fff3a4" />
+        </g>
+        <symbol id="bogie" viewBox="0 0 190 62">
+          <rect
+            x="10"
+            y="12"
+            width="170"
+            height="25"
+            rx="7"
+            fill="url(#frame)"
+            stroke="#251929"
+            stroke-width="3"
+          />
+          <rect
+            x="2"
+            y="2"
+            width="186"
+            height="19"
+            rx="7"
+            fill="url(#deck)"
+            stroke="#802813"
+            stroke-width="3"
+          />
+          <path d="M11 6h168" stroke="#ffb84f" stroke-width="2" />
+          <use href="#axle" x="44" y="36" />
+          <use href="#axle" x="146" y="36" />
+          <path d="M44 36H146" stroke="#76451d" stroke-linecap="round" stroke-width="9" />
+          <path d="M44 35h102" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" />
+          <path d="M44 35h102" stroke="#ffc447" stroke-width="5" stroke-linecap="round" />
+          <path d="M44 33h102" stroke="#ffe696" stroke-width="1.4" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="app">
+      <section class="sky" aria-label="组词列车">
+        <header>
+          <div class="headGroup">
+            <button class="pill" id="grade" data-go="grades"></button
+            ><button class="pill" id="mode" data-go="modes"></button>
+          </div>
+          <div class="headGroup">
+            <button class="pill" id="stars" data-go="stats" aria-label="查看星星和学习进度"></button
+            ><button class="pill circle" id="sound" data-go="sound" aria-label="声音"></button
+            ><button class="pill circle" data-go="help" aria-label="玩法与设置">
+              <svg class="ic" aria-hidden="true"><use href="#i-help" /></svg>
+            </button>
+          </div>
+        </header>
+        <h1>
+          <img src="./assets/title.webp" width="802" height="207" alt="组词小火车" fetchpriority="high" />
+        </h1>
+        <button data-go="levels" id="level" aria-label="选择关卡"></button>
+        <div class="railway">
+          <div id="convoy">
+            <button id="engine" data-go="whistle" aria-label="小熊列车员，鸣笛">
+              <div class="cloud"><b></b><b></b><b></b></div>
+              <picture
+                ><source media="(max-width:600px)" srcset="./assets/engine-s.webp" />
+                <img src="./assets/engine.webp" fetchpriority="high" width="590" height="460" alt=""
+              /></picture>
+            </button>
+            <div class="car" id="car0">
+              <button data-go="wagon" data-id="0"></button
+              ><svg aria-hidden="true" class="wheels"><use href="#bogie" /></svg>
+            </div>
+            <div class="car" id="car1">
+              <button data-go="wagon" data-id="1"></button
+              ><svg aria-hidden="true" class="wheels"><use href="#bogie" /></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="track" aria-hidden="true"></div>
+      <section class="quiz" aria-label="词语练习">
+        <div id="sentenceBox">
+          <button id="listen" data-go="listen" aria-label="听词语">
+            <svg class="ic" aria-hidden="true"><use href="#i-sound" /></svg>
+          </button>
+          <p id="sentence"></p>
+        </div>
+        <div id="guide" role="status"></div>
+        <div id="choices"></div>
+        <nav>
+          <button data-go="hint" id="hint">
+            <svg class="ic" aria-hidden="true"><use href="#i-bulb" /></svg>提示</button
+          ><button data-go="errors" id="errorBtn">
+            <svg class="ic" aria-hidden="true"><use href="#i-notebook" /></svg>错题本<span
+              id="nError"
+              hidden
+            ></span></button
+          ><button data-go="words">
+            <svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>词语册
+          </button>
+        </nav>
+      </section>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <div id="overlay" hidden>
+      <div role="dialog" aria-modal="true" aria-labelledby="head" tabindex="-1" id="dialog">
+        <div class="bar">
+          <h2 id="head"></h2>
+          <button class="round" data-go="close" aria-label="关闭">
+            <svg class="ic" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <section id="content"></section>
+      </div>
+    </div>
+    <div role="status" id="toast"></div>
+    <div id="spark" aria-hidden="true"></div>
+    <noscript>请启用 JavaScript 开始游戏。</noscript>
+  </body>
+</html>

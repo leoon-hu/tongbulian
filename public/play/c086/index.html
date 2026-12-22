@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c086" data-subject="chinese" data-paper data-masthead>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="小学考试作文实战，按类型学习写作技巧，读范文赏析，练习审题、列提纲、写正文和交卷自查。"
+    />
+    <title>小学考试作文实战</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css?v=d5dcabc19" />
+    <script defer src="game.js?v=fb583cb45"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="top">
+        <div class="wrap topbar">
+          <button class="brand" data-a="home" aria-label="同步练 首页">
+            <svg viewBox="0 0 64 60" aria-hidden="true"><g stroke="#563222" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24Q5 2 10 3q4-1 15 10 7-2 14 0Q50 2 54 3q5-1 1 21l6 8-4 1 4 5Q50 54 32 55 13 54 3 38l4-5-4-1z" fill="#ff922b" stroke-width="3.4"/><path fill="#733b26" stroke="none" d="m12 9 8 7-7 4zm40 0-8 7 7 4z"/><path fill="#fff9e5" stroke="none" d="M6 38q12-7 26-1 14-6 26 1-10 15-26 15Q16 53 6 38"/><path fill="#553122" d="M29 33q3-1 6 0 0 3-3 3t-3-3M26 40q6 2 12 0-1 8-6 8t-6-8"/><path fill="#f07564" stroke="none" d="M28.5 45q3.5-3 7 0-3.5 5-7 0"/><path stroke-width="4.5" d="M20 27v3m24-3v3"/><path stroke="#ff9675" stroke-width="3" d="M15 37h4m26 0h4"/></g></svg
+            >同步练
+          </button>
+          <nav aria-label="主导航">
+            <button data-a="home" data-icon="book">作文攻略</button
+            ><button data-a="practice" data-icon="pen">作文实战</button
+            ><button data-a="mine" data-icon="folder">我的作文</button>
+          </nav>
+          <div class="tools">
+            <button data-a="faves" data-icon="star">我的收藏</button><i></i
+            ><button data-a="sound" id="sound" aria-label="关闭音效"></button>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <section id="hero">
+          <picture
+            ><source media="(max-width:680px)" srcset="img/sky620.webp" />
+            <img alt="小朋友在书桌前想象和写作" draggable="false" src="img/sky1220.webp" fetchpriority="high"
+          /></picture>
+          <div class="intro">
+            <h1>
+              小学考试作文<span
+                >实战<svg aria-hidden="true" viewBox="0 0 112 14" preserveAspectRatio="none">
+                  <path
+                    d="M3 11Q54 -2 109 7"
+                    stroke="#ffbe27"
+                    stroke-width="6"
+                    fill="none"
+                    stroke-linecap="round"
+                  /></svg
+              ></span>
+            </h1>
+            <form id="search" role="search">
+              <label for="query" data-icon="search"></label
+              ><input
+                id="query"
+                type="search"
+                autocomplete="off"
+                placeholder="搜索作文类型、写作技巧、范文…"
+                aria-label="搜索作文类型、写作技巧、范文"
+                maxlength="50"
+              /><button id="clear" type="button" data-icon="x" aria-label="清除搜索" hidden></button
+              ><button type="submit" class="primary">搜索</button>
+            </form>
+          </div>
+        </section>
+        <div id="frame">
+          <aside id="sidebar"></aside>
+          <section id="view" aria-label="学习内容"></section>
+        </div>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="pop" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+        <div class="bar">
+          <h2 id="dlgTitle"></h2>
+          <button data-a="dismiss" aria-label="关闭" data-icon="x"></button>
+        </div>
+        <div id="inside"></div>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <section id="print"></section>
+    <noscript>请在开启 JavaScript 的浏览器里打开这个网页。</noscript>
+  </body>
+</html>

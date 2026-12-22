@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m026" data-subject="math" data-masthead>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#e6f6ff" />
+    <title>负数大作战 · 小学数学</title>
+    <meta
+      name="description"
+      content="和小企鹅在冰上数轴学负数。闯八关，练习正负数、温度、楼层和海拔。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/main.css?v=b1935a6b42" />
+    <script defer src="./assets/main.js?v=055fd9dbe4"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+    <style>
+      @media (max-width: 534px), (max-width: 680px) and (min-height: 540px) {
+        :root {
+          --height: 57px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="world" aria-hidden="true"></div>
+    <header>
+      <div class="bar">
+        <h1 aria-label="负数大作战">
+          <svg class="mark" width="56" height="52" viewBox="0 0 62 56" aria-hidden="true">
+            <defs>
+              <linearGradient id="snow" x2="0" y2="1">
+                <stop stop-color="#54daff" />
+                <stop offset="1" stop-color="#1261e4" />
+              </linearGradient>
+            </defs>
+            <path d="M34 23V4" fill="none" stroke="#074e9f" stroke-width="3" stroke-linecap="round" />
+            <path d="M35 4q8-3 18 4l-7 3 5 5q-7-4-16-2" fill="#ff812b" />
+            <path d="M34 14 59 48H8Z" fill="#166cd9" />
+            <path d="m34 14 10 14-6-1-4 5-4-5-6 2" fill="white" />
+            <path
+              d="m20 21 18 27H2Z"
+              fill="url(#snow)"
+              stroke="#187de4"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="m20 23 8 12-7-3-4 4-4-2Z" fill="white" />
+            <path d="m39 21 20 27H34L47 33Z" fill="#0044af" opacity=".5" />
+            <path d="M7 49h48" stroke="#003f96" stroke-linecap="round" stroke-width="4" />
+            <path d="M10 6q0 6 6 7-6 0-6 7-1-6-7-7 6-1 7-7" fill="#40b8fb" /></svg
+          ><span>负数<em>大作战</em></span>
+        </h1>
+        <nav id="modes" style="display: none"></nav>
+        <div id="tools"></div>
+      </div>
+    </header>
+    <main>
+      <section class="hud wrap" aria-label="挑战进度">
+        <div id="level"></div>
+        <div id="progress"></div>
+        <div id="points"></div>
+      </section>
+      <section id="stage" aria-label="答题区">
+        <div id="task"></div>
+        <div id="field"></div>
+      </section>
+      <section id="controller" aria-label="操作区"></section>
+      <div id="status" role="status" class="sr"></div>
+    </main>
+    <div id="notice" hidden role="status"></div>
+    <div id="layer" hidden></div>
+    <noscript>请使用支持 JavaScript 的浏览器打开负数大作战。</noscript>
+  </body>
+</html>

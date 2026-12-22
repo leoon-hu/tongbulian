@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m009" data-subject="math" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#212e90" />
+    <title>乘除大变身 · 小狐狸的星星魔法</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/page.css?v=f8d2e5f1e0b4" />
+    <script defer src="./assets/game.js?v=ff0937e37a14"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="sky"
+      ><source media="(orientation:portrait)" srcset="./art/night.webp" />
+      <img src="./art/sky.webp" fetchpriority="high" alt=""
+    /></picture>
+    <div id="app">
+      <header>
+        <div class="tools">
+          <button class="orb" id="map" data-go="map" aria-label="选关"></button
+          ><button id="score" data-go="score" aria-label="我的星星"></button>
+        </div>
+        <h1><i></i><img src="./art/title.webp" alt="乘除大变身" fetchpriority="high" /><i></i></h1>
+        <div class="tools end">
+          <button class="orb" data-go="help" aria-label="玩法说明" id="help">?</button
+          ><button class="orb" data-go="sound" id="sound" aria-label="声音"></button>
+        </div>
+      </header>
+      <nav id="modes" aria-label="玩法"></nav>
+      <main>
+        <section id="stage" aria-label="星星分组">
+          <div id="coach">
+            <button id="fox" data-go="fox" aria-label="听小狐狸讲解">
+              <img src="./art/fox.webp" alt="小狐狸魔法师" /></button
+            ><button id="speech" data-go="fox"><span id="question"></span><span id="foxVoice"></span></button>
+          </div>
+          <div id="field"></div>
+          <div class="boardfoot">
+            <div id="caption" aria-live="polite"></div>
+            <button data-go="flip" id="flip"></button>
+          </div>
+        </section>
+        <section id="game" aria-label="算式练习">
+          <div class="strip">
+            <button id="level" data-go="map" aria-label="关卡进度"></button
+            ><button id="read" data-go="read" aria-label="读算式"></button>
+          </div>
+          <div id="spell">
+            <div id="given"></div>
+            <button id="show" data-go="show"></button>
+            <div id="target"></div>
+          </div>
+          <div id="message" aria-live="polite"></div>
+          <div id="choices"></div>
+          <div id="act">
+            <button id="hint" data-go="hint"></button><button id="rhyme" data-go="rhyme"></button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="veil" hidden>
+      <div id="card" role="dialog" aria-modal="true" aria-labelledby="headline" tabindex="-1"></div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <div id="particles" aria-hidden="true"></div>
+    <noscript>请用支持 JavaScript 的浏览器打开乘除大变身。</noscript>
+  </body>
+</html>

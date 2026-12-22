@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c040" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>诗词配方师 · 小学语文</title>
+    <meta name="theme-color" content="#fae3a6" />
+    <meta name="author" content="play" />
+    <link rel="icon" href="data:," />
+    <link
+      rel="preload"
+      as="image"
+      href="./art/garden.webp"
+      media="(max-width:740px), (max-width:960px) and (orientation:portrait)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./art/room.webp"
+      media="(min-width:961px), (min-width:741px) and (orientation:landscape)"
+    />
+    <link rel="stylesheet" href="./assets/style.css?v=347888198d" />
+    <script defer src="./assets/game.js?v=39c5b58b2b"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main id="game">
+      <header>
+        <h1><img src="./art/title.webp" alt="诗词配方师" draggable="false" /></h1>
+        <nav aria-label="游戏菜单">
+          <button class="points" data-do="stats" aria-label="我的星星">
+            <i data-i="star"></i><b id="stars">0</b></button
+          ><button class="small" data-do="levels" aria-label="选择关卡"><i data-i="grid"></i>选关</button
+          ><button class="small" data-do="library" aria-label="我的诗集"><i data-i="book"></i>诗集</button
+          ><button class="small round" data-do="sound" id="sound" aria-label="音效"></button>
+        </nav>
+      </header>
+      <section class="stage">
+        <article class="scroll" aria-label="本关诗词">
+          <div class="paper">
+            <div class="ribbon" id="level"></div>
+            <div class="meta">
+              <h2 id="title"></h2>
+              <span id="by"></span
+              ><button data-do="voice" id="listen" aria-label="听古诗" title="听古诗"></button>
+            </div>
+            <div id="verse" aria-label="请补全诗句"></div>
+            <div class="rule">
+              <button data-do="help" aria-label="玩法说明"><i data-i="help"></i></button
+              ><span id="instruction" role="status"></span>
+            </div>
+          </div>
+          <span class="rod upper"></span><span class="rod lower"></span>
+        </article>
+        <div class="kitchen" id="pot">
+          <div class="ground"></div>
+          <picture
+            ><source
+              media="(max-width:740px), (max-width:960px) and (orientation:portrait)"
+              srcset="./art/kitty.webp" />
+            <img
+              src="./art/miso.webp"
+              alt="小橘猫拿着木勺，等你把诗词食材放进锅里"
+              fetchpriority="high"
+              draggable="false" /></picture
+          ><span class="glow"></span>
+          <div id="puffs" aria-hidden="true"></div>
+          <div class="hot"></div>
+        </div>
+      </section>
+      <section id="work" aria-label="配方操作台">
+        <div class="tray" id="tray" aria-label="诗词食材"></div>
+        <div class="actions">
+          <button class="side" data-do="hint"><i data-i="bulb"></i>提示</button
+          ><button class="cook" data-do="cook"><i data-i="pot"></i>开锅验诗</button
+          ><button class="side" data-do="clear"><i data-i="retry"></i>重配</button>
+        </div>
+      </section>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div id="toast" role="status"></div>
+    <div id="confetti" aria-hidden="true"></div>
+    <audio id="fx" preload="none" playsinline></audio><audio id="voice" preload="none" playsinline></audio
+    ><noscript>请开启 JavaScript 后开始配诗。</noscript>
+  </body>
+</html>

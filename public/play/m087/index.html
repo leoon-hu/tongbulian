@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m087" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#38cffa" />
+    <meta
+      name="description"
+      content="小学数学游乐园。玩摩天轮、坐小火车、拨时钟、学购物，闯关收集星星和奖章。"
+    />
+    <title>数学游乐园</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="park.css?v=3ae4da8f7" />
+    <script defer src="park.js?v=97c0567af"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true" width="0" height="0">
+      <defs>
+        <linearGradient id="gold" x2=".25" y2="1">
+          <stop stop-color="#fff69a" />
+          <stop offset=".5" stop-color="#ffdd26" />
+          <stop offset="1" stop-color="#ff990a" />
+        </linearGradient>
+        <linearGradient id="ice" x2=".7" y2="1">
+          <stop stop-color="white" />
+          <stop offset=".6" stop-color="#ebfbff" />
+          <stop offset="1" stop-color="#a6bfff" />
+        </linearGradient>
+        <linearGradient id="aqua" x2=".7" y2="1">
+          <stop stop-color="#a9ffff" />
+          <stop offset="1" stop-color="#0b97f5" />
+        </linearGradient>
+        <linearGradient id="pink" x2="0" y2="1">
+          <stop stop-color="#ffac91" />
+          <stop offset=".6" stop-color="#ff6654" />
+          <stop offset="1" stop-color="#d6355d" />
+        </linearGradient>
+        <linearGradient id="vio" x2="0.25" y2="1">
+          <stop stop-color="#fdbeff" />
+          <stop offset=".46" stop-color="#c479fb" />
+          <stop offset="1" stop-color="#633dd4" />
+        </linearGradient>
+        <symbol id="star" viewBox="0 0 40 40">
+          <path
+            fill="#ec8315"
+            stroke="#ad5209"
+            stroke-width="1.5"
+            d="M17 5Q20 0 23 5L27 12 36 14Q40 15 37 20L31 26 32 35Q32 39 27 37L20 33 12 37Q7 39 8 34L9 26 3 20Q0 15 4 14L13 12Z"
+          />
+          <path
+            fill="url(#gold)"
+            stroke="#ffbe29"
+            stroke-width="1.6"
+            d="M17 4Q20-1 23 4L27 12 36 13Q40 14 37 18L30 24 32 33Q32 37 27 35L20 31 12 35Q7 37 8 33L10 24 3 18Q0 14 4 13L13 12Z"
+          />
+          <path stroke="#fffddd" stroke-width="3" stroke-linecap="round" d="M17 12 20 6M7 16 12 15" />
+        </symbol>
+        <symbol id="book" viewBox="0 0 40 40">
+          <g transform="rotate(9 20 20)">
+            <rect x="7" y="4" width="27" height="34" rx="5" fill="#a63565" />
+            <rect x="7" y="4" width="27" height="32" rx="5" fill="#fff6e9" />
+            <rect
+              x="7"
+              y="2"
+              width="27"
+              height="31"
+              rx="5"
+              fill="url(#pink)"
+              stroke="#ffcab0"
+              stroke-width="1.6"
+            />
+            <path d="M18 13 26 21M18 21 26 13" stroke="#fff9e8" stroke-width="3.4" stroke-linecap="round" />
+            <path stroke="#dceaff" stroke-width="4" stroke-linecap="round" d="M4 9H11M4 18H11M4 27H11" />
+          </g>
+        </symbol>
+        <symbol id="bulb" viewBox="0 0 36 36">
+          <path
+            fill="url(#gold)"
+            stroke="#f3990b"
+            stroke-width="2"
+            d="M13 26C13 21 7 21 7 13A11 11 0 0 1 29 13C29 21 23 21 23 26Z"
+          />
+          <path d="M12 12Q13 7 17 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path fill="none" stroke="#d88408" stroke-width="2" d="M14 14 18 18 22 14M18 18V26" />
+          <path fill="#7e93e0" stroke="#4c5793" stroke-width="2" d="M12 25H24V30Q18 37 12 30Z" />
+          <path stroke="#c7d7ff" stroke-width="1.7" d="M13 28H23" />
+        </symbol>
+        <symbol id="speaker" viewBox="0 0 32 32">
+          <path fill="currentColor" d="M2 12Q2 10 5 10H9L15 5Q18 3 18 7V25Q18 29 15 27L9 22H5Q2 22 2 20Z" />
+          <path
+            d="M22 11Q26 16 22 21M26 6Q34 16 26 26"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2.7"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="silent" viewBox="0 0 32 32">
+          <path fill="currentColor" d="M2 12Q2 10 5 10H9L15 5Q18 3 18 7V25Q18 29 15 27L9 22H5Q2 22 2 20Z" />
+          <path d="M22 12 30 20M22 20 30 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24">
+          <path
+            d="M5 9 12 16 19 9"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3.5"
+          />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+          <path
+            d="M5 5 19 19M5 19 19 5"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="3"
+          />
+        </symbol>
+        <symbol id="minus" viewBox="0 0 24 24">
+          <path d="M5 12H19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24">
+          <path d="M5 12H19M12 5V19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+        </symbol>
+        <symbol id="cap" viewBox="0 0 42 38">
+          <path d="M39 16V28" fill="none" stroke="#b26815" stroke-width="2.5" />
+          <path d="M36 34 37 26H41L42 34Z" fill="url(#gold)" />
+          <path fill="#2675df" stroke="#175aa0" stroke-width="1.8" d="M8 15V27Q20 37 33 27V15Z" />
+          <path
+            fill="url(#aqua)"
+            stroke="#14529b"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            d="M1 13 20 3 41 13 20 23Z"
+          />
+          <path d="M5 13 20 6 31 11" fill="none" stroke="#bcf8ff" stroke-width="2.3" stroke-linecap="round" />
+          <ellipse cx="20" cy="13" rx="4" ry="2.3" fill="#fff474" />
+        </symbol>
+        <symbol id="calendar" viewBox="0 0 40 40">
+          <g transform="rotate(-7 20 20)">
+            <rect
+              x="3"
+              y="5"
+              width="34"
+              height="32"
+              rx="7"
+              fill="#4276c1"
+              stroke="#185698"
+              stroke-width="1.7"
+            />
+            <rect x="4" y="6" width="32" height="28" rx="6" fill="url(#ice)" />
+            <path
+              d="M3 16V11Q3 5 10 5H30Q37 5 37 11V16Z"
+              fill="url(#pink)"
+              stroke="#c34f39"
+              stroke-width="1.4"
+            />
+            <path d="M12 3V10M28 3V10" stroke="#345783" stroke-width="4.4" stroke-linecap="round" />
+            <path
+              fill="none"
+              stroke="#0db69a"
+              stroke-width="4.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13 24 18 29 27 20"
+            />
+          </g>
+        </symbol>
+        <symbol id="cup" viewBox="0 0 40 40">
+          <path fill="none" stroke="#d9840a" stroke-width="4.8" d="M10 8H2Q2 19 14 19M29 8H38Q38 19 26 19" />
+          <path
+            fill="url(#gold)"
+            stroke="#d87c13"
+            stroke-width="1.6"
+            d="M8 4H32Q32 19 23 24V29L30 33H10L17 29V24Q8 19 8 4Z"
+          />
+          <rect x="6" y="2" width="28" height="5" rx="2" fill="#fff57c" stroke="#ea990e" stroke-width="1.6" />
+          <path d="M20 8 22 12 27 13 23 16 24 21 20 18 16 21 17 16 13 13 18 12Z" fill="#ec7a0d" />
+          <rect
+            x="9"
+            y="32"
+            rx="2"
+            width="22"
+            height="6"
+            fill="#854c32"
+            stroke="#71361e"
+            stroke-width="1.5"
+          />
+          <rect x="14" y="33" rx="1" width="12" height="4" fill="#ffe75e" />
+        </symbol>
+        <symbol id="back" viewBox="0 0 28 28">
+          <path
+            d="M12 5 3 14 12 23M5 14H25"
+            stroke="currentColor"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="park">
+      <picture class="scenery"
+        ><source media="(orientation: portrait)" srcset="img/mobile680.webp" />
+        <source media="(max-width: 820px)" srcset="img/lawn780.webp" />
+        <img alt="" src="img/lawn1536.webp" fetchpriority="high"
+      /></picture>
+      <header>
+        <button class="cream" id="grade" data-do="grades">
+          <svg class="icon" aria-hidden="true"><use href="#cap" /></svg><span>一二年级</span
+          ><svg class="icon" aria-hidden="true"><use href="#down" /></svg></button
+        ><button class="cream" id="home" data-do="home" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#back" /></svg>回乐园
+        </button>
+        <div class="headright">
+          <button class="cream" id="points" data-do="medals">
+            <svg class="icon" aria-hidden="true"><use href="#star" /></svg><span id="total">0</span></button
+          ><button class="cream circle" id="sound" data-do="sound" aria-label="关闭声音">
+            <svg class="icon" aria-hidden="true"><use href="#speaker" /></svg></button
+          ><button class="cream circle" data-do="help" aria-label="怎么玩"><b>?</b></button>
+        </div>
+      </header>
+      <section id="map" aria-label="游乐园地图">
+        <h1>
+          <picture
+            ><source media="(max-width: 820px)" srcset="img/logo520.webp" />
+            <img alt="数学游乐园" src="img/logo884.webp" fetchpriority="high"
+          /></picture>
+        </h1>
+        <div class="places">
+          <button class="ride" data-go="0">
+            <span class="attraction p0"></span><strong>口算摩天轮</strong></button
+          ><button class="ride" data-go="1">
+            <span class="attraction p1"></span><strong>图形城堡</strong></button
+          ><button class="ride" data-go="2">
+            <span class="attraction p2"></span><strong>规律小火车</strong></button
+          ><button class="ride" data-go="3">
+            <span class="attraction p3"></span><strong>时钟木马</strong></button
+          ><button class="ride" data-go="4">
+            <span class="attraction p4"></span><strong>购物小铺</strong></button
+          ><button class="ride" data-go="5">
+            <span class="attraction p5"></span><strong>比大小飞船</strong>
+          </button>
+        </div>
+        <nav>
+          <button class="cream" data-do="daily">
+            <svg class="icon" aria-hidden="true"><use href="#calendar" /></svg>每日挑战<i
+              id="dailyMark"
+              hidden
+              >✓</i
+            ></button
+          ><button class="cream" data-do="book">
+            <svg class="icon" aria-hidden="true"><use href="#book" /></svg>错题本<i
+              id="wrongMark"
+              hidden
+            ></i></button
+          ><button class="cream" data-do="medals">
+            <svg class="icon" aria-hidden="true"><use href="#cup" /></svg>奖章馆
+          </button>
+        </nav>
+      </section>
+      <section id="game" hidden>
+        <h2 id="gameName"></h2>
+        <div class="card">
+          <div class="bar">
+            <strong id="index"></strong>
+            <div id="route"></div>
+            <button id="speak" class="chip" data-do="speak">
+              <svg class="icon" aria-hidden="true"><use href="#speaker" /></svg><span>读题</span></button
+            ><button id="hint" class="chip" data-do="hint">
+              <svg class="icon" aria-hidden="true"><use href="#bulb" /></svg>提示
+            </button>
+          </div>
+          <div id="stage"></div>
+          <div id="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+    <div id="shade" hidden>
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="caption" tabindex="-1">
+        <button id="close" data-do="close" aria-label="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+        </button>
+        <h2 id="caption"></h2>
+        <div id="content"></div>
+      </section>
+    </div>
+    <div id="confetti" aria-hidden="true"></div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

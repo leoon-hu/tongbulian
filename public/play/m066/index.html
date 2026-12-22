@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m066">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fcf6e7" />
+    <title>数理诗社 · 在诗里遇见数学</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./assets/type.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="./assets/poem.css?v=e1b8c51f90" />
+    <script src="./assets/poem.js?v=e1b8c51f90" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="scenery" aria-hidden="true"></div>
+    <div id="stage">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 64 56" aria-hidden="true">
+            <circle fill="#d89534" cx="34" cy="14" r="9" />
+            <path fill="#4c9683" d="M5 11c13 4 25 11 26 32C21 31 14 33 5 29Z" />
+            <path fill="#186255" d="M60 9C49 13 31 18 32 44c7-10 18-14 27-15Z" />
+            <path d="M1 33q20 2 30 14Q48 33 63 33v8Q46 40 31 51 16 41 1 41Z" fill="#1a5148" />
+            <path stroke="#fff9df" stroke-width="1.6" fill="none" d="M12 21q14 8 19 22m20-23q-11 7-18 21" />
+          </svg>
+          <h1>数理诗社</h1>
+        </div>
+        <nav aria-label="工具">
+          <button
+            data-act="size"
+            id="size"
+            class="round"
+            title="切换大字"
+            aria-label="切换大字"
+            aria-pressed="false"
+          >
+            <span>字</span><sup>+</sup></button
+          ><button data-act="sound" id="sound" class="round" aria-label="声音"></button><i class="sep"></i
+          ><button data-act="mine" class="mine" aria-label="我的诗集" title="我的诗集">
+            <i data-icon="books"></i><span>我的诗集</span></button
+          ><button class="write solid" data-act="write"><i data-icon="pen"></i><span>写一首诗</span></button>
+        </nav>
+      </header>
+      <main>
+        <article class="book" id="book">
+          <div class="paper" id="pages">
+            <div id="pageL" class="half left"></div>
+            <div id="pageR" class="half right"></div>
+            <div class="paint"><img id="painting" fetchpriority="high" draggable="false" alt="" /></div>
+            <section class="words" aria-label="诗歌">
+              <div id="category"></div>
+              <h2 id="title"></h2>
+              <div id="stanza"></div>
+              <div class="reading"><button id="play" class="play" data-act="read"></button></div>
+            </section>
+            <section class="fact" aria-label="数学知识">
+              <div class="factRow">
+                <div id="bulb"><i data-icon="bulb"></i></div>
+                <h3>诗里的数学</h3>
+                <button id="talk" class="round" data-act="talk" aria-label="听数学讲解"></button
+                ><button data-act="quiz" class="test" id="test"></button>
+              </div>
+              <p id="math"></p>
+            </section>
+            <i class="gutter"></i>
+          </div>
+          <button id="ribbon" data-act="star" aria-label="收藏这首诗"><i data-icon="heart"></i></button>
+        </article>
+        <div class="foot" aria-label="翻页">
+          <button data-act="menu" class="edge"><i data-icon="list"></i><span>目录</span></button>
+          <div class="flip">
+            <button data-act="prev" class="prev"><i data-icon="prev"></i><span>上一首</span></button
+            ><button class="count" aria-label="查看全书目录" data-act="menu">
+              <span id="num">01</span><i>/</i><span>20</span></button
+            ><button data-act="next" class="solid next"><span>下一首</span><i data-icon="next"></i></button>
+          </div>
+          <button data-act="random" class="edge"><i data-icon="random"></i><span>随机</span></button>
+        </div>
+      </main>
+    </div>
+    <dialog id="box" aria-labelledby="heading"></dialog>
+    <div id="tip" role="status" aria-live="polite"></div>
+    <div class="sr" aria-live="polite" id="status"></div>
+    <noscript>请在浏览器中打开 JavaScript。</noscript>
+  </body>
+</html>

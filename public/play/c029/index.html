@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c029" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#b8ebde" />
+    <meta name="author" content="play" />
+    <title>量词购物袋</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./art/mini.webp" media="(max-width:760px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./art/market.webp" media="(min-width:761px)" fetchpriority="high" />
+    <link rel="stylesheet" href="./assets/style.css?v=c3f7858803" />
+    <script src="./assets/reader.js?v=531269fe0d" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="decor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 72 70" width="65" height="65" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x2="0.2" y2="1">
+                <stop stop-color="#ffdc57" />
+                <stop offset="1" stop-color="#ffa431" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-9 34 38)" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M22 27V17C22 0 46 0 46 17V28" fill="none" stroke="white" stroke-width="11" />
+              <path d="M13 19H56L64 58L55 64H6Z" fill="#fc9751" stroke="white" stroke-width="8" />
+              <path d="M12 20H57L64 57L55 63H6Z" fill="#f28a2f" stroke="#194d46" stroke-width="3.5" />
+              <path d="M12 20H51L55 63H6Z" fill="url(#g)" stroke="#194d46" stroke-width="3.5" />
+              <path d="M15 27L12 51" stroke="#ffffbe" stroke-width="4" />
+              <path d="M21 25V17C21 0 43 0 43 17V25" fill="none" stroke="#194d46" stroke-width="5" />
+              <path d="M20 41v2M41 41v2M27 45q4 6 8 0" fill="none" stroke="#624520" stroke-width="3.8" />
+              <path d="M16 47h5m19 0h5" stroke="#fa7d52" stroke-width="3.6" />
+            </g>
+            <path
+              d="M59 4Q61 14 70 16Q61 17 59 27Q57 17 48 16Q57 14 59 4Z"
+              fill="#ffd745"
+              stroke="#fff"
+              stroke-width="3"
+            />
+          </svg>
+          <h1>量词<span>购物袋</span></h1>
+        </div>
+        <div class="tools">
+          <button class="round" id="audio" data-act="audio" aria-label="声音设置"></button
+          ><button class="round" data-act="help" aria-label="玩法说明">?</button>
+        </div>
+      </header>
+      <div class="bar">
+        <button id="select" data-act="menu" aria-label="选择关卡和玩法"></button>
+        <div class="progress">
+          <div class="track"><div id="fill"></div></div>
+          <b id="num"></b>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="game" aria-label="小熊收银台">
+          <div class="scene">
+            <picture
+              ><source srcset="./art/mini.webp" media="(max-width:760px)" />
+              <img
+                src="./art/market.webp"
+                width="1460"
+                height="649"
+                fetchpriority="high"
+                alt="小熊店员在收银台后挥手，右边放着购物袋"
+            /></picture>
+            <div class="platform"><i></i><span></span></div>
+            <button class="scanner" data-zone data-act="listen" aria-label="再听一次商品名称">
+              <span class="glow"></span><img id="product" alt="" /><b></b><i></i><em></em></button
+            ><button class="sack" data-zone data-act="bag" aria-label="打开购物袋">
+              <span id="badge"></span>
+            </button>
+            <div class="sparkles" id="sparks"></div>
+          </div>
+          <div id="sentence" data-zone aria-live="polite"></div>
+          <div id="message" role="status"></div>
+        </section>
+        <section class="tray" aria-label="量词卡片">
+          <div class="trayTitle">
+            <h2 id="caption"></h2>
+            <button id="pinyin" data-act="pinyin" role="switch" aria-checked="true">拼音<i></i></button>
+          </div>
+          <div id="keys"></div>
+        </section>
+        <div class="actions">
+          <button id="hint" data-act="hint"></button><button id="bag" data-act="bag"></button
+          ><button id="wrong" data-act="wrong"></button>
+        </div>
+      </div>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <dialog id="modal" aria-labelledby="title"></dialog>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio>
+    <div id="notice" role="status"></div>
+    <noscript>请开启 JavaScript 体验量词购物袋。</noscript>
+  </body>
+</html>

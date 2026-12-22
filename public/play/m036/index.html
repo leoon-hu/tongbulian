@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m036" data-subject="math" data-paper>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#eaf5ff" />
+    <title>角度模拟测量器</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/tool.css?v=8c9347025" />
+    <script defer src="./assets/tool.js?v=8c9347025"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="doodles" aria-hidden="true">
+      <svg class="flight" width="292" height="172" viewBox="0 0 292 172">
+        <g fill="none" stroke="#91b9ed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 130Q32 96 79 122T153 118C173 84 127 90 145 116S222 110 236 49" stroke-dasharray="6 8" />
+          <path fill="#d7eaff" d="M192 32L270 8L248 78L229 50L207 68L210 43Z" />
+          <path d="M210 43L270 8L229 50M207 68l12-23" />
+        </g></svg
+      ><svg class="edge" viewBox="0 0 160 190">
+        <g
+          transform="rotate(20 80 95)"
+          fill="#d3e6fb"
+          stroke="#a9c9ee"
+          stroke-linejoin="round"
+          stroke-width="3"
+        >
+          <path fill-rule="evenodd" d="M11 18V171H151ZM34 82V148H96Z" />
+          <path d="M11 51h12M11 65h6M11 79h12M11 93h6M11 107h12M11 121h6M11 135h12" />
+        </g></svg
+      ><svg class="spring" viewBox="0 0 140 160">
+        <g fill="none" stroke-width="3.2" stroke-linecap="round">
+          <path d="M10 74q18-55 36-16t37-17t38-16" stroke="#a2c0f4" />
+          <path d="M71 105v30m-15-15h30" stroke="#f8c06c" />
+        </g></svg
+      ><i></i><b></b>
+    </div>
+    <div class="wrap" id="app">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 86 75" class="logo" aria-hidden="true">
+            <g
+              transform="rotate(-10 39 39)"
+              stroke="#183d80"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 58A34 34 0 0 1 73 58L73 65H5Z" fill="#7ba7ff" />
+              <path d="M5 55A34 34 0 0 1 73 55L73 62H5Z" fill="#ffcd4e" />
+              <path d="M11 40A30 30 0 0 1 43 25" fill="none" stroke="#fff7c4" />
+              <path d="M18 53a21 21 0 0 1 42 0Z" fill="#eff9ff" />
+              <path d="M39 21v6m-17-1 3 5m-16 7 6 3m41-15-3 5m15 7-5 3M5 53h6m56 0h6" stroke-width="2.4" />
+              <path d="M38 53L63 13" stroke-width="5.6" stroke="#255ce5" />
+              <circle cx="63" cy="13" r="5" fill="#ff9052" />
+              <circle cx="38" cy="53" r="5.2" fill="#fff" />
+            </g>
+            <path d="m18 5 3 7 7 2-7 3-3 7-3-7-7-3 7-2z" fill="#ffae21" />
+            <path d="M79 28v10m-5-5h10" stroke="#609aff" stroke-width="3.6" stroke-linecap="round" />
+          </svg>
+          <h1>角度模拟<span>测量器</span></h1>
+        </div>
+        <div class="top-actions">
+          <button id="teach" data-a="teach"><i data-icon="play"></i><span>测量教学</span></button
+          ><button id="sound" class="round" data-a="sound" aria-label="声音"></button>
+        </div>
+      </header>
+      <main>
+        <div class="navigation">
+          <nav aria-label="功能">
+            <button data-a="free"><i data-icon="ruler"></i>自由测量</button
+            ><button data-a="read"><i data-icon="target"></i>读角练习</button
+            ><button data-a="draw"><i data-icon="pen"></i>画角练习</button>
+          </nav>
+          <div class="actions">
+            <button data-a="reset" id="reset"><i data-icon="reset"></i><span>重置</span></button
+            ><button data-a="expand" id="expand" aria-label="全屏" title="全屏"></button>
+          </div>
+        </div>
+        <div class="workspace">
+          <section id="desk">
+            <div class="tools">
+              <button id="ruler" data-a="ruler" aria-pressed="true">
+                量角器<span class="switch"></span>
+              </button>
+              <div class="group">
+                <button id="align" data-a="align"><i data-icon="align"></i>自动对齐</button
+                ><button id="zoom" aria-pressed="false" data-a="zoom">
+                  <i data-icon="zoom"></i>放大刻度
+                </button>
+              </div>
+            </div>
+            <div id="field">
+              <svg
+                id="board"
+                role="group"
+                viewBox="-410 -414 820 520"
+                aria-label="模拟量角器，蓝色起始边和橙色边可拖动"
+              >
+                <defs>
+                  <linearGradient id="plastic" x1="0" y1="0" x2=".26" y2="1">
+                    <stop stop-color="#7fcafa" stop-opacity=".6" />
+                    <stop offset=".32" stop-color="#bee6ff" stop-opacity=".6" />
+                    <stop offset=".68" stop-color="#cbefff" stop-opacity=".54" />
+                    <stop offset="1" stop-color="#85c8f9" stop-opacity=".55" />
+                  </linearGradient>
+                  <linearGradient id="gloss" gradientTransform="rotate(21)" x2="1" y2="0">
+                    <stop stop-color="#fff" stop-opacity="0" />
+                    <stop offset=".27" stop-color="#fff" stop-opacity=".06" />
+                    <stop offset=".28" stop-color="#fff" stop-opacity=".45" />
+                    <stop offset=".4" stop-color="#fff" stop-opacity=".27" />
+                    <stop offset=".41" stop-color="#fff" stop-opacity="0" />
+                    <stop offset=".75" stop-color="#fff" stop-opacity=".1" />
+                    <stop offset=".76" stop-color="#fff" stop-opacity=".4" />
+                    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="wedge" x2=".8" y2=".25">
+                    <stop stop-color="#ffe9ae" stop-opacity=".53" />
+                    <stop offset="1" stop-color="#ffbe44" stop-opacity=".52" />
+                  </linearGradient>
+                  <path
+                    id="plasticShape"
+                    fill-rule="evenodd"
+                    d="M-334 0A334 334 0 0 1 334 0V41Q334 52 323 52H-323Q-334 52-334 41ZM-197 -35A200.1 200.1 0 0 1 197 -35Q198 -29 192 -29H-192Q-198 -29-197 -35Z"
+                  />
+                </defs>
+                <circle r="21" id="spot" fill="#ffc84c" opacity=".4" />
+                <g id="rface">
+                  <use href="#plasticShape" transform="translate(0 5)" fill="#6499c1" opacity=".16" />
+                  <use href="#plasticShape" stroke="#5f9dcd" stroke-width="2.4" fill="url(#plastic)" />
+                  <use href="#plasticShape" fill="url(#gloss)" />
+                  <path
+                    d="M-328 0A328 328 0 0 1 328 0V40Q328 45 322 45H-322Q-328 45-328 40ZM-203 -35A206 206 0 0 1 203 -35Q204 -23 192 -23H-192Q-204 -23-203 -35Z"
+                    stroke="#ffffff"
+                    opacity=".94"
+                    fill="none"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M-309 0H309M-47 0v-8m94 8v-8M-307 26H-67m134 0h240"
+                    stroke="#558ebe"
+                    stroke-width="1.8"
+                    fill="none"
+                  />
+                  <g id="smallTicks"></g>
+                  <g id="ticks"></g>
+                </g>
+                <g id="sector"></g>
+                <g id="rays"></g>
+                <g id="rdigits"></g>
+                <g id="cues"></g>
+                <g id="handles"></g>
+              </svg>
+              <div id="magnifier" hidden></div>
+              <div id="message" role="status"></div>
+            </div>
+            <div class="hints" id="hint"></div>
+          </section>
+          <aside id="side" aria-label="操作"></aside>
+        </div>
+      </main>
+    </div>
+    <noscript>请启用浏览器的 JavaScript 功能。</noscript>
+  </body>
+</html>

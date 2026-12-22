@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c049" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>红楼梦游园记 · 小学生名著闯关</title>
+    <meta name="description" content="走进大观园，认一认红楼人物，听一段故事，挑战六关六十题。" />
+    <meta name="theme-color" content="#f8ebce" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css?v=dce19822" />
+    <script defer src="game.js?v=c116cbd2"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="world">
+      <picture class="garden"
+        ><source media="(max-aspect-ratio:21/25)" srcset="img/tall.webp" />
+        <img alt="" src="img/wide.webp" fetchpriority="high"
+      /></picture>
+      <div class="haze"></div>
+      <div id="petals" aria-hidden="true"></div>
+      <main id="home">
+        <header>
+          <h1><span>红楼梦</span><small>游园记</small></h1>
+          <div class="tools">
+            <button id="score" data-do="score" aria-label="我的集花册"></button
+            ><button data-do="sound" class="circle sound" aria-label="关闭音效"></button
+            ><button data-do="help" class="circle" aria-label="游戏说明" data-ic="help"></button>
+          </div>
+        </header>
+        <nav aria-label="游园工具">
+          <button data-do="people" data-ic="book">人物册</button
+          ><button data-do="stories" data-ic="headset">听故事</button
+          ><button data-do="miss" data-ic="mistake">错题本<span id="badge" hidden></span></button>
+        </nav>
+        <div id="places" aria-label="选一处地点闯关"></div>
+        <section id="scroll" aria-label="选中的关卡">
+          <i class="rod"></i>
+          <div id="intro" aria-live="polite"></div>
+          <button class="go" id="start" data-do="start">开始闯关</button><i class="rod"></i>
+        </section>
+        <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+      </main>
+    </div>
+    <div id="layer" hidden>
+      <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="caption">
+        <header class="bar">
+          <button class="circle return" data-do="back" aria-label="返回" data-ic="left"></button>
+          <h2 id="caption"></h2>
+          <button class="circle sound" data-do="sound" aria-label="关闭音效"></button
+          ><button class="circle" data-do="close" data-ic="close" aria-label="返回园景"></button>
+        </header>
+        <div id="screen"></div>
+      </section>
+    </div>
+    <div id="toast" hidden role="status"></div>
+    <noscript>请在允许 JavaScript 的浏览器中打开游戏。</noscript>
+  </body>
+</html>

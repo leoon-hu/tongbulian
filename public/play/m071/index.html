@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m071" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#131044" />
+    <title>数学方块大作战 · 太空口算闯关</title>
+    <meta
+      name="description"
+      content="算对口算题，解锁太空方块，旋转、移位、消行！六种小学口算范围，支持触屏和键盘。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%237557ed' rx='16'/%3E%3Cpath d='M32 14v36M14 32h36' stroke='gold' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./assets/e4f1b0fb35c2.css" />
+    <script defer src="./assets/92433076f7b4.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="sprites">
+      <defs>
+        <linearGradient id="sun" x2="0" y2="1">
+          <stop stop-color="#fff891" />
+          <stop offset=".44" stop-color="#ffdd35" />
+          <stop offset="1" stop-color="#ff9509" />
+        </linearGradient>
+        <linearGradient id="aqua" x2="0" y2="1">
+          <stop stop-color="#abfffa" />
+          <stop offset=".5" stop-color="#39f5df" />
+          <stop offset="1" stop-color="#05bea6" />
+        </linearGradient>
+      </defs>
+      <symbol id="i-star" viewBox="0 0 32 32">
+        <path
+          d="M15 3Q16 1 18 4L21 10 28 11Q32 12 29 15L24 20 25 27Q25 31 22 29L16 26 9 29Q6 30 7 26L8 20 3 15Q0 12 4 11L11 10Z"
+          transform="translate(0 1)"
+          fill="#e87819"
+          stroke="#c57134"
+          stroke-width="2"
+        />
+        <path
+          d="M14 4Q16 0 18 4L21 10 28 11Q32 12 29 15L24 20 25 27Q25 30 22 28L16 25 9 28Q6 30 7 26L8 20 3 15Q0 12 4 11L11 10Z"
+          fill="url(#sun)"
+          stroke="#ffef95"
+          stroke-width="1.2"
+        />
+        <path d="M6 14L12 13 15 7" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.4" />
+      </symbol>
+      <symbol id="i-cup" viewBox="0 0 32 32">
+        <path d="M11 7H3Q2 17 13 18M21 7H29Q30 17 19 18" stroke="#ffb642" stroke-width="3" fill="none" />
+        <path d="M7 4H25C25 14 22 19 18 20V24L23 26V29H9V26L14 24V20Q7 17 7 4" fill="url(#sun)" />
+        <path d="M7 4H25M10 7L11 12" stroke="#fff9ab" stroke-width="2.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 32 32">
+        <path d="M7 5Q11 2 18 5T30 5L27 19Q23 21 16 18T5 18Z" fill="url(#aqua)" />
+        <path d="M8 4L4 28" stroke="#f9feff" stroke-width="3.3" stroke-linecap="round" />
+        <circle cx="8" cy="4" r="2.3" fill="#ffdd61" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 32 32">
+        <path
+          d="M17 2Q17 1 20 1H27L20 13H26Q29 13 26 16L11 31Q9 32 10 28L13 19H6Q3 19 5 16Z"
+          fill="url(#sun)"
+          stroke="#ffb347"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+        />
+        <path d="M18 4H23M17 5L10 14" stroke="#fff9c4" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-next" viewBox="0 0 24 24">
+        <path d="M4 6L10 12 4 18M13 6L19 12 13 18" stroke-width="3.6" />
+      </symbol>
+      <symbol id="i-audio" viewBox="0 0 24 24">
+        <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor" />
+        <path d="M16 8Q20 12 16 16M19 5Q26 12 19 19" />
+      </symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24">
+        <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor" />
+        <path d="M16 10L21 15M21 10L16 15" />
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M9 9C9 4.8 16 5 15.2 9.4C14.8 11.2 12 11.1 12 13.8M12 17V17.2" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4.6" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9L12 16 19 9" stroke-width="3" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 13L9 18 20 6" stroke-width="3.8" /></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24">
+        <path d="M20 12H4L11 5M4 12L11 19" stroke-width="3.7" />
+      </symbol>
+      <symbol id="i-right" viewBox="0 0 24 24">
+        <path d="M4 12H20L13 5M20 12L13 19" stroke-width="3.7" />
+      </symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24">
+        <path d="M21 10A9 9 0 1 0 19.5 17M21 4V10H15" stroke-width="3.1" />
+      </symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24">
+        <path d="M5 4L12 10 19 4M5 11L12 17 19 11M5 21H19" stroke-width="3.2" />
+      </symbol>
+    </svg>
+    <div class="space" aria-hidden="true">
+      <canvas id="dust"></canvas><img class="planet rings" alt="" src="./images/74abef4d1850.webp" /><img
+        class="planet moon"
+        alt=""
+        src="./images/e484485b6df8.webp"
+      /><i class="streak s1"></i><i class="streak s2"></i><i class="streak s3"></i>
+    </div>
+    <div class="shell" id="game">
+      <header>
+        <h1>
+          <i class="brand" aria-hidden="true"><b>+</b><b>−</b><b>×</b></i
+          ><span>数学方块<em>大作战</em></span>
+        </h1>
+        <nav>
+          <button class="pill" data-action="help" aria-label="玩法说明">
+            <svg class="ic"><use href="#i-help" /></svg><span>玩法</span></button
+          ><button class="pill" data-action="sound" aria-label="关闭音效">
+            <svg class="ic"><use id="sound-icon" href="#i-audio" /></svg></button
+          ><button class="pill" data-action="pause" aria-label="暂停游戏">
+            <svg class="ic"><use href="#i-pause" /></svg>
+          </button>
+        </nav>
+      </header>
+      <main>
+        <div class="stats">
+          <section class="hud points">
+            <h2>
+              <svg class="gem"><use href="#i-star" /></svg>得分
+            </h2>
+            <strong id="score">0</strong>
+            <div class="record">
+              <svg class="gem"><use href="#i-cup" /></svg><span>最高分</span><b id="best">0</b>
+            </div>
+          </section>
+          <section class="hud stage">
+            <h2>
+              <svg class="gem"><use href="#i-flag" /></svg><span>第 <b id="level">1</b> 关</span>
+            </h2>
+            <div class="track"><i id="gauge"></i></div>
+            <div class="goal">
+              <span>消行</span><b><span id="lines">0</span> / <span id="target">4</span></b>
+            </div>
+          </section>
+          <section class="hud next">
+            <h2>
+              <svg class="ic"><use href="#i-next" /></svg>下一块
+            </h2>
+            <canvas id="next" width="310" height="210" role="img" aria-label="下一块的形状"></canvas>
+          </section>
+        </div>
+        <section class="board">
+          <div class="rim">
+            <canvas
+              id="field"
+              role="img"
+              aria-label="8 列 12 行的方块棋盘，可点按旋转、左右拖动、下划速降"
+            ></canvas>
+            <div id="toast" role="status" hidden></div>
+          </div>
+        </section>
+        <section class="quiz" id="quiz">
+          <img class="cat" src="./images/33fdd30d5968.webp" alt="" draggable="false" fetchpriority="high" />
+          <div class="question">
+            <div class="caption">
+              <h2>
+                <svg class="gem"><use href="#i-bolt" /></svg><span id="phase">口算解锁</span>
+              </h2>
+              <button class="mode" data-action="mode" title="选择口算范围和下落速度">
+                <span id="mode"></span><svg class="ic"><use href="#i-down" /></svg>
+              </button>
+            </div>
+            <div id="problem" aria-live="polite"></div>
+            <div id="answers"></div>
+            <p id="feedback" aria-live="polite"></p>
+          </div>
+        </section>
+        <button class="hud booster" id="boost" data-action="boost">
+          <img alt="" src="./images/b77d775d9c4b.webp" draggable="false" /><span class="fuel"
+            ><span class="fuelname">火箭清底</span><span class="meter"><i></i><i></i><i></i></span
+            ><span id="fuelmsg">一次答对，充一格</span></span
+          >
+        </button>
+        <section class="ctrl" aria-label="方块操作">
+          <button data-action="left" aria-label="左移">
+            <svg class="ic"><use href="#i-left" /></svg>左移</button
+          ><button data-action="rotate" aria-label="旋转">
+            <svg class="ic"><use href="#i-rotate" /></svg>旋转</button
+          ><button data-action="right" aria-label="右移">
+            <svg class="ic"><use href="#i-right" /></svg>右移</button
+          ><button data-action="drop" aria-label="速降">
+            <svg class="ic"><use href="#i-drop" /></svg>速降
+          </button>
+        </section>
+      </main>
+      <div class="kb">
+        <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 答题</span><span><kbd>←</kbd><kbd>→</kbd> 移动</span
+        ><span><kbd>↑</kbd> 旋转</span><span><kbd>空格</kbd> 速降</span><span><kbd>P</kbd> 暂停</span>
+      </div>
+    </div>
+    <dialog id="modal" aria-labelledby="modtitle"><div id="modalbody"></div></dialog>
+    <noscript>请打开浏览器的 JavaScript 功能后再玩。</noscript>
+  </body>
+</html>

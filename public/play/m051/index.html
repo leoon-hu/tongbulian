@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="m051" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>逆向数学实验室 · 小学数学</title>
+    <meta name="theme-color" content="#c3ecff" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/b5b3e3e181db.css" />
+    <script defer src="./assets/08bf9b5a96f9.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="room" aria-hidden="true"
+      ><source media="(max-aspect-ratio:1/1)" srcset="./images/6ca06a84dcb4.webp" />
+      <img src="./images/4d9068f94fc2.webp" alt="" fetchpriority="high"
+    /></picture>
+    <div class="desk">
+      <header>
+        <nav aria-label="导航">
+          <div id="nav"></div>
+          <div id="settings"></div>
+        </nav>
+        <h1>
+          <img
+            src="./images/7f5baeb805a0.webp"
+            width="990"
+            height="211"
+            alt="逆向数学实验室"
+            fetchpriority="high"
+          />
+        </h1>
+      </header>
+      <main>
+        <div class="strip">
+          <button data-act="list" id="stage"></button>
+          <div id="dots"></div>
+          <div id="points"></div>
+        </div>
+        <section id="readout" aria-label="题目">
+          <div id="robot"></div>
+          <div id="question"></div>
+          <button id="speechBtn" data-act="speak" aria-label="朗读题目"></button>
+        </section>
+        <section id="machine" aria-label="正向运算过程"></section>
+        <section id="control">
+          <h2 id="prompt" aria-live="polite"></h2>
+          <div id="options"></div>
+          <div id="feedback" role="status"></div>
+        </section>
+      </main>
+      <div id="tools"></div>
+    </div>
+    <div id="shade" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="label"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="fx" preload="none" playsinline></audio><audio id="speech" preload="none" playsinline></audio
+    ><noscript>请在支持 JavaScript 的浏览器里打开实验室。</noscript>
+  </body>
+</html>

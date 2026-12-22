@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m034" data-subject="math">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#75e9ce" />
+    <title>加减进退 · 糖果小铺</title>
+    <meta
+      name="description"
+      content="10 颗糖装 1 袋，动手玩懂进位加法和退位减法。同步竖式、分步演示、自由出题、错题重练。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/shop.css?v=196b38c88f2a" />
+    <script defer src="./assets/shop.js?v=9831eece36a5"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg
+      aria-hidden="true"
+      width="0"
+      height="0"
+      style="position:absolute;overflow:hidden"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="ribbon" x1="0" x2=".35" y2="1">
+          <stop stop-color="#fff46b" />
+          <stop offset=".58" stop-color="#ffc32d" />
+          <stop offset="1" stop-color="#e68306" />
+        </linearGradient>
+        <radialGradient id="fabric" cx=".42" cy=".28" r=".76">
+          <stop stop-color="#94ffe1" />
+          <stop offset=".44" stop-color="#35dfc0" />
+          <stop offset=".8" stop-color="#18b196" />
+          <stop offset="1" stop-color="#058572" />
+        </radialGradient>
+        <symbol viewBox="0 0 76 84" id="sack">
+          <path
+            d="M30 24Q20 15 20 7Q25 2 33 6Q38 0 44 6Q55 2 57 9L48 24Q77 49 71 67Q66 82 38 81Q9 81 5 67Q-1 47 30 24Z"
+            stroke="#046d63"
+            stroke-width="2.6"
+            fill="url(#fabric)"
+          />
+          <path
+            d="M12 56Q13 45 24 36M26 10l4 7"
+            stroke="#d5fff1"
+            opacity=".86"
+            stroke-width="4.8"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <path d="M26 21q12-4 24 0v6q-12-2-24 0Z" fill="url(#ribbon)" stroke="#ce6912" stroke-width="1.8" />
+          <path
+            d="M43 22Q52 10 59 15Q63 22 48 24Q60 26 59 36L49 34 44 25"
+            fill="url(#ribbon)"
+            stroke="#cb6510"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <circle cx="45" cy="23" r="4.8" fill="#ffce36" stroke="#e8880c" stroke-width="1.6" />
+          <path
+            d="M22 47l7-5v22m-6 0h13M41 54c0-16 15-16 15 0s-15 16-15 0Z"
+            fill="none"
+            stroke="#fffbe1"
+            stroke-width="5.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="store" aria-hidden="true">
+      <picture
+        ><source media="(max-width:640px)" srcset="./art/small.webp" />
+        <source media="(max-width:1100px)" srcset="./art/tablet.webp" />
+        <img src="./art/wide.webp" alt="" fetchpriority="high" draggable="false"
+      /></picture>
+    </div>
+    <div id="shell">
+      <header>
+        <nav id="left" aria-label="我的练习"></nav>
+        <h1>
+          <picture
+            ><source media="(max-width:720px)" srcset="./art/mark.webp" />
+            <img
+              alt="加减进退"
+              src="./art/title.webp"
+              width="938"
+              height="275"
+              draggable="false"
+              fetchpriority="high"
+          /></picture>
+        </h1>
+        <nav id="right" aria-label="出题和设置"></nav>
+      </header>
+      <main id="card" aria-label="加减进退糖果小铺"></main>
+    </div>
+    <div id="shade" hidden>
+      <section tabindex="-1" id="modal" role="dialog" aria-modal="true" aria-labelledby="heading"></section>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="live" class="sr" aria-live="polite"></div>
+    <audio id="voice" preload="none"></audio><audio id="fx" preload="none"></audio
+    ><noscript>请使用支持 JavaScript 的浏览器。</noscript>
+  </body>
+</html>

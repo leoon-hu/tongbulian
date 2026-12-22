@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="c023" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#eaf5ff" />
+    <meta name="author" content="play" />
+    <title>汉字拼拼乐</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/app.css?v=66aa89646" />
+    <script defer src="./assets/app.js?v=10ff7bb62"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg aria-hidden="true" class="decoration" viewBox="0 0 1330 860" preserveAspectRatio="xMidYMid slice">
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <path
+          d="M-50 388Q157 367 122 262C106 214 44 258 89 294Q130 331 211 193M1306 597q-77-15-75 38c2 46 62 16 20-9q-65-43-112 84"
+          stroke="#b4d4fd"
+          stroke-width="3"
+          fill="none"
+          stroke-dasharray="7 11"
+        />
+        <g transform="translate(133 155) rotate(-9)">
+          <path d="M0 13 101 0 38 61l-5-28z" fill="#92beff" />
+          <path d="M33 33 101 0 50 42 38 61z" fill="#5493f4" />
+          <path d="M101 0 75 61 46 39z" fill="#74aaf8" />
+        </g>
+        <g transform="translate(1150 172) rotate(18)">
+          <path
+            d="M0 0h25c-7-14 21-14 14 0h23v25c16-9 15 20 0 13v22H40c8-16-22-16-14 0H0V38c16 8 16-20 0-13Z"
+            fill="#ffe199"
+            stroke="#ffd372"
+            stroke-width="3"
+          />
+        </g>
+        <g fill="none" stroke-width="6">
+          <circle cx="1216" cy="428" r="13" stroke="#afe0d4" />
+          <path d="M151 619h33m-16-16v33" stroke="#aed1ff" />
+          <path d="M1118 754l18 18m-18 0 18-18" stroke="#97c3ff" />
+          <path d="M1150 103l11-21m14 30 15-12" stroke="#afcefb" />
+          <path d="m143 685 26-11 15 17 28-8 15 20" stroke="#ffcf75" />
+        </g>
+      </g>
+    </svg>
+    <div class="wrap">
+      <header>
+        <h1>
+          <svg class="logo" aria-hidden="true" viewBox="0 0 52 52">
+            <g transform="rotate(-8 26 26)">
+              <rect x="4" y="4" width="44" height="44" rx="13" fill="#236be4" />
+              <rect x="4" y="1" width="44" height="44" rx="13" fill="#4e95ff" />
+              <path
+                d="M12 11h10a5.5 5.5 0 1 1 9 0h8v9c-10-4-10 11 0 7v10h-9c4-10-11-10-7 0H12v-9c9 3 9-11 0-8z"
+                fill="#fff"
+              />
+              <path
+                d="M31 22h8c-4-10 11-10 7 0h5v16H31v-5c10 3 10-10 0-7z"
+                fill="#ffca41"
+                transform="rotate(15 42 27)"
+              />
+            </g></svg
+          >汉字<span>拼拼乐</span>
+        </h1>
+        <div class="tools">
+          <button id="volume" class="iconBtn" title="切换声音"></button
+          ><button id="help" class="iconBtn" aria-label="怎么玩" title="怎么玩"></button>
+        </div>
+      </header>
+      <main>
+        <div class="stats">
+          <button id="pick" aria-haspopup="dialog"></button>
+          <div class="progress">
+            <div class="between"><strong id="fraction"></strong><span id="status"></span></div>
+            <div class="track"><div id="bar"></div></div>
+          </div>
+          <button id="score" aria-label="得分规则"></button>
+        </div>
+        <div class="game">
+          <section class="paper" aria-label="拼字区">
+            <div class="topline">
+              <span id="layout"></span><button id="hint" aria-pressed="false"></button>
+            </div>
+            <button id="speak" aria-label="听生字和组词" title="听生字和组词"></button>
+            <div id="board" role="group" aria-label="把部件放到对应位置"></div>
+            <div id="word"></div>
+            <svg class="bird" aria-hidden="true" viewBox="0 0 156 136">
+              <defs>
+                <linearGradient id="lemon" x2="0" y2="1">
+                  <stop stop-color="#ffea8b" />
+                  <stop offset="1" stop-color="#ffc439" />
+                </linearGradient>
+                <linearGradient id="hat" x2=".3" y2="1">
+                  <stop stop-color="#78b8ff" />
+                  <stop offset="1" stop-color="#3880ef" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="62" cy="127" rx="48" ry="6" fill="#a6c8fa" opacity=".35" />
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 53 13 79" fill="none" stroke="#3478ca" stroke-width="3" />
+                <circle cx="13" cy="79" r="5" fill="#ffab22" />
+                <path
+                  d="M22 86C1 72 0 87 13 94L9 96Q7 103 25 105"
+                  fill="#ffcb3e"
+                  stroke="#e8a12a"
+                  stroke-width="2"
+                />
+                <path
+                  d="M33 113q-17 17 11 13l10-8m26-2q8 19 22 8l-8-11"
+                  stroke="#eb8a23"
+                  fill="#ffa83c"
+                  stroke-width="2"
+                />
+                <path
+                  d="M16 80Q13 41 57 39Q97 33 108 67Q122 115 79 121Q16 128 16 80"
+                  fill="url(#lemon)"
+                  stroke="#e6a434"
+                  stroke-width="2.3"
+                />
+                <ellipse cx="67" cy="106" rx="26" ry="13" fill="#ffea92" />
+                <path
+                  d="M21 60 22 39 80 20l15 27Q49 38 21 60"
+                  fill="#2765c9"
+                  stroke="#285eab"
+                  stroke-width="2.2"
+                />
+                <path
+                  d="M6 43 48 10q3-2 7-1l53 13q6 1 1 5L63 54Q60 56 54 55L7 48Q1 47 6 43"
+                  fill="url(#hat)"
+                  stroke="#366ec4"
+                  stroke-width="2.5"
+                />
+                <path d="M12 43 50 15" stroke="#c4e5ff" stroke-width="3" />
+                <path d="M57 31 17 51" stroke="#ffbd26" stroke-width="3" />
+                <ellipse cx="58" cy="30" rx="6" ry="3" fill="#ffe775" />
+                <g fill="#273b5a" transform="rotate(-10 61 74)">
+                  <ellipse cx="47" cy="75" rx="5" ry="7" />
+                  <ellipse cx="86" cy="75" rx="5" ry="7" />
+                  <g fill="#fff">
+                    <circle cx="48.5" cy="72" r="1.9" />
+                    <circle cx="87.5" cy="72" r="1.9" />
+                  </g>
+                  <ellipse cx="33" cy="83" rx="8" ry="4" fill="#ff9d63" />
+                  <ellipse cx="97" cy="83" rx="7" ry="4" fill="#ff9d63" />
+                  <path
+                    d="M55 81Q68 71 78 81L68 90Q65 92 55 81"
+                    fill="#ff8c32"
+                    stroke="#d9782d"
+                    stroke-width="1.7"
+                  />
+                  <path d="M56 81q13 3 21 0" fill="none" stroke="#b4632b" stroke-width="1.3" />
+                </g>
+                <g transform="rotate(26 119 83)">
+                  <rect
+                    x="110"
+                    y="41"
+                    width="17"
+                    height="62"
+                    rx="4"
+                    fill="#ff9c55"
+                    stroke="#d57737"
+                    stroke-width="2"
+                  />
+                  <path d="M110 58h17v44l-8 17-9-17z" fill="#ffe1b9" stroke="#d57737" stroke-width="2" />
+                  <path d="M110 58h17v44l-8-2-9 2z" fill="#ff8149" />
+                  <path d="M115 59v38" stroke="#ffcb6d" stroke-width="5" />
+                  <rect
+                    x="109"
+                    y="50"
+                    width="19"
+                    height="9"
+                    rx="1"
+                    fill="#f1f9ff"
+                    stroke="#7ca6c6"
+                    stroke-width="1.5"
+                  />
+                  <path d="m115 111 8-1-4 10z" fill="#33465a" />
+                </g>
+                <path d="M95 87q16-4 20 2 5 10-13 17" fill="#ffd346" stroke="#eda027" stroke-width="2" />
+              </g></svg
+            ><svg class="sparkles" aria-hidden="true" viewBox="0 0 100 130">
+              <path d="M41 15q5 23 21 26-16 3-21 26-4-23-20-26 16-3 20-26" fill="#ffd156" />
+              <path d="M75 61q2 13 12 16-10 2-12 16-2-14-12-16 10-3 12-16" fill="#8ec2ff" />
+              <path d="M18 87q2 12 11 14-9 2-11 14-2-12-11-14 9-2 11-14" fill="#83d9c3" />
+            </svg>
+          </section>
+          <section class="tray" aria-label="游戏操作">
+            <div class="between">
+              <h2 id="piecesTitle"></h2>
+              <button id="undo" aria-label="撤回上一步"></button>
+            </div>
+            <div id="pieces" role="group" aria-label="可用部件"></div>
+            <div id="message" role="status" aria-live="polite"></div>
+            <div class="actions"><button id="restart"></button><button id="next"></button></div>
+          </section>
+        </div>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <dialog id="pop" aria-labelledby="popTitle"></dialog>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio>
+    <div id="toast" role="status"></div>
+    <noscript>请使用支持 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

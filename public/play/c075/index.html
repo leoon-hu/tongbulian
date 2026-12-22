@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c075" data-subject="chinese" data-paper data-masthead>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>作文构建训练 · 小作家工坊</title>
+    <meta name="theme-color" content="#fffdf6" />
+    <meta name="author" content="play" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./assets/mini.webp" media="(max-width:680px)" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      href="./assets/banner.webp"
+      media="(min-width:681px)"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="./assets/main.css?v=817b219eec" />
+    <script src="./assets/main.js?v=403f785077" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <button data-do="nav" data-i="0" class="logo" aria-label="小作家工坊首页">
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path fill="#14654e" d="M2 15Q13 14 24 21Q35 14 46 15V39Q36 38 24 44Q12 38 2 39Z" />
+            <path
+              fill="#fff6d8"
+              stroke="#fffaf1"
+              stroke-width="1.5"
+              d="M6 11Q15 11 24 18Q33 11 42 11V34Q33 34 24 40Q15 34 6 34Z"
+            />
+            <path stroke="#2d7857" stroke-width="2.4" d="M24 20V39M10 22q5 0 9 3M10 28q5 0 9 3M30 30l7-3" />
+            <path
+              d="M21 26l1-8L36 3Q38 1 42 5Q44 7 42 9L27 24Z"
+              fill="#f2a43b"
+              stroke="#99511e"
+              stroke-width="1.5"
+            />
+            <path d="M34 6l6 6" stroke="#fff4d6" stroke-width="2" />
+            <path d="M21 26l1-6 5 4Z" fill="#10483b" /></svg
+          >小作家工坊
+        </button>
+        <nav id="tabs" aria-label="主导航"></nav>
+        <div class="prefs">
+          <button data-do="sound" id="sound" aria-label="操作音效"></button
+          ><label id="grade"
+            ><select id="band" aria-label="选择年级">
+              <option value="0">一二年级</option>
+              <option value="1">三四年级</option>
+              <option value="2">五六年级</option>
+            </select></label
+          >
+        </div>
+      </div>
+    </header>
+    <div class="wrap" id="hero">
+      <picture
+        ><source media="(max-width:680px)" srcset="./assets/mini.webp" />
+        <img
+          src="./assets/banner.webp"
+          alt="戴绿帽的小猫坐在摊开的故事书上，手里抱着铅笔。"
+          fetchpriority="high"
+      /></picture>
+      <div id="greeting"></div>
+    </div>
+    <main class="wrap" id="app"></main>
+    <footer class="wrap">
+      <button data-do="help">使用说明</button
+      ><span>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</span>
+    </footer>
+    <dialog id="pop" aria-labelledby="dlgTitle"></dialog>
+    <div id="toast" role="status"></div>
+    <div id="printout"></div>
+    <audio preload="none" id="voice" playsinline></audio><audio preload="none" id="fx" playsinline></audio
+    ><noscript>请在浏览器中开启 JavaScript 后使用写作工坊。</noscript>
+  </body>
+</html>

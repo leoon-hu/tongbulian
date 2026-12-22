@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="c080" data-subject="chinese">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ddf8ff" />
+    <title>趣味汉语拼音字母表</title>
+    <meta name="description" content="点读63张看图拼音卡，练习四声和四线三格书写，再来一局听音选拼音。" />
+    <link rel="stylesheet" href="./assets/53151265bde9.css" />
+    <script defer src="./assets/9bbac8dac230.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main>
+      <header id="home">
+        <picture
+          ><source media="(max-width:640px)" srcset="./images/day.webp" />
+          <img src="./images/sky.webp" width="1728" height="576" alt="" fetchpriority="high"
+        /></picture>
+        <div class="headline">
+          <h1 aria-label="趣味汉语拼音字母表">
+            <span><b>趣味</b><b>汉语</b></span
+            ><span><b>拼音</b><b>字母表</b></span>
+          </h1>
+          <p>点一点听发音，看图学拼音！</p>
+        </div>
+        <nav aria-label="学习工具">
+          <button data-action="catalog"><i data-icon="book"></i>拼音目录</button
+          ><button data-action="tone"><i data-icon="music"></i>四声练习</button
+          ><button data-action="quiz"><i data-icon="game"></i>听音挑战</button>
+        </nav>
+      </header>
+      <div id="sections"></div>
+      <details id="alphabet">
+        <summary><strong>Aa</strong>字母大小写对照表<i data-icon="down"></i></summary>
+        <div id="pairs"></div>
+      </details>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <aside hidden>
+      <button data-action="catalog"><i data-icon="list"></i>目录</button
+      ><button data-action="tone"><i data-icon="music"></i>四声练习</button
+      ><button data-action="quiz"><i data-icon="game"></i>听音挑战</button
+      ><button data-action="top" aria-label="回到顶部"><i data-icon="up"></i></button>
+    </aside>
+    <div id="shade" hidden>
+      <article role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1"></article>
+    </div>
+    <output id="notice" aria-live="polite"></output><audio id="voice" preload="none"></audio
+    ><audio id="fx" preload="none"></audio>
+  </body>
+</html>

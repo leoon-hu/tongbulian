@@ -18,6 +18,8 @@
     "videos": "node scripts/videos.mjs",
     "og": "node scripts/og.mjs",
     "promo": "node scripts/promo.mjs",
+    "play": "node scripts/play-import.mjs",
+    "play:check": "node scripts/play-check.mjs",
     "audio": "node scripts/collect-speech.mjs && python3 scripts/build-audio.py",
     "battle:survey": "node scripts/battle-survey.mjs",
     "game:survey": "node scripts/game-survey.mjs",

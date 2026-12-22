@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="c069" data-subject="chinese" data-paper>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f2f9e7" />
+    <title>状物短文阅读训练 · 观察手册</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/c084d0ab58.css" />
+    <script defer src="./assets/5ffa36fb96.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 68 59" fill="none" aria-hidden="true">
+            <path
+              d="M3 21Q17 17 34 27Q48 18 65 21L64 51Q47 49 37 56Q33 59 30 56Q18 50 4 51Z"
+              fill="#186a56"
+            />
+            <path
+              d="M7 16Q22 14 34 24Q46 14 61 16V47Q48 46 34 53Q21 46 7 47Z"
+              fill="#fff9d2"
+              stroke="#378c64"
+              stroke-width="2"
+            />
+            <path d="M11 12Q27 13 34 22V50Q27 43 11 42Z" fill="#86cd72" />
+            <path d="M57 12Q42 13 34 22V50Q42 43 57 42Z" fill="#49b581" />
+            <path
+              d="M16 24q7 0 12 4m-12 5q7 0 12 4m24-13q-7 0-12 4m12 5q-7 0-12 4"
+              stroke="#f7ffe7"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path d="M34 20Q34 3 49 1Q50 16 34 20" fill="#368952" />
+            <path d="M34 20Q21 20 20 5Q34 6 34 20" fill="#94c742" />
+            <path fill="#ffa622" d="M55 31v20l4-3 4 2V30Z" />
+          </svg>
+          <h1>状物短文<span>阅读训练</span></h1>
+        </div>
+        <nav>
+          <button id="library" aria-label="选择篇目"></button
+          ><button id="mistakes" aria-label="错题本"></button><button id="audioSwitch"></button
+          ><button id="print" title="打印练习" aria-label="打印练习"></button>
+        </nav>
+      </header>
+      <main>
+        <section class="reader">
+          <div class="hero">
+            <div class="intro">
+              <div class="meta"></div>
+              <h2 id="title"></h2>
+              <div class="tools">
+                <button id="pinyin" title="显示或隐藏生字注音"><span>拼</span>注音</button
+                ><button id="typeSize" title="设置阅读字号">字号</button>
+              </div>
+            </div>
+            <button id="picture" aria-label="放大插图">
+              <img id="drawing" width="362" height="241" fetchpriority="high" alt="" />
+            </button>
+          </div>
+          <button id="handbook" aria-haspopup="dialog"></button>
+          <article id="story"></article>
+          <div class="readerEnd">
+            <button id="prev"></button><button id="where"></button
+            ><button class="primary" id="answerNow">开始答题</button><button id="next"></button>
+          </div>
+        </section>
+        <aside>
+          <div id="mobileTitle"></div>
+          <section id="quiz"></section>
+          <div id="extras"></div>
+        </aside>
+      </main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="cover" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></section>
+    </div>
+    <div id="snack" role="status"></div>
+    <audio id="player" playsinline preload="none"></audio>
+    <div id="paper"></div>
+    <noscript>请在启用 JavaScript 的浏览器中打开。</noscript>
+  </body>
+</html>

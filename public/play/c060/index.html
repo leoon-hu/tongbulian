@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c060" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#aae7fb" />
+    <title>偏旁归类</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/style.css?v=da4037d946" />
+    <script src="./assets/reader.js?v=35ab4ecd3f" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <defs>
+        <symbol id="star" viewBox="0 0 32 32">
+          <path
+            fill="#ffcf39"
+            stroke="#ee9821"
+            stroke-width="2"
+            stroke-linejoin="round"
+            d="M14 4Q16 0 18 4L21.5 10L29 11Q32 12 29 15L24 20L25 27Q25 31 21 29L16 26L9 29Q6 31 7 26L8 20L3 15Q0 11 4 11L11 10Z"
+          />
+          <path stroke="#fff5ac" stroke-width="2.5" d="M7 14L13 13L16 7" />
+        </symbol>
+        <symbol id="leaf" viewBox="0 0 40 40">
+          <path d="M4 34Q-3 3 37 2Q36 35 4 34Z" fill="#6ac15e" />
+          <path fill="#91da5b" d="M4 34Q-3 3 37 2Z" />
+          <path d="M2 37L26 14" stroke="#459b65" stroke-width="3" stroke-linecap="round" />
+        </symbol>
+        <symbol id="cloud" viewBox="0 0 165 62">
+          <path
+            fill="#fff"
+            d="M19 62Q0 62 2 48Q3 34 20 38Q17 7 56 20Q75 -13 103 10Q112 15 116 34Q133 23 145 42Q167 39 163 56Q162 62 143 62Z"
+          />
+        </symbol>
+        <symbol id="flower" viewBox="0 0 30 30">
+          <path
+            d="M11 9C9 -2 22 -2 19 9C30 2 34 17 22 17C35 27 16 33 15 22C10 34 -2 25 8 17C-3 17 0 3 11 9Z"
+            fill="#fffdf5"
+          />
+          <circle cx="15" cy="15" r="5" fill="#ffc937" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="scene" aria-hidden="true">
+      <svg class="cloud c1"><use href="#cloud" /></svg><svg class="cloud c2"><use href="#cloud" /></svg
+      ><svg class="cloud c3"><use href="#cloud" /></svg>
+      <div class="hills"></div>
+      <div class="hills second"></div>
+      <svg class="bloom l1"><use href="#flower" /></svg><svg class="bloom l2"><use href="#flower" /></svg
+      ><svg class="bloom l3"><use href="#flower" /></svg>
+    </div>
+    <main>
+      <div class="top">
+        <button id="levels" data-act="levels"></button>
+        <div id="meter" role="status"></div>
+        <button class="round" data-act="sound" id="sound"></button
+        ><button class="round" data-act="help" aria-label="怎么玩">?</button>
+      </div>
+      <div class="banner">
+        <h1>偏旁<span>归类</span></h1>
+        <svg class="twig" viewBox="0 0 80 60" aria-hidden="true">
+          <use href="#leaf" x="28" y="4" width="42" height="42" />
+          <use href="#leaf" width="32" height="32" transform="translate(33,0) scale(-1,1)" /></svg
+        ><svg class="pal" viewBox="0 0 183 134" aria-hidden="true">
+          <defs>
+            <linearGradient id="ginger" x2="0.1" y2="1">
+              <stop stop-color="#ffc34a" />
+              <stop offset="1" stop-color="#ed7e28" />
+            </linearGradient>
+          </defs>
+          <g stroke="#963f20" stroke-linecap="round" stroke-width="3.5" stroke-linejoin="round">
+            <path fill="url(#ginger)" d="M79 126C183 162 203 21 142 23C84 21 121 96 146 67Q146 89 108 92Z" />
+            <path fill="#ffe5a2" stroke="none" d="M165 61Q177 110 117 126Q157 102 165 61" />
+            <g transform="rotate(10,78,86)">
+              <path fill="url(#ginger)" d="M36 135Q28 78 77 79Q119 80 120 133" />
+              <ellipse cx="76" cy="132" rx="29" ry="27" fill="#fff3d4" stroke="none" />
+              <path fill="#23b8a3" d="M37 93Q83 114 112 89L118 107L115 126L100 113Q59 123 34 104Z" />
+              <path
+                fill="url(#ginger)"
+                d="M30 51Q8 4 35 7Q54 8 58 31L93 28Q112 -4 126 15Q137 27 119 52Q143 78 117 95Q86 117 39 99Q1 84 30 51Z"
+              />
+              <path
+                fill="#ff9b84"
+                stroke="none"
+                d="M33 41Q22 15 36 17Q47 20 49 33M101 33Q121 8 119 30L114 43"
+              />
+              <path
+                fill="#fff3d4"
+                stroke="none"
+                d="M22 70C41 55 45 81 61 67Q73 51 87 67C99 81 111 56 126 69C132 113 16 115 22 70"
+              />
+              <ellipse fill="#f59470" stroke="none" cx="40" cy="74" rx="10" ry="5" />
+              <ellipse fill="#f59470" stroke="none" cx="108" cy="73" rx="10" ry="5" />
+              <g stroke="none" fill="#462a29">
+                <ellipse cx="47" cy="57" rx="6.1" ry="8" />
+                <ellipse cx="99" cy="57" rx="6.1" ry="8" />
+                <path d="M66 66Q65 60 73 60Q82 60 80 66Q73 76 66 66Z" />
+              </g>
+              <g fill="white" stroke="none">
+                <circle cx="45" cy="54" r="2.5" />
+                <circle cx="97" cy="54" r="2.5" />
+              </g>
+              <path fill="#f37163" d="M60 74Q73 78 86 73C84 92 67 93 60 74Z" />
+              <path fill="#fff5cd" stroke="none" d="M56 29L61 41L65 27L73 42L78 26L85 41L90 30" />
+            </g>
+            <g transform="rotate(-28 26 91)">
+              <path d="M14 134V62L22 41L31 62V134" fill="#ffcf41" />
+              <path fill="#ffe4b8" d="M14 62L22 41L31 62Z" />
+              <path fill="#34304b" d="M20 49L22 41L26 49Z" />
+              <path d="M20 65V120" stroke="#fff5ae" />
+            </g>
+            <path d="M20 110C7 97 31 92 37 99Q52 111 32 122Q21 124 20 110" fill="#f49a35" />
+            <path d="M94 127C81 107 116 101 120 122" fill="#f49a35" />
+          </g>
+        </svg>
+      </div>
+      <section class="board">
+        <div id="status" role="status"></div>
+        <div id="bins"></div>
+        <div id="pool" aria-label="待归类的汉字"></div>
+        <div class="actions">
+          <button data-act="hint" id="hint"></button><button data-act="learn" id="learn"></button
+          ><button data-act="wrong" id="wrong"></button>
+        </div>
+      </section>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="heading"></dialog>
+    <div id="tip" role="status"></div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio>
+  </body>
+</html>

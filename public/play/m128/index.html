@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m128" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#75d6f8" />
+    <meta
+      name="description"
+      content="在海岛公路上试一试。选择速度、时间或路程，开动车辆验证答案，练习相遇、追及、背向和分段行驶。"
+    />
+    <title>行驶问题 · 海岛数学之旅</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/7954f2b717d0.css" />
+    <script src="./assets/362f8f225b00.js" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main>
+      <div class="scene">
+        <picture class="sky"
+          ><source media="(max-width:755px)" srcset="./images/5bbabe2e7c6a.webp" />
+          <img src="./images/30a8e9047b00.webp" alt="" fetchpriority="high"
+        /></picture>
+        <header>
+          <div class="left">
+            <button data-c="map" class="cap mapbutton" aria-label="选择关卡">
+              <i data-ico="grid"></i>选关
+            </button>
+          </div>
+          <h1>
+            <img
+              width="720"
+              height="192"
+              src="./images/195343f0ce6e.webp"
+              alt="行驶问题"
+              fetchpriority="high"
+            />
+          </h1>
+          <div class="right">
+            <button data-c="map" class="cap stars" id="score" aria-label="查看闯关进度"></button
+            ><button data-c="sound" class="cap circle" id="sound"></button
+            ><button
+              data-c="help"
+              class="cap circle"
+              data-ico="help"
+              aria-label="玩法说明"
+              title="玩法说明"
+            ></button>
+          </div>
+        </header>
+        <div id="signs" class="way">
+          <div id="start" class="sign"></div>
+          <div id="placard"></div>
+          <div id="end" class="sign"></div>
+        </div>
+      </div>
+      <section class="highway" aria-label="行驶演示">
+        <div class="road">
+          <div class="way" id="track">
+            <div class="divider"></div>
+            <div class="post pinA"></div>
+            <div class="post pinB"></div>
+            <div class="stopover"></div>
+            <div id="path0" class="trail"></div>
+            <div id="path1" class="trail"></div>
+            <div id="sun" class="car">
+              <img src="./images/a645133f56fb.webp" alt="黄车" /><span class="hub rear"></span
+              ><span class="hub front"></span>
+            </div>
+            <div id="blue" class="car">
+              <img src="./images/09ed83aa9586.webp" alt="蓝车" /><span class="hub rear"></span
+              ><span class="hub front"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="strip" aria-label="回放控制">
+        <div class="rail">
+          <button data-c="reset" title="回到起点" aria-label="回到起点" data-ico="reset"></button>
+          <div class="stat" id="time"></div>
+          <input
+            id="scrub"
+            type="range"
+            min="0"
+            max="180"
+            value="0"
+            step="1"
+            aria-label="拖动时间，单位分钟"
+          />
+          <div class="stat" id="distance"></div>
+          <button class="rate" id="rate" data-c="rate" title="切换播放速度">1×</button
+          ><button class="log" data-c="log" title="行驶记录" aria-label="行驶记录">
+            <i data-ico="log"></i><span>记录</span>
+          </button>
+        </div>
+      </section>
+      <div class="board">
+        <nav id="nav" aria-label="切换题型"></nav>
+        <section class="practice">
+          <div class="story">
+            <div class="titleline">
+              <span class="level" id="level"></span
+              ><button class="say" id="listen" data-c="speak" aria-label="朗读题目"></button
+              ><button class="hint" data-c="hint"><i data-ico="hint"></i>提示</button>
+            </div>
+            <p id="story"></p>
+            <div id="report" role="status" hidden></div>
+          </div>
+          <div class="operate">
+            <div id="options"></div>
+            <div id="actions"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="veil" hidden>
+      <section role="dialog" id="sheet" aria-modal="true" aria-labelledby="heading" tabindex="-1"></section>
+    </div>
+    <div role="status" id="message" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m057" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#75d5f7" />
+    <meta
+      name="description"
+      content="小学生趣味数学天平。点按或拖放砝码，比较两边的质量，练习加减法、分配砝码和神秘称重。"
+    />
+    <title>趣味平衡秤 · 水果铺的数学课</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/c83a988d1e9a.css" />
+    <script src="./assets/d1b64573b045.js" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="scene" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 4/5)" srcset="./images/cb3d68bbaa5c.webp" />
+      <img src="./images/fd157db20f12.webp" alt="" fetchpriority="high" /></picture
+    ><svg xmlns="http://www.w3.org/2000/svg" class="resources" aria-hidden="true" width="0" height="0">
+      <defs id="symbols"></defs>
+      <image id="fruitSheet" href="./images/ddc0b5a0072d.webp" width="648" height="432" />
+    </svg>
+    <main>
+      <header>
+        <div class="side">
+          <button data-c="map" class="cap"><i data-ico="grid"></i>选关</button
+          ><button data-c="map" class="cap stars" id="stars" aria-label="查看进度"></button>
+        </div>
+        <h1>
+          <img
+            src="./images/593832017d44.webp"
+            alt="趣味平衡秤"
+            width="688"
+            height="181"
+            fetchpriority="high"
+          />
+        </h1>
+        <div class="side">
+          <button data-c="mode" class="cap" id="mode"></button
+          ><button data-c="sound" class="cap circle" id="sound"></button>
+        </div>
+      </header>
+      <section class="question" aria-label="称量任务">
+        <button class="read" data-c="read" id="read" aria-label="听题"></button>
+        <div class="statement"><b id="level"></b><span id="text"></span></div>
+      </section>
+      <div id="instrument">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          id="scale"
+          viewBox="0 0 840 414"
+          aria-label="左右等臂的天平"
+        ></svg
+        ><span class="assist" id="totals" role="status"></span>
+      </div>
+      <section id="rack" aria-label="工具箱">
+        <div id="toolbar"></div>
+        <div id="tray"></div>
+        <div id="controls"></div>
+      </section>
+    </main>
+    <div class="toast" role="status" hidden></div>
+    <div class="veil" hidden>
+      <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="heading" tabindex="-1"></section>
+    </div>
+    <noscript>请使用支持 JavaScript 的浏览器打开本页。</noscript>
+  </body>
+</html>

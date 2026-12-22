@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m088" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#bde790" />
+    <title>数学园艺师 · 小兔的花园</title>
+    <meta
+      name="description"
+      content="和小兔一起播种、浇水、施肥、移栽、修枝、扎花束。练习加减乘除，种出十二种花。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/style.css?v=c21836984c" />
+    <script defer src="./assets/reader.js?v=8cc127e505"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="view" aria-hidden="true">
+      <picture
+        ><source media="(max-width:840px)" srcset="./art/meadow.webp" />
+        <img src="./art/yard.webp" alt="" fetchpriority="high"
+      /></picture>
+    </div>
+    <main>
+      <header>
+        <div id="score"></div>
+        <h1 aria-label="数学园艺师">
+          <span data-t="数学">数学</span><span data-t="园艺师">园艺师</span><i></i><i></i>
+        </h1>
+        <div id="tools"></div>
+      </header>
+      <div id="garden">
+        <section id="scene" aria-label="小兔的花园">
+          <div class="stage">
+            <button class="rabbit" data-do="hear:127" type="button" aria-label="听小兔园丁打招呼">
+              <img
+                width="393"
+                height="556"
+                src="./art/bunny.webp"
+                alt="浇花的小兔园丁"
+                draggable="false"
+                fetchpriority="high"
+              />
+            </button>
+            <div id="patch"></div>
+            <div id="spray" aria-hidden="true"></div>
+          </div>
+        </section>
+        <section id="panel" aria-label="种花任务"></section>
+      </div>
+      <nav id="nav" aria-label="我的花园"></nav>
+      <noscript>请在浏览器中开启 JavaScript 再进入花园。</noscript>
+    </main>
+    <div id="layer" hidden></div>
+    <div id="toast" hidden role="status"></div>
+    <div id="rain" aria-hidden="true"></div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="sound" preload="none" playsinline></audio>
+  </body>
+</html>

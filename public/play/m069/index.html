@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m069" data-subject="math" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#161c80" />
+    <title>数学大转盘 · 旋转抽题，答对赢积分</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css?v=b4851ba824" />
+    <script defer src="app.js?v=0acfe676ca"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="night" aria-hidden="true"></div>
+    <header>
+      <div class="leftNav" id="points"></div>
+      <h1>
+        <img
+          src="img/title.webp?v=a291ddb9ed"
+          fetchpriority="high"
+          alt="数学大转盘"
+          width="856"
+          height="204"
+          draggable="false"
+        />
+      </h1>
+      <div class="rightNav" id="buttons"></div>
+    </header>
+    <main>
+      <section id="arena" aria-label="积分转盘">
+        <div id="rim">
+          <div id="lights" aria-hidden="true"></div>
+          <div id="face">
+            <div id="disk"></div>
+            <div id="cards" aria-hidden="true"></div>
+          </div>
+          <div class="pointer" aria-hidden="true">
+            <svg viewBox="0 0 92 119">
+              <defs>
+                <linearGradient id="border">
+                  <stop stop-color="#df7c23" />
+                  <stop offset=".24" stop-color="#fffca1" />
+                  <stop offset=".75" stop-color="#ffdf57" />
+                  <stop offset="1" stop-color="#f7961f" />
+                </linearGradient>
+                <linearGradient id="ruby" x2="0" y2="1">
+                  <stop stop-color="#ff8c70" />
+                  <stop offset=".4" stop-color="#ff383d" />
+                  <stop offset="1" stop-color="#c4072a" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M41 110C32 93 7 62 7 43a39 39 0 1 1 78 0c0 19-25 50-34 67q-5 8-10 0Z"
+                fill="url(#ruby)"
+                stroke="#b74421"
+                stroke-width="5"
+              />
+              <path
+                d="M41 108C33 91 8 60 8 42a38 38 0 1 1 76 0c0 18-25 49-33 66q-5 9-10 0Z"
+                fill="url(#ruby)"
+                stroke="url(#border)"
+                stroke-width="6"
+              />
+              <path
+                d="M18 38Q22 18 44 13"
+                stroke="#ffceaa"
+                stroke-linecap="round"
+                stroke-width="5"
+                fill="none"
+              />
+              <path
+                d="M46 19l7 15 17 2-12 13 3 16-15-8-15 8 3-16-12-13 17-2Z"
+                fill="#ffe464"
+                stroke="#fff8c5"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+          <button type="button" id="hub" data-a="spin" aria-label="旋转抽题"><span>旋转</span></button>
+        </div>
+      </section>
+      <section id="panel" aria-label="答题区">
+        <div id="modes" aria-label="玩法"></div>
+        <div id="subject"></div>
+        <div id="game" aria-live="polite"></div>
+      </section>
+    </main>
+    <dialog id="dialog"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript>请使用支持 JavaScript 的浏览器打开数学大转盘。</noscript>
+  </body>
+</html>

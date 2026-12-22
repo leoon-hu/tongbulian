@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c041" data-subject="chinese">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f7efdf" />
+    <title>诗人生卒谱</title>
+    <link rel="preload" as="image" href="./art/scroll.webp" media="(min-width:761px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./art/mist.webp" media="(max-width:760px)" fetchpriority="high" />
+    <link rel="stylesheet" href="./assets/time.css?v=07252a5bc895" />
+    <script defer src="./assets/time.js?v=cc02fa3e90ec"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="home">
+      <header>
+        <picture
+          ><source media="(max-width:760px)" srcset="./art/mist.webp" />
+          <img alt="" src="./art/scroll.webp" fetchpriority="high" id="cover"
+        /></picture>
+        <div class="headline wrap">
+          <h1><img src="./assets/title.webp" alt="诗人生卒谱" /></h1>
+          <p>先秦至晚清<span></span>60 位诗人</p>
+          <div class="utility">
+            <button id="sound" aria-label="提示音效"></button
+            ><button id="info" title="读谱说明" aria-label="读谱说明"><i data-icon="info"></i></button>
+          </div>
+        </div>
+      </header>
+      <main class="wrap">
+        <div class="navigation">
+          <nav id="dyn" aria-label="选择时期"></nav>
+          <button id="lookup"><i data-icon="search"></i>搜索诗人或诗作</button>
+        </div>
+        <div class="grid">
+          <section id="chart" aria-label="诗人生卒时间轴">
+            <div class="toolbar">
+              <h2><i data-icon="time"></i><span id="era"></span><small id="count"></small></h2>
+              <div class="actions">
+                <button id="findmobile"><i data-icon="search"></i>搜索</button
+                ><button id="compare"><i data-icon="versus"></i>诗人对比</button>
+              </div>
+            </div>
+            <div class="scale">
+              <div class="stub">
+                <button id="order"><i data-icon="sort"></i><span>生年</span></button>
+              </div>
+              <div class="ruler">
+                <div id="years" aria-hidden="true"></div>
+                <div class="cursor"><button id="yearTag" tabindex="-1" aria-hidden="true"></button></div>
+                <input id="scrub" type="range" step="1" aria-label="移动年份，查看这一年在世的诗人" />
+              </div>
+            </div>
+            <div id="timeline">
+              <div class="rails" aria-hidden="true">
+                <div id="markers"></div>
+                <div class="needle"></div>
+              </div>
+              <div id="rows"></div>
+            </div>
+            <div class="legend">
+              <span><b></b>选中诗人</span><span><b></b>当年在世</span><span><b></b>其他诗人</span
+              ><button id="reset" title="回到本组初始年份"><i data-icon="back"></i>重置</button>
+            </div>
+            <div class="yearfoot">
+              <button id="minus" aria-label="前一年"><i data-icon="left"></i></button
+              ><button id="allYear"></button
+              ><button id="plus" aria-label="后一年"><i data-icon="right"></i></button>
+            </div>
+          </section>
+          <aside id="portrait" aria-label="诗人小传"></aside>
+        </div>
+      </main>
+      <footer>
+        <button id="credits">资料来源</button
+        ><span>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</span>
+      </footer>
+    </div>
+    <div id="veil" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modalTop">
+          <button id="previous" aria-label="返回"><i data-icon="left"></i></button>
+          <h2 id="modalTitle"></h2>
+          <button id="close" aria-label="关闭"><i data-icon="close"></i></button>
+        </div>
+        <div id="sheet"></div>
+      </section>
+    </div>
+    <div role="status" id="toast" hidden></div>
+    <noscript>请在浏览器中开启 JavaScript。</noscript>
+  </body>
+</html>

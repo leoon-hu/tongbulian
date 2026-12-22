@@ -10,6 +10,8 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import SubjectArt from '@/components/ui/SubjectArt.vue'
 import UiIcon from '@/components/ui/UiIcon.vue'
 import { videoOf } from '@/content/videos'
+import { unitActivities, unitFrom, volumeActivities, type Activity } from '@/content/play'
+import ActivityCards from '@/components/play/ActivityCards.vue'
 
 // 某「学科×年级」的知识点地图。无效课程回顶层。
 const route = useRoute()
@@ -50,6 +52,15 @@ const activeUnits = computed(() => {
   const current = list.find((s) => s.semester === activeSem.value)
   return (current ?? list[0])?.units ?? []
 })
+
+// 学习活动（P2）：每个单元的配套活动，这一册最后是整册活动与推荐活动
+const byUnit = computed(() => {
+  const out: Record<string, Activity[]> = {}
+  if (course.value) for (const u of activeUnits.value) out[u.id] = unitActivities(course.value, u)
+  return out
+})
+const volume = computed(() => volumeActivities(course.value?.id ?? '', activeSem.value))
+const volumeFrom = computed(() => ({ course: course.value?.id ?? '', sem: activeSem.value }))
 
 const doneCount = computed(
   () => course.value?.knowledgePoints.filter((kp) => progress.isCompleted(kp.id)).length ?? 0,
@@ -180,6 +191,18 @@ function tapNode(kp: KnowledgePoint): void {
             </span>
           </div>
         </div>
+        <ActivityCards class="unit-play" :items="byUnit[unit.id] ?? []" :from="(x) => unitFrom(x, course!, unit)" :limit="8">
+          <template #title>{{ ui('play.for') }}</template>
+        </ActivityCards>
+      </div>
+      <!-- 换册时重新收起 -->
+      <div v-if="volume.whole.length" :key="`whole-${activeSem}`" class="play-block volume-play">
+        <h2 class="play-title">{{ ui('play.whole') }}</h2>
+        <ActivityCards :items="volume.whole" :from="volumeFrom" :limit="8" />
+      </div>
+      <div v-if="volume.see.length" :key="`see-${activeSem}`" class="play-block volume-see">
+        <h2 class="play-title">{{ ui('play.see') }}</h2>
+        <ActivityCards :items="volume.see" :from="volumeFrom" :limit="8" />
       </div>
     </section>
 
@@ -229,14 +252,17 @@ function tapNode(kp: KnowledgePoint): void {
   background: var(--c-primary);
   color: white;
 }
-.unit { margin: 0 0 30px; }
-.unit-title {
+.unit,
+.play-block { margin: 0 0 30px; }
+.unit-title,
+.play-title {
   padding-left: 12px;
   border-left: 5px solid var(--c-accent);
   font-size: 20px;
   margin-bottom: 14px;
   line-height: 1.35;
 }
+.unit-play { margin-top: 18px; }
 .nodes {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -342,8 +368,10 @@ function tapNode(kp: KnowledgePoint): void {
 }
 @media (max-width: 740px) {
   .nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
-  .unit-title { font-size: 18px; margin-bottom: 12px; }
-  .unit { margin-bottom: 24px; }
+  .unit-title,
+  .play-title { font-size: 18px; margin-bottom: 12px; }
+  .unit,
+  .play-block { margin-bottom: 24px; }
   .tab { min-width: 84px; }
 }
 @media (max-width: 560px) {

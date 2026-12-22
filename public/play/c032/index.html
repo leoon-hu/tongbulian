@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c032" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#b8f6ed" />
+    <title>偏旁接龙 · 小学语文</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./assets/phone.webp" as="image" media="(max-aspect-ratio: 4/5)" />
+    <link rel="preload" href="./assets/lake.webp" as="image" media="(aspect-ratio > 4/5)" />
+    <link rel="stylesheet" href="./assets/play.css?v=ba40843fb7" />
+    <script defer src="./assets/play.js?v=448d889b36"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="lake" aria-hidden="true"></div>
+    <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="fin" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#fff994" />
+          <stop offset=".5" stop-color="#ffbf30" />
+          <stop offset="1" stop-color="#ed8017" />
+        </linearGradient>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#a3ef62" />
+          <stop offset=".3" stop-color="#42ca85" />
+          <stop offset=".75" stop-color="#10ad82" />
+          <stop offset="1" stop-color="#067a64" />
+        </linearGradient>
+        <pattern id="scales" width="32" height="24" patternUnits="userSpaceOnUse">
+          <path
+            d="M0 0Q16 24 32 0M-16 12Q0 36 16 12Q32 36 48 12"
+            stroke="#0d836d"
+            stroke-width="3"
+            fill="none"
+          />
+          <path
+            d="M0 3Q16 27 32 3M-16 15Q0 39 16 15Q32 39 48 15"
+            stroke="#b4f98b"
+            stroke-width="2"
+            fill="none"
+          />
+        </pattern>
+        <pattern id="spine" width="50" height="44" patternUnits="userSpaceOnUse">
+          <path
+            d="M-7 38Q14 10 39 6Q29 26 52 34L45 47H0Z"
+            fill="url(#fin)"
+            stroke="#da8826"
+            stroke-width="2.3"
+          />
+        </pattern>
+        <symbol id="cloud" viewBox="0 0 90 40">
+          <path
+            d="M89 25Q71 12 66 23C69 8 48 0 42 16C36 10 23 14 25 23C15 18 10 29 1 27Q13 35 29 30C35 43 54 34 54 30Q70 36 89 25"
+            fill="#fff8d0"
+            stroke="#fff"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M15 28Q29 22 33 28C45 39 54 27 46 24Q40 22 41 28M54 19Q60 15 63 24Q70 31 80 26"
+            fill="none"
+            stroke="#ffd47e"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="star" viewBox="0 0 32 32">
+          <path
+            d="M14 4Q16 0 18 4L21 10L28 11Q32 12 29 15L24 20L25 27Q26 31 22 29L16 26L10 29Q6 31 7 27L8 20L3 15Q0 12 4 11L11 10Z"
+            stroke="#e88e1e"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            fill="url(#fin)"
+          />
+          <path
+            d="M7 14 13 13 16 7"
+            stroke="#fff6ad"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <header>
+        <button id="picker" class="ivory" data-a="map" aria-label="选择关卡"></button>
+        <h1 aria-label="偏旁接龙">
+          <svg aria-hidden="true"><use href="#cloud" /></svg><span data-t="偏旁">偏旁</span
+          ><span data-t="接龙">接龙</span><svg aria-hidden="true"><use href="#cloud" /></svg>
+        </h1>
+        <div class="controls">
+          <button class="ivory" id="audioButton" data-a="audio"></button
+          ><button class="ivory" data-a="help" aria-label="玩法说明" id="help">?</button>
+        </div>
+      </header>
+      <div class="game">
+        <section class="stage" aria-label="我的接龙">
+          <picture class="buddy"
+            ><source media="(max-width:760px)" srcset="./assets/small.webp" />
+            <img src="./assets/dragon.webp" alt="小青龙" fetchpriority="high" draggable="false"
+          /></picture>
+          <div id="talk" role="status"></div>
+          <div class="snake">
+            <svg class="tail" aria-hidden="true" viewBox="0 0 172 140">
+              <g stroke-linejoin="round" stroke-linecap="round">
+                <path
+                  d="M58 91Q94 84 103 49Q109 18 145 8Q125 29 138 47Q148 59 166 32Q170 69 147 85L157 84Q143 107 100 100L69 113Z"
+                  fill="url(#fin)"
+                  stroke="#df7f1d"
+                  stroke-width="3"
+                />
+                <path d="M108 84Q122 67 121 42Q128 61 151 59Q139 82 108 84" fill="#ffed7f" />
+                <path
+                  d="M0 48Q70 45 80 57Q104 71 134 65Q119 112 68 110H0Z"
+                  fill="url(#body)"
+                  stroke="#117d60"
+                  stroke-width="3"
+                />
+                <path
+                  d="M0 94Q93 116 134 65Q123 99 90 107L0 112"
+                  fill="#ffe776"
+                  stroke="#12805e"
+                  stroke-width="3"
+                />
+                <path d="M69 78q10 12 17 0m-3 9q10 9 17-2" stroke="#b3ed86" stroke-width="3" fill="none" />
+              </g></svg
+            ><svg class="strip" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 740 108">
+              <rect x="1" y="0" width="738" height="41" fill="url(#spine)" />
+              <rect
+                x="1"
+                y="24"
+                width="738"
+                height="68"
+                rx="31"
+                fill="#ffdf7a"
+                stroke="#127b61"
+                stroke-width="3.5"
+              />
+              <rect
+                x="1"
+                y="22"
+                width="738"
+                height="57"
+                rx="27"
+                fill="url(#body)"
+                stroke="#148260"
+                stroke-width="3"
+              />
+              <rect x="1" y="25" width="738" height="52" rx="27" fill="url(#scales)" opacity=".58" />
+              <path d="M40 27H696" stroke="#d4ff8c" stroke-width="3" opacity=".7" />
+            </svg>
+            <div id="chain"></div>
+          </div>
+        </section>
+        <section class="scroll" aria-label="选字接龙">
+          <div class="rod"></div>
+          <div class="rod right"></div>
+          <div class="bar">
+            <div class="score">
+              <svg class="star" aria-hidden="true"><use href="#star" /></svg>得分 <b id="score">0</b>
+            </div>
+            <div id="count"></div>
+            <button id="hint" data-a="hint"></button>
+          </div>
+          <div id="tiles"></div>
+        </section>
+        <nav id="nav" aria-label="游戏工具"></nav>
+      </div>
+      <footer style="visibility:hidden">
+        &ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;
+      </footer>
+    </main>
+    <div id="layer" hidden>
+      <div id="modal" role="dialog" aria-modal="true" aria-labelledby="label"></div>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio preload="none" id="speech"></audio><audio preload="none" id="fx"></audio
+    ><noscript>请使用支持 JavaScript 的浏览器打开。</noscript>
+  </body>
+</html>

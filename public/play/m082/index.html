@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m082" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101936" />
+    <meta
+      name="description"
+      content="和小狐狸侦探一起，在星光车站、秘密花房和观星台寻找线索。排除不可能的选项，解开 30 个数学谜题。"
+    />
+    <title>数学推理侦探 · 星光谜案</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/d1fe34b2c529.css" />
+    <script defer src="./assets/3ffcd0466f5a.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="stage">
+      <div class="sky" aria-hidden="true">
+        <img id="view" alt="" fetchpriority="high" />
+        <div id="sparks"></div>
+      </div>
+      <header>
+        <h1>
+          <img
+            src="./art/9de0adad7218.webp"
+            width="800"
+            height="169"
+            alt="数学推理侦探"
+            fetchpriority="high"
+          />
+        </h1>
+        <nav aria-label="侦探工具">
+          <button id="book" class="navBtn" aria-label="案件簿"><i data-i="book"></i>案件簿</button
+          ><button id="pad" class="navBtn" aria-label="草稿纸" title="草稿纸">
+            <i data-i="pen"></i><span>草稿纸</span></button
+          ><button id="sound" class="navBtn" aria-label="游戏音效"></button>
+        </nav>
+      </header>
+      <main>
+        <section class="case" aria-label="案件线索">
+          <picture class="agent"
+            ><source media="(max-width:700px)" srcset="./art/02271db41ed0.webp" />
+            <img src="./art/aed2184a12ac.webp" alt="小狐狸侦探" width="490" height="519" fetchpriority="high"
+          /></picture>
+          <div class="headline">
+            <div class="meta"><b id="code"></b><span id="location"></span></div>
+            <h2 id="title"></h2>
+            <div id="lights"></div>
+          </div>
+          <div class="file">
+            <div class="ask">
+              <h3 id="question"></h3>
+              <button id="hear" class="listen"></button>
+            </div>
+            <div id="clues"></div>
+          </div>
+        </section>
+        <section class="decision" aria-label="排除选项">
+          <div class="direction"><div id="feedback" aria-live="polite"></div></div>
+          <div id="items"></div>
+          <div class="controls">
+            <button id="reset" class="secondary"><i data-i="undo"></i>重置</button
+            ><button id="submit" class="gold" disabled><i data-i="lens"></i>提交推理</button
+            ><button id="hint" class="secondary"><i data-i="light"></i>提示</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="shade" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="caption" tabindex="-1"></section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <div id="burst" aria-hidden="true"></div>
+  </body>
+</html>

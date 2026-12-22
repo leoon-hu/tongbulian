@@ -25,6 +25,8 @@ const subjects = SUBJECTS.map((sub) => {
 })
 const contactOpen = ref(false)
 const shareStore = useShareStore()
+// 活动乐园入口卡上的三张封面（P4）：直接写编号，不为它把整张活动表带进首屏
+const PARK_COVERS = ['m065', 'm091', 'c063'].map((id) => `${import.meta.env.BASE_URL}play/covers/${id}.webp`)
 const promo = ref<InstanceType<typeof PromoVideo>>()
 
 function tapSubject(sub: SubjectMeta): void {
@@ -77,6 +79,16 @@ function tapSubject(sub: SubjectMeta): void {
           <span class="go"><UiIcon name="arrow" /></span>
         </button>
       </div>
+      <RouterLink class="park-link" to="/play">
+        <span class="park-covers" aria-hidden="true">
+          <span v-for="src in PARK_COVERS" :key="src"><img :src="src" width="256" height="256" alt="" loading="lazy" draggable="false" /></span>
+        </span>
+        <span class="card-info">
+          <span class="card-title">{{ ui('play.park') }}</span>
+          <span class="range">{{ ui('play.parkTeaser') }}</span>
+        </span>
+        <span class="go"><UiIcon name="arrow" /></span>
+      </RouterLink>
     </section>
 
     <section class="about">
@@ -270,6 +282,52 @@ function tapSubject(sub: SubjectMeta): void {
 .card.soon {
   opacity: .65;
   cursor: not-allowed;
+}
+/* 活动乐园（P4）：横着一条，和四张学科卡同一套描边和底边 */
+.park-link {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  margin-top: clamp(14px, 1.9vw, 24px);
+  padding: 12px clamp(14px, 1.8vw, 22px);
+  border: 2px solid var(--c-edge);
+  border-radius: 24px;
+  background: var(--c-paper);
+  box-shadow: 0 4px 0 var(--c-edge);
+}
+.park-link .card-info {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+}
+.park-covers {
+  flex: none;
+  display: flex;
+}
+/* 封面上方印着名字，只露出下面的插画 */
+.park-covers span {
+  position: relative;
+  width: clamp(56px, 8.4vw, 92px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 16px;
+}
+.park-covers img {
+  position: absolute;
+  top: -41%;
+  left: -6%;
+  width: 112%;
+  height: auto;
+}
+.park-covers span + span {
+  margin-left: -14px;
+}
+.park-covers span:nth-child(1) { transform: rotate(-5deg); }
+.park-covers span:nth-child(3) { transform: rotate(5deg); }
+.park-link:active {
+  transform: translateY(3px);
+  box-shadow: var(--shadow-press);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card.live:hover {

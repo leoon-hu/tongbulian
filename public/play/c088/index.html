@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c088" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>小芽学堂 · 一二年级语文数学</title>
+    <meta name="theme-color" content="#fffdf5" />
+    <meta
+      name="description"
+      content="和小兔一起练习语文、数学。听音识字、读句子、口算和应用题，适合一二年级。"
+    />
+    <link rel="icon" href="data:," />
+    <link href="./assets/sprout.css?v=24c33e0d2bd5" rel="stylesheet" />
+    <script defer src="./assets/sprout.js?v=b2fc36c615de"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header><nav class="wrap" aria-label="学堂导航" id="nav"></nav></header>
+    <main class="wrap">
+      <div id="home">
+        <section class="hero" aria-label="每日挑战">
+          <picture
+            ><source media="(max-width:700px)" srcset="./art/mini.webp" />
+            <img
+              src="./art/banner.webp"
+              alt="小兔和小鸡坐在草地上一起读书"
+              draggable="false"
+              fetchpriority="high"
+          /></picture>
+          <div class="copy">
+            <h1>一起<span>学习</span>吧！<i aria-hidden="true"></i></h1>
+            <div id="daily"></div>
+          </div>
+        </section>
+        <div id="lanes"></div>
+      </div>
+      <div id="exercise" hidden></div>
+    </main>
+    <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    <div id="mask" hidden>
+      <section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading" tabindex="-1"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="voice" preload="none"></audio><audio id="effect" preload="none"></audio
+    ><noscript>请用开启 JavaScript 的浏览器打开小芽学堂。</noscript>
+  </body>
+</html>

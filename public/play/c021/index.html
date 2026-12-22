@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c021" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fff3dc" />
+    <title>古诗小状元</title>
+    <meta name="description" content="一至六年级古诗词趣味闯关。接诗句、听古诗、填诗字、认作者、读懂诗意。" />
+    <link rel="preload" as="image" href="./art/short.webp" media="(max-width:720px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./art/hero.webp" media="(min-width:721px)" fetchpriority="high" />
+    <link rel="stylesheet" href="./assets/game.css?v=f159d76f401e" />
+    <script defer src="./assets/game.js?v=d537e26f0377"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="app">
+      <main id="home">
+        <header>
+          <picture
+            ><source media="(max-width:720px)" srcset="./art/short.webp" />
+            <img id="banner" alt="" src="./art/hero.webp" fetchpriority="high"
+          /></picture>
+          <div class="top wrap">
+            <button id="rank" class="pill" data-do="rank"></button>
+            <div class="tools">
+              <button class="pill" data-do="books"><i data-i="book"></i>诗词馆</button
+              ><button class="pill" data-do="errors">
+                <i data-i="write"></i>错题本<span class="badge" hidden></span></button
+              ><button class="pill round" data-do="sound" aria-label="开关音效"></button
+              ><button class="pill round" data-do="help" aria-label="玩法说明"><i data-i="help"></i></button>
+            </div>
+          </div>
+          <div class="wrap billboard">
+            <div class="heading">
+              <h1><img src="./assets/logo.webp" alt="古诗小状元" /></h1>
+              <p>读古诗<span></span>闯六关<span></span>夺状元</p>
+              <button class="start" id="start" data-do="begin">
+                <i data-i="play"></i><strong>开始闯关</strong>
+              </button>
+            </div>
+          </div>
+        </header>
+        <div class="wrap lobby">
+          <nav id="grades" aria-label="选择年级"></nav>
+          <div class="sectiontitle">
+            <h2><i data-i="flag"></i>闯关地图</h2>
+            <div class="progress">
+              <span id="cleared"></span>
+              <div id="path"></div>
+            </div>
+          </div>
+          <div id="levels"></div>
+        </div>
+      </main>
+      <main id="main" hidden></main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="overlay" hidden>
+      <section role="dialog" id="modal" aria-modal="true" aria-labelledby="caption">
+        <div id="mhead">
+          <button data-do="prev" aria-label="返回" id="back"><i data-i="left"></i></button>
+          <h2 id="caption"></h2>
+          <button id="close" data-do="close" aria-label="关闭"><i data-i="cross"></i></button>
+        </div>
+        <div id="content"></div>
+      </section>
+    </div>
+    <div id="msg" role="status" hidden></div>
+    <noscript>请用支持 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

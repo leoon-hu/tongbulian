@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m102" data-subject="math" data-paper data-masthead>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#effaff" />
+    <title>速度小课堂 · 速度、时间与路程</title>
+    <link rel="icon" href="./art/speed.webp" />
+    <link rel="preload" as="image" href="./art/shore.webp" />
+    <link rel="stylesheet" href="./assets/style.css?v=6767406ee3" />
+    <script defer src="./assets/app.js?v=6767406ee3"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header>
+      <div class="head">
+        <h1><img alt="速度小课堂" src="./art/title.webp" fetchpriority="high" /></h1>
+        <nav aria-label="学习模式">
+          <button data-act="mode" data-v="0"><i data-icon="car"></i>行驶演示</button
+          ><button data-act="mode" data-v="1"><i data-icon="calc"></i>公式解题</button
+          ><button data-act="mode" data-v="2"><i data-icon="trophy"></i>闯关练习</button>
+        </nav>
+        <div class="tools">
+          <button data-act="book" id="book"><i data-icon="book"></i>错题本<b hidden id="badge"></b></button
+          ><button data-act="sound" aria-label="音效开关" id="sound"></button
+          ><button data-act="help" aria-label="玩法说明" title="玩法说明"><i data-icon="help"></i></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="lab" aria-label="行驶演示">
+        <div class="subbar">
+          <div class="tabs" role="group" aria-label="行驶方式">
+            <button data-act="scene" data-v="0"><i data-icon="straight"></i>单车行驶</button
+            ><button data-act="scene" data-v="1"><i data-icon="meet"></i>两车相遇</button
+            ><button data-act="scene" data-v="2"><i data-icon="pursuit"></i>同向追及</button>
+          </div>
+          <div id="formula"></div>
+        </div>
+        <div class="simulation paper">
+          <div class="world" id="world">
+            <div class="sky"></div>
+            <div class="hud">
+              <span><i data-icon="time"></i><small>用时</small><b id="clock"></b></span
+              ><span><i data-icon="route"></i><small id="distName">已行</small><b id="distance"></b></span>
+            </div>
+            <div id="signs"></div>
+            <div class="asphalt">
+              <div class="stripes"></div>
+              <div class="lines"></div>
+            </div>
+            <div class="vehicle van">
+              <img class="ride" alt="黄色小巴" src="./art/van.webp" fetchpriority="high" />
+            </div>
+            <div class="vehicle blue"></div>
+            <div id="end" aria-live="polite"></div>
+          </div>
+          <div class="transport">
+            <button data-act="play" id="play" class="primary"></button
+            ><button class="soft" data-act="rewind" id="rewind" title="回到起点" aria-label="回到起点">
+              <i data-icon="reset"></i>
+            </button>
+            <div class="scrub">
+              <input
+                id="seek"
+                type="range"
+                min="0"
+                max="10000"
+                value="0"
+                step="1"
+                aria-label="拖动查看行驶过程"
+              />
+              <div id="ticks" aria-hidden="true"></div>
+            </div>
+            <button class="soft" id="rate" data-act="rate" aria-label="播放倍速"></button>
+          </div>
+        </div>
+        <div id="params"></div>
+        <div id="insight"></div>
+      </section>
+      <section id="solver" aria-label="公式解题" hidden></section>
+      <section id="practice" aria-label="闯关练习" hidden></section>
+    </main>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div id="notice" role="status"></div>
+    <noscript>请开启 JavaScript 来使用速度小课堂。</noscript>
+  </body>
+</html>

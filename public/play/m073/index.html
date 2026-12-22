@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="m073" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f1ff" />
+    <meta
+      name="description"
+      content="和小狐狸一起搭图形、看周期、验证运算规律、寻找反例。小学数学互动实验。"
+    />
+    <title>数学规律实验室 · 小学数学</title>
+    <link rel="icon" href="art/fox.webp" />
+    <link rel="stylesheet" href="lab.css?v=7b5b152b23" />
+    <script src="lab.js?v=7058700e5b" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="doodles" aria-hidden="true"></div>
+    <main>
+      <header>
+        <h1>
+          <img width="98" height="98" src="art/fox.webp" alt="" fetchpriority="high" /><span
+            >数学规律<em>实验室</em></span
+          >
+        </h1>
+        <div class="tools">
+          <button data-act="book" class="books" aria-label="打开实验册" data-icon="book">实验册</button
+          ><button data-act="help" aria-label="游戏说明" data-icon="help" title="游戏说明"></button
+          ><button data-act="sound" id="sound"></button>
+        </div>
+      </header>
+      <nav id="tabs" aria-label="规律分类"></nav>
+      <section class="lab">
+        <div class="cap">
+          <button data-act="book" id="title" title="更换实验"></button
+          ><button id="total" data-act="book" aria-label="查看收集的实验星"></button>
+        </div>
+        <div class="room">
+          <section id="work" aria-label="互动实验台">
+            <div id="graph">
+              <div id="legend"></div>
+              <div id="drawing"></div>
+              <div id="stepper"></div>
+            </div>
+            <div id="record"></div>
+          </section>
+          <section id="challenge" aria-label="我的猜想">
+            <div id="phase"></div>
+            <div id="task"></div>
+            <div id="note" aria-live="polite"></div>
+            <div id="buttons"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <div class="mask" id="mask" hidden>
+      <article id="modal" role="dialog" aria-modal="true" aria-labelledby="heading" tabindex="-1"></article>
+    </div>
+  </body>
+</html>

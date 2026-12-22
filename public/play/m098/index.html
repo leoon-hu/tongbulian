@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m098" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#6acfff" />
+    <title>数字找家 · 森林小镇</title>
+    <meta
+      name="description"
+      content="帮小动物把数字送回家。练习数数、相邻数、单双数、比大小、凑整与四则运算。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/style.css?v=064b183016" />
+    <script defer src="./assets/reader.js?v=11a76348c1"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main>
+      <picture class="land"
+        ><source media="(max-aspect-ratio:4/5)" srcset="./art/phone.webp" />
+        <img src="./art/valley.webp" fetchpriority="high" draggable="false" alt=""
+      /></picture>
+      <header>
+        <div id="wallet"></div>
+        <h1 aria-label="数字找家"><span data-t="数字">数字</span><span data-t="找家">找家</span><i></i></h1>
+        <div id="tools"></div>
+      </header>
+      <section id="status" aria-label="本关进度"></section>
+      <div id="mission"></div>
+      <section id="houses" aria-label="小屋和门牌"></section>
+      <div id="comment" role="status" aria-live="polite"></div>
+      <section id="cards" aria-label="等待回家的小动物"></section>
+      <nav id="nav" aria-label="游戏工具"></nav>
+      <noscript>请打开浏览器的 JavaScript 功能。</noscript>
+    </main>
+    <div id="modal" hidden></div>
+    <div id="drag" aria-hidden="true"></div>
+    <div id="toast" hidden role="status"></div>
+    <div id="confetti" aria-hidden="true"></div>
+    <audio id="sound" preload="none" playsinline></audio><audio id="voice" preload="none" playsinline></audio>
+  </body>
+</html>

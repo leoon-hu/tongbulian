@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m103" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#47c7f8" />
+    <title>算式过山车 · 数学游乐园</title>
+    <meta name="description" content="和小狐狸一起坐过山车，练习加减乘除，算对五步到终点。" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/style.css?v=91aab0c2e9" />
+    <script src="./assets/reader.js?v=38227f9000" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main>
+      <section class="sky">
+        <picture
+          ><source media="(max-width:800px)" srcset="./art/small.webp" />
+          <img id="park" src="./art/park.webp" alt="" fetchpriority="high"
+        /></picture>
+        <header>
+          <div id="scores"></div>
+          <h1 aria-label="算式过山车">
+            <i></i><span data-t="算式">算式</span><span data-t="过山车">过山车</span><i></i>
+          </h1>
+          <div id="tools"></div>
+        </header>
+        <div id="ride" aria-hidden="true">
+          <svg id="rail" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="coins"></div>
+          <div id="cart">
+            <img src="./art/fox.webp" draggable="false" alt="过山车上的小狐狸" width="316" height="289" />
+          </div>
+        </div>
+      </section>
+      <section id="desk" aria-label="算式闯关">
+        <div id="board"></div>
+        <nav id="actions" aria-label="游戏工具"></nav>
+      </section>
+      <noscript>请使用支持 JavaScript 的浏览器。</noscript>
+    </main>
+    <div id="pop" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <div id="confetti" aria-hidden="true"></div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="sound" preload="none" playsinline></audio>
+  </body>
+</html>

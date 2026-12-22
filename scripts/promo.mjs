@@ -3,7 +3,7 @@
  * 声音由那一页用 OfflineAudioContext 渲染（背景乐、音效、旁白），旁白用 Edge 神经语音（edge-tts，同 npm run audio）合成。
  * 产出 src/assets/promo/promo-<zh|en>.mp4（1280×720、30 帧、H.264 + AAC、响度 -16 LUFS，约 1.5 MB）与首页封面
  * promo-<zh|en>.webp，首页的 components/ui/PromoVideo.vue 引用（构建时带内容哈希进 dist/assets/，不进预缓存）。
- * 片尾的知识点数、年级、学科取自目录（同 npm run og），网址取自 .env 的 SITE_URL：加了年级 / 学科后重跑一次。
+ * 片尾的知识点数、年级、学科取自目录、活动数取自学习活动表（同 npm run og），网址取自 .env 的 SITE_URL：加了年级 / 学科 / 活动后重跑一次。
  * 用法：npm run promo [-- zh|en]。需要 Chrome（环境变量 CHROME 可改路径）、ffmpeg（环境变量 FFMPEG、PATH 里的，或 Python 包
  * imageio-ffmpeg 自带的）、edge-tts 并联网；字幕用 macOS 的圆体（Yuanti SC）。合成的旁白缓存在系统临时目录 tongbulian-promo-tts。
  */
@@ -67,7 +67,7 @@ function loudness(wav) {
   return `measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}`
 }
 
-// 片尾的数：知识点数、年级、学科（同首页的 SEO 文案）
+// 片尾的数：知识点数、年级、学科（同首页的 SEO 文案）、学习活动数
 const env = loadEnv('production', process.cwd(), '')
 const site = (env.SITE_URL ?? '').replace(/^https?:\/\//, '').replace(/\/+$/, '')
 const server = await createServer({
@@ -81,10 +81,12 @@ try {
   const runner = createServerModuleRunner(server.environments.ssr)
   const { homeMeta } = await runner.import('/src/seo/site.ts')
   const { liveCourses } = await runner.import('/src/engine/catalog.ts')
+  const { activityCounts } = await runner.import('/src/content/play/index.ts')
   const courses = liveCourses()
   const grades = [...new Set(courses.map((c) => Number(c.grade.id.slice(1))))].sort((a, b) => a - b)
   const query = new URLSearchParams({
     kp: String(homeMeta().kpCount),
+    acts: String(activityCounts().all),
     grades: `${grades[0]}-${grades[grades.length - 1]}`,
     subjects: [...new Set(courses.map((c) => c.subject.id))].join(','),
     site,

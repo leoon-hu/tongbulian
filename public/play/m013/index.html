@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="m013" data-subject="math" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#162da1" />
+    <title>乘法计算星球 · 小学数学</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/game.css?v=73ef788fcd" />
+    <script src="./assets/game.js?v=73ef788fcd" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="sky" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 4/5)" srcset="./assets/mobile.webp" />
+      <img src="./assets/sky.webp" alt="" fetchpriority="high"
+    /></picture>
+    <div id="app">
+      <header>
+        <h1>
+          <img class="pilot" src="./assets/pilot.webp" fetchpriority="high" alt="" /><img
+            class="logo"
+            src="./assets/title.webp"
+            fetchpriority="high"
+            alt="乘法计算星球"
+          />
+        </h1>
+        <div class="hud">
+          <button data-act="record" id="record" class="orb" aria-label="学习记录">
+            <img src="./assets/star.webp" alt="" /><b id="score">0</b><span>颗星</span></button
+          ><button data-act="sound" class="orb" id="sound" aria-label="声音"></button
+          ><button data-act="help" class="orb" aria-label="玩法说明" title="怎么玩">
+            <i data-icon="help"></i>
+          </button>
+        </div>
+      </header>
+      <nav aria-label="乘法课堂">
+        <button data-act="tab:0" aria-pressed="true"><i data-icon="dots"></i>看图算</button
+        ><button data-act="tab:1" aria-pressed="false"><i data-icon="calc"></i>列竖式</button
+        ><button data-act="tab:2" aria-pressed="false"><i data-icon="book"></i>背口诀</button
+        ><button data-act="tab:3" aria-pressed="false"><i data-icon="flag"></i>去闯关</button>
+      </nav>
+      <main id="panel"></main>
+    </div>
+    <dialog id="pop" aria-labelledby="cap"></dialog>
+    <div id="note" role="status"></div>
+    <div aria-live="polite" class="sr" id="reader"></div>
+    <div id="burst" aria-hidden="true"></div>
+    <noscript>请使用支持 JavaScript 的浏览器。</noscript>
+  </body>
+</html>

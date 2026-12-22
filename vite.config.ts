@@ -179,8 +179,8 @@ export default defineConfig(({ mode }) => {
           clientsClaim: true,
           globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,json}', 'assets/{meadow,subjects}-*.webp'],
           // 子目录里的 html 是给搜索引擎的静态页（<学科>/<年级>/…），og.png 是分享图、screenshots/ 是安装对话框的截图，
-          // qrcode-*.js 是大厅页的二维码库（多设备本来就要联网），version.json 是「检查更新」要现取的：都不进预缓存
-          globIgnores: ['*/**/*.html', '404.html', 'og.png', 'screenshots/**', '**/qrcode-*.js', 'version.json'],
+          // qrcode-*.js 是大厅页的二维码库（多设备本来就要联网），version.json 是「检查更新」要现取的，play/ 是学习活动（几百兆，打开哪个下哪个）：都不进预缓存
+          globIgnores: ['play/**', '*/**/*.html', '404.html', 'og.png', 'screenshots/**', '**/qrcode-*.js', 'version.json'],
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           navigateFallback: 'index.html',
           // 只有入口页那一个地址走回退：带目录的是静态页，带扩展名的是文件（sitemap.xml / robots.txt / og.png / 站长验证文件），

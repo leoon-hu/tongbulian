@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c020" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>古诗吐槽大会</title>
+    <meta name="theme-color" content="#ffcb49" />
+    <meta
+      name="description"
+      content="李白、杜甫、苏轼等九位诗人上台讲段子。听吐槽猜诗句，读懂原诗，轮到你上台！"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./art/694b871be39b.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="./art/ece878eeac23.webp" as="image" media="(orientation:portrait)" />
+    <link rel="preload" href="./art/7862bc27f300.webp" as="image" media="(orientation:landscape)" />
+    <link href="./assets/ffd91cc39034.css" rel="stylesheet" />
+    <script defer src="./assets/650eb2d846f5.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="back"
+      ><source media="(orientation:portrait)" srcset="./art/ece878eeac23.webp" />
+      <img alt="" src="./art/7862bc27f300.webp" draggable="false"
+    /></picture>
+    <main id="page">
+      <header>
+        <button class="tool" id="menu" data-do="menu"><i data-icon="list"></i><span>节目单</span></button>
+        <h1>
+          <img
+            src="./art/694b871be39b.webp"
+            width="965"
+            height="240"
+            alt="古诗吐槽大会"
+            fetchpriority="high"
+            draggable="false"
+          />
+        </h1>
+        <div class="tools">
+          <button class="tool" id="sound" data-do="sound" aria-label="关闭游戏音效"></button
+          ><button class="tool" data-do="help" aria-label="玩法说明"><i data-icon="help"></i></button>
+        </div>
+      </header>
+      <article id="game">
+        <section id="stage" aria-label="诗人说段子">
+          <div class="actor">
+            <img id="actor" alt="" draggable="false" fetchpriority="high" /><b id="poet"></b>
+          </div>
+          <div id="bubble">
+            <p id="joke" aria-live="polite"></p>
+            <div class="actions">
+              <button id="say" data-do="say"></button
+              ><button id="clap" data-do="clap"><i data-icon="clap"></i>鼓掌</button>
+            </div>
+          </div>
+        </section>
+        <section id="panel" aria-label="听吐槽猜古诗">
+          <div class="heading">
+            <button data-do="menu" id="number" aria-label="查看节目单"></button>
+            <h2 id="question"></h2>
+            <button data-do="score" id="score" aria-label="查看成绩"></button>
+          </div>
+          <div id="answers"></div>
+          <p role="status" hidden id="feedback"></p>
+          <nav>
+            <button id="read" data-do="read"><i data-icon="book"></i>听原诗</button
+            ><button id="write" data-do="write"><i data-icon="mic"></i>我来吐槽</button
+            ><button id="next" class="red" data-do="next"></button>
+          </nav>
+        </section>
+      </article>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <div id="shade" hidden>
+      <section id="modal" role="dialog" aria-modal="true" aria-labelledby="title" tabindex="-1"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="audio" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio
+    ><noscript>请用支持 JavaScript 的浏览器打开古诗吐槽大会。</noscript>
+  </body>
+</html>

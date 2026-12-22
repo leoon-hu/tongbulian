@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c090" data-subject="chinese">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#b4eddf" />
+    <meta
+      name="description"
+      content="来竹林书院玩语文消消乐。成语、诗词、作品与作者、近义词和反义词，单人闯关、同屏双人对战，支持自建题库与 Excel 导入。"
+    />
+    <title>语文消消乐</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css?v=5091efb23f" />
+    <script defer src="app.js?v=f0e4e77ca8"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="land"
+      ><source media="(orientation:portrait)" srcset="img/phone.webp?v=220531efdf" />
+      <img src="img/hill.webp?v=579db6a33f" alt="" fetchpriority="high"
+    /></picture>
+    <div id="app">
+      <div id="hall">
+        <header class="tools">
+          <div>
+            <button class="paper" data-a="teacher"><i data-icon="edit"></i>教师题库</button
+            ><button class="paper" data-a="mistakes">
+              <i data-icon="book"></i>错题本<span id="red" hidden></span>
+            </button>
+          </div>
+          <div>
+            <button class="circle" data-a="sound" aria-label="切换音效"></button
+            ><button class="circle" data-a="help" aria-label="玩法说明"><i data-icon="help"></i></button>
+          </div>
+        </header>
+        <main class="home">
+          <h1>
+            <picture
+              ><source media="(max-width:650px)" srcset="img/small.webp?v=9d65fa646a" />
+              <img src="img/title.webp?v=db684ad771" alt="语文消消乐" fetchpriority="high"
+            /></picture>
+          </h1>
+          <section id="tray" class="tray">
+            <h2 class="topic"><span></span>选择题库<span></span></h2>
+            <div id="banks" role="group" aria-label="选择题库"></div>
+            <div id="progress"></div>
+            <div class="launch">
+              <button class="mainbtn" data-a="go"><i data-icon="play"></i>单人闯关</button
+              ><button class="mainbtn blue" data-a="vs"><i data-icon="duo"></i>双人对战</button>
+            </div>
+          </section>
+        </main>
+      </div>
+      <main id="game" hidden></main>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </div>
+    <div id="layer" hidden>
+      <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="dlgtitle" tabindex="-1"></div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <div id="particles" aria-hidden="true"></div>
+    <input type="file" id="pick" accept=".xlsx,.csv,.tsv,.txt" hidden />
+  </body>
+</html>

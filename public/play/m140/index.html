@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m140" data-subject="math" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1230" />
+    <title>指令大作战 · 数学逻辑闯关</title>
+    <link rel="icon" href="./art/head.webp" />
+    <link rel="preload" as="image" href="./art/0.webp" />
+    <link rel="stylesheet" href="./assets/base.css?v=c8726f7f8d" />
+    <script defer src="./assets/main.js?v=c8726f7f8d"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img src="./art/logo.webp" alt="指令大作战" fetchpriority="high" /></h1>
+        <nav>
+          <button class="points" data-do="map" aria-label="查看星星和关卡">
+            <i data-icon="star"></i><strong id="points">0</strong><span>/ 30</span></button
+          ><button class="map" data-do="map" aria-label="关卡地图">
+            <i data-icon="map"></i><span>关卡地图</span></button
+          ><button data-do="help" aria-label="游戏玩法" title="游戏玩法"><i data-icon="help"></i></button
+          ><button data-do="sound" aria-label="音效" id="sound"></button>
+        </nav>
+      </header>
+      <section class="mission" aria-label="数学任务">
+        <div class="cover"></div>
+        <img id="scene" alt="" fetchpriority="high" />
+        <div class="brief">
+          <div class="title">
+            <button data-do="map" class="level"><i data-icon="flag"></i><b id="level"></b></button>
+            <h2 id="name"></h2>
+            <button id="voice" data-do="voice" aria-label="朗读题目" title="朗读题目">
+              <i data-icon="speak"></i>
+            </button>
+          </div>
+          <p id="question"></p>
+        </div>
+      </section>
+      <div class="columns">
+        <section class="panel source">
+          <div class="row">
+            <h2><i data-icon="stack"></i>待选指令</h2>
+            <span class="guide">点击或拖动添加</span
+            ><button data-do="another" class="another" title="换一组数字">
+              <i data-icon="shuffle"></i>换一题
+            </button>
+          </div>
+          <div id="bank" class="grid"></div>
+        </section>
+        <section class="panel sequence">
+          <div class="row">
+            <h2><i data-icon="list"></i>执行序列</h2>
+            <span class="guide">拖动调整顺序</span><span id="count"></span>
+          </div>
+          <div id="queue" class="grid"></div>
+        </section>
+      </div>
+      <div class="actions">
+        <button data-do="reset"><i data-icon="reset"></i>重置</button
+        ><button data-do="undo"><i data-icon="undo"></i>撤销</button
+        ><button data-do="hint"><i data-icon="idea"></i>提示</button
+        ><button data-do="run" id="run"><i data-icon="play"></i>运行程序</button>
+      </div>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="modal" aria-labelledby="heading"></dialog>
+    <noscript>请开启 JavaScript 后开始游戏。</noscript>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m114" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <title>小小统计员 · 小学数学统计与调查</title>
+    <link rel="preload" as="image" href="./images/e4d71f1f04da.webp" />
+    <link rel="preload" as="image" href="./images/9e711f8a2138.webp" />
+    <link rel="preload" as="image" href="./images/472039d3fb6d.webp" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#c2efff" />
+    <meta
+      name="description"
+      content="点图计数、画正字、填写统计表、画条形统计图、看图答题。还可以制作自己的调查报告。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='23' width='12' height='21' fill='%23ffaa12' rx='4'/%3E%3Crect x='18' y='12' width='12' height='32' fill='%231acc9b' rx='4'/%3E%3Crect x='33' y='3' width='12' height='41' fill='%232787fd' rx='4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./assets/120f0227748f.css" />
+    <script defer src="./assets/c9670ed61be4.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg width="0" height="0" class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="mission" viewBox="0 0 24 24">
+        <path d="M5 21V4Q8 2 13 4T21 4L20 14Q17 16 12 14T5 14M2 21H9" />
+      </symbol>
+      <symbol id="edit" viewBox="0 0 24 24">
+        <path
+          d="M11 4H5Q3 4 3 7V18Q3 21 6 21H17Q20 21 20 18V13M16 4L20 8M9 16L10 11 18 3Q19 2 20 3L22 5Q23 6 21 8L13 15Z"
+        />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <rect x="5" y="3" rx="3" width="16" height="18" />
+        <path d="M3 8H7M3 15H7M11 9H17M11 14H15" />
+      </symbol>
+      <symbol id="help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M9 9C9 4.9 16 5.4 15 9.5C14.6 11 12 11.4 12 13.3M12 17V17.1" stroke-width="2.6" />
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor" />
+        <path d="M16 8Q20 12 16 16M19 5Q26 12 19 19" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24">
+        <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor" />
+        <path d="M16 10L21 15M21 10L16 15" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M4 12L10 18 20 6" stroke-width="3.2" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M5 9L12 16 19 9" stroke-width="3" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M4 12H20L13 5M20 12L13 19" stroke-width="2.8" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5.5 18M3 4V10H9" /></symbol>
+      <symbol id="hand" viewBox="0 0 24 24">
+        <path
+          d="M9 13V6A1.7 1.7 0 0 1 12.4 6V11L14 10A1.6 1.6 0 0 1 16 11L18 11A1.5 1.5 0 0 1 19.5 12.4Q22 12.4 22 14.5L21 19Q20 22 17 22H11Q8 22 7 20L4 15Q3 11 6.4 13L9 15ZM5.5 9A5.6 5.6 0 1 1 16 7"
+          stroke-width="1.9"
+        />
+      </symbol>
+      <symbol id="bulb" viewBox="0 0 24 24">
+        <path d="M9 17Q9 15 6.7 13A7.5 7.5 0 1 1 17.3 13Q15 15 15 17Z" fill="#ffe368" />
+        <path d="M10 21H14M9 9Q9 6 12 6" />
+      </symbol>
+      <symbol id="clipboard" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="18" rx="3" fill="#e3f4ff" />
+        <rect x="8.5" y="2" width="7" height="4" rx="1.5" fill="#fff" />
+        <path d="M8 11H16M8 16H13" />
+      </symbol>
+      <symbol id="graph" viewBox="0 0 24 24">
+        <path d="M3 21H21M6 17V12M12 17V5M18 17V9" stroke-width="3.2" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19" stroke-width="3" /></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12H19" stroke-width="3" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M3 16V20Q3 21 5 21H19Q21 21 21 20V16M12 3V16M6 10L12 16 18 10" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M11 2Q12 0 13 2L16 8 22 9Q24 9.5 22 11.5L18 16 19 22 12 19 5 22 6 16 2 11.5Q0 9.5 2 9L8 8Z"
+          stroke-width="1"
+        />
+      </symbol>
+      <symbol id="trophy" viewBox="0 0 24 24">
+        <path d="M7 6H2Q2 14 9 13M17 6H22Q22 14 15 13M7 21H17M12 14V21" />
+        <path d="M6 3H18V9A6 6 0 0 1 6 9Z" fill="#ffdc56" />
+      </symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M15 5L8 12 15 19" stroke-width="2.7" /></symbol>
+    </svg>
+    <div class="scenery"></div>
+    <div class="app">
+      <header>
+        <h1>
+          <i class="brand" aria-hidden="true"><b></b><b></b><b></b></i><span>小小<em>统计员</em></span>
+        </h1>
+        <nav aria-label="功能区">
+          <button data-act="page" data-n="0" aria-current="page">
+            <svg class="ic"><use href="#mission" /></svg>统计闯关</button
+          ><button data-act="page" data-n="1">
+            <svg class="ic"><use href="#edit" /></svg>自由调查</button
+          ><button data-act="page" data-n="2">
+            <svg class="ic"><use href="#book" /></svg>学习记录
+          </button>
+        </nav>
+        <div class="tools">
+          <button data-act="sound" aria-label="关闭音效">
+            <svg class="ic"><use id="soundicon" href="#speaker" /></svg></button
+          ><button data-act="help" aria-label="使用帮助">
+            <svg class="ic"><use href="#help" /></svg>
+          </button>
+        </div>
+      </header>
+      <main id="main"></main>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialog-title"><section id="popup"></section></dialog>
+    <noscript>请启用浏览器的 JavaScript 功能后使用。</noscript>
+  </body>
+</html>

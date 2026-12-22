@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c066" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5ed" />
+    <title>中小学古诗抽背</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="app.css?v=79470e854" />
+    <script defer src="app.js?v=128c8bae9"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body id="poetry">
+    <main>
+      <header class="hero">
+        <div id="scene"></div>
+        <div class="title">
+          <h1><span class="seal">中小学</span>古诗抽背</h1>
+          <button id="results">已背会 <b>0</b> 首</button>
+        </div>
+        <button id="sound" aria-label="关闭音效"></button>
+      </header>
+      <div class="range row between">
+        <nav class="row" aria-label="选择学段">
+          <button>小学</button><button>初中</button><button>高中</button>
+        </nav>
+        <label class="pick" data-i="down"><select id="grade" aria-label="选择年级或分册"></select></label>
+      </div>
+      <section id="paper">
+        <i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i>
+        <div class="upper row between">
+          <label class="pick" data-i="down"
+            ><select id="type" aria-label="抽背方式">
+              <option value="0">整首抽背</option>
+              <option value="1">接下一句</option>
+            </select></label
+          ><button id="review" data-i="note">待复习 <span></span></button>
+        </div>
+        <div id="reviewNotice" hidden>正在复习 <button id="leave">退出复习</button></div>
+        <article>
+          <div id="tagline"></div>
+          <h2 id="poemTitle"></h2>
+          <div class="credit row">
+            <p id="poet"></p>
+            <button id="listen" aria-label="听范读"></button>
+          </div>
+          <div class="rule"><i></i></div>
+          <div id="verse"></div>
+        </article>
+        <div id="aux" class="row"></div>
+        <div class="practice row"><button id="left"></button><button id="right"></button></div>
+      </section>
+      <div class="operate row">
+        <button id="catalog" data-i="book">诗词库</button
+        ><button id="random" data-i="shuffle">随机抽一首</button>
+      </div>
+      <div id="caption"></div>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <div id="shade" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="panelTitle" id="panel">
+        <header>
+          <h2 id="panelTitle"></h2>
+          <button id="close" data-i="close" aria-label="关闭"></button>
+        </header>
+        <div id="inside"></div>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

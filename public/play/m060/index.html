@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m060" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#62cfff" />
+    <title>身高排队 · 小学数学</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/game.css?v=7535e811f8" />
+    <script defer src="./assets/game.js?v=7535e811f8"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="bg" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 4/5)" srcset="./assets/phone.webp" />
+      <img src="./assets/yard.webp" alt="" fetchpriority="high"
+    /></picture>
+    <div id="app">
+      <header>
+        <button class="orb" data-do="record" id="record" aria-label="学习记录">
+          <i data-icon="star"></i><b id="score">0</b><span>颗星</span>
+        </button>
+        <h1><img src="./assets/logo.webp" fetchpriority="high" alt="身高排队" /></h1>
+        <div class="tools">
+          <button class="orb" data-do="sound" id="sound" aria-label="声音"></button
+          ><button class="orb" data-do="help" aria-label="玩法说明" title="玩法说明">
+            <i data-icon="help"></i>
+          </button>
+        </div>
+      </header>
+      <nav aria-label="玩法">
+        <button data-do="tab:0" aria-pressed="true"><i data-icon="sort"></i>排排队</button
+        ><button data-do="tab:1" aria-pressed="false"><i data-icon="group"></i>比身高</button
+        ><button data-do="tab:2" aria-pressed="false"><i data-icon="ruler"></i>读尺子</button>
+      </nav>
+      <main id="board" aria-label="身高小课堂"></main>
+    </div>
+    <dialog id="pop" aria-labelledby="title"></dialog>
+    <div id="tip" role="status"></div>
+    <div id="live" aria-live="polite" class="sr"></div>
+    <div id="confetti" aria-hidden="true"></div>
+    <noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
+  </body>
+</html>

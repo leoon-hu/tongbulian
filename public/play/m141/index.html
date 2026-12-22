@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m141" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1a65" />
+    <title>专注倒计时</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css?v=b5de7f8449" />
+    <script defer src="app.js?v=6cb4593034"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body data-state="idle" data-mode="length">
+    <div id="land" aria-hidden="true"></div>
+    <div class="flares" aria-hidden="true"></div>
+    <header>
+      <h1>
+        <button id="rename" aria-label="修改倒计时标题">
+          <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.2">
+              <circle cx="20" cy="22" r="14.2" />
+              <path d="M17 2.7h6m-3 0v4m11.5 4 2.7-3" />
+            </g>
+            <path
+              d="M20 12v10l6.8 4.7"
+              stroke="#ffc78e"
+              stroke-width="3.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <circle cx="20" cy="22" r="2.4" fill="#ffc78e" /></svg
+          ><span id="title">专注倒计时</span><i data-i="edit"></i>
+        </button>
+      </h1>
+      <nav>
+        <button id="sound" aria-label="铃声设置" class="glass"><i data-i="bell"></i><span>铃声</span></button
+        ><button id="full" aria-label="进入全屏" class="glass">
+          <i data-i="expand"></i><span>全屏</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="topline">
+        <div class="modes" role="group" aria-label="倒计时模式">
+          <button id="length" aria-pressed="true"><i data-i="timer"></i>按时长</button
+          ><button id="target" aria-pressed="false"><i data-i="calendar"></i>指定时间</button>
+        </div>
+        <div id="status" role="status"></div>
+      </div>
+      <div class="clock" aria-label="时、分、秒">
+        <div class="box">
+          <input
+            id="h"
+            autocomplete="off"
+            spellcheck="false"
+            type="text"
+            aria-label="小时"
+            enterkeyhint="next"
+            inputmode="numeric"
+            value="00"
+            maxlength="3"
+          /><span class="readout">00</span>
+          <div class="unit">
+            <button data-step="-1" aria-label="减一小时"><i data-i="minus"></i></button
+            ><label for="h">小时</label
+            ><button data-step="1" aria-label="加一小时"><i data-i="plus"></i></button>
+          </div>
+        </div>
+        <b class="colon" aria-hidden="true"></b>
+        <div class="box">
+          <input
+            id="m"
+            autocomplete="off"
+            spellcheck="false"
+            type="text"
+            aria-label="分钟"
+            enterkeyhint="next"
+            inputmode="numeric"
+            value="05"
+            maxlength="3"
+          /><span class="readout">05</span>
+          <div class="unit">
+            <button data-step="-1" aria-label="减一分钟"><i data-i="minus"></i></button
+            ><label for="m">分钟</label
+            ><button data-step="1" aria-label="加一分钟"><i data-i="plus"></i></button>
+          </div>
+        </div>
+        <b class="colon" aria-hidden="true"></b>
+        <div class="box">
+          <input
+            id="s"
+            autocomplete="off"
+            spellcheck="false"
+            type="text"
+            aria-label="秒"
+            enterkeyhint="go"
+            inputmode="numeric"
+            value="00"
+            maxlength="3"
+          /><span class="readout">00</span>
+          <div class="unit">
+            <button data-step="-1" aria-label="减一秒"><i data-i="minus"></i></button><label for="s">秒</label
+            ><button data-step="1" aria-label="加一秒"><i data-i="plus"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="presets" aria-label="常用时长">
+          <button data-min="1">1 分钟</button><button data-min="3">3 分钟</button
+          ><button data-min="5">5 分钟</button><button data-min="10">10 分钟</button
+          ><button data-min="15">15 分钟</button><button data-min="30">30 分钟</button>
+        </div>
+        <div class="dates">
+          <label for="date"
+            ><i data-i="calendar"></i><span id="daylabel"></span><i data-i="down"></i
+            ><input type="date" id="date" aria-label="结束日期" max="9999-12-31" /></label
+          ><button id="today">今天</button><button id="tomorrow">明天</button>
+        </div>
+        <div class="info">
+          <div id="progress"><b></b></div>
+          <div class="endline">
+            <button data-shift="-1" aria-label="减少一分钟"><i data-i="minus"></i>1 分钟</button
+            ><span id="eta"></span
+            ><button data-shift="1" aria-label="延长一分钟"><i data-i="plus"></i>1 分钟</button>
+          </div>
+        </div>
+        <button class="silence" id="silence"><i data-i="mute"></i>停止铃声</button>
+        <div class="doneText">本次倒计时已结束</div>
+      </div>
+      <div class="actions">
+        <button id="toggle"><i data-i="play"></i>开始倒计时</button
+        ><button class="glass" id="reset" aria-label="重置倒计时"><i data-i="reset"></i>重置</button>
+      </div>
+    </main>
+    <div id="toast" role="alert"></div>
+    <dialog id="panel" aria-labelledby="dtitle"></dialog>
+    <noscript>请用支持 JavaScript 的浏览器打开此页。</noscript>
+  </body>
+</html>

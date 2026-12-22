@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="m111" data-subject="math">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#cceca9" />
+    <title>物数对应小课堂</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/game.css?v=08bd4d0ee" />
+    <script defer src="./assets/game.js?v=08bd4d0ee"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="room" aria-hidden="true"
+      ><source media="(max-width:760px)" srcset="./assets/small.webp" />
+      <img alt="" fetchpriority="high" src="./assets/room.webp"
+    /></picture>
+    <div class="app">
+      <header>
+        <div class="hud">
+          <button data-act="levels" id="range" aria-haspopup="dialog"></button
+          ><button data-act="sound" id="sound" aria-label="声音"></button
+          ><button data-act="help" id="help" aria-label="玩法帮助" title="玩法帮助"></button>
+        </div>
+        <h1><img src="./assets/title.webp" alt="物数对应小课堂" fetchpriority="high" /></h1>
+      </header>
+      <nav aria-label="选择玩法">
+        <button data-act="count">
+          <svg viewBox="0 0 42 42" aria-hidden="true">
+            <g stroke="#ad5a27" stroke-width="1.7" stroke-linejoin="round">
+              <path
+                d="M14 23V10q0-6 6-4 2 1 2 4v9q4-4 7 0 5-2 6 3 5 0 4 7-1 6-5 9H17L6 27q-3-6 3-7z"
+                fill="#ffcb65"
+              />
+              <path fill="#62b0ef" d="M16 35h19v5H16z" />
+              <path
+                fill="none"
+                stroke="#fff"
+                stroke-linecap="round"
+                stroke-width="2.6"
+                d="m9 12-5-2m8-4L9 2m17 4 5-3m-4 9 6-1"
+              />
+            </g></svg
+          >数一数</button
+        ><button data-act="place">
+          <svg viewBox="0 0 42 42" aria-hidden="true">
+            <g stroke-width="1.5">
+              <rect x="2" y="21" width="17" height="17" rx="4" fill="#ffab40" stroke="#ca6e22" />
+              <rect x="22" y="21" width="17" height="17" rx="4" fill="#68c5f7" stroke="#3983ce" />
+              <rect x="12" y="2" width="17" height="17" rx="4" fill="#ff836c" stroke="#d8553f" />
+              <path d="M16 7h9M5 26h10m11 0h9" stroke="#fff6df" stroke-width="2.5" stroke-linecap="round" />
+            </g></svg
+          >摆一摆</button
+        ><button data-act="match">
+          <svg viewBox="0 0 42 42" aria-hidden="true">
+            <path
+              d="M9 10C35 10 8 32 32 32"
+              stroke="#5266ae"
+              stroke-width="5"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <circle cx="9" cy="10" r="7.5" fill="#ffb642" stroke="#df8732" stroke-width="2" />
+            <circle cx="33" cy="32" r="7" fill="#a089fd" stroke="#8060df" stroke-width="2" />
+            <path d="M7 8h2m21.5 22H33" stroke="#fff" stroke-width="3" stroke-linecap="round" /></svg
+          >连一连
+        </button>
+      </nav>
+      <main>
+        <picture id="teacher" aria-hidden="true"
+          ><source media="(max-width:1030px)" srcset="./assets/mini.webp" />
+          <img src="./assets/bunny.webp" alt=""
+        /></picture>
+        <div id="course"></div>
+        <div id="spark" aria-hidden="true"></div>
+      </main>
+    </div>
+    <dialog aria-labelledby="caption" id="dialog"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript>请在浏览器中打开并启用 JavaScript。</noscript>
+  </body>
+</html>

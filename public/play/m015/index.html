@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m015" data-subject="math" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#241066" />
+    <title>抽24点 · 数学魔法牌</title>
+    <meta
+      name="description"
+      content="抽四张牌，每张用一次，用加减乘除算出24。魔法兔和你一起挑战简单、进阶、高手三档，还能自己选四张牌来算。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/main.css?v=76024db273" />
+    <script defer src="./assets/main.js?v=c940876aa7"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="sky" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 9/10)" srcset="./assets/tall.webp?v=15d15d70bd" />
+      <img src="./assets/sky.webp?v=8d1761a289" alt="" fetchpriority="high"
+    /></picture>
+    <main id="game">
+      <header>
+        <div id="toolbar"></div>
+        <h1>
+          <img
+            src="./assets/title.webp?v=9adb846b14"
+            alt="抽24点"
+            fetchpriority="high"
+            width="900"
+            height="300"
+          />
+        </h1>
+        <div style="height: 2rem"></div>
+      </header>
+      <section id="board" aria-label="24点牌桌">
+        <div id="ribbon"></div>
+        <div id="hand" role="group" aria-label="选择数字"></div>
+        <div id="guide" aria-live="polite"></div>
+        <div id="operators" role="group" aria-label="运算符"></div>
+        <div id="actions"></div>
+      </section>
+    </main>
+    <div id="notice" hidden role="status"></div>
+    <div id="layer" hidden></div>
+    <noscript>请使用支持 JavaScript 的浏览器打开本游戏。</noscript>
+  </body>
+</html>

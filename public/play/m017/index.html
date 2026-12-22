@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m017" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffe8b0" />
+    <title>等量代换 · 甜点天平</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/daeff61a6370.css" />
+    <script defer src="./assets/4c67e3c44efa.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="bakery">
+      <picture class="sky" aria-hidden="true"
+        ><source media="(max-aspect-ratio:1/1)" srcset="./images/3eb5e5178f36.webp" />
+        <img src="./images/f3274813fd8b.webp" fetchpriority="high" alt=""
+      /></picture>
+      <div id="app">
+        <header>
+          <div id="map"></div>
+          <h1><img fetchpriority="high" src="./images/076f5a16db7c.webp" alt="等量代换" /></h1>
+          <div id="settings"></div>
+        </header>
+        <main>
+          <section id="mission" aria-label="本关线索与问题"></section>
+          <section id="bench" aria-label="甜点天平">
+            <div id="scale">
+              <div id="instrument" aria-hidden="true"></div>
+              <button type="button" id="left" class="pan" data-act="swap"></button
+              ><button type="button" id="right" class="pan" data-act="put"></button>
+            </div>
+          </section>
+          <section id="guide" role="status" aria-live="polite"></section>
+          <div id="controls"></div>
+        </main>
+        <nav id="tools" aria-label="练习工具"></nav>
+      </div>
+    </div>
+    <div id="shade" hidden>
+      <article id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading"></article>
+    </div>
+    <audio id="sound" preload="none" playsinline></audio
+    ><noscript>请在开启 JavaScript 的浏览器中打开等量代换。</noscript>
+  </body>
+</html>

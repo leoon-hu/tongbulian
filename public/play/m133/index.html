@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m133" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#73d6ff" />
+    <title>运算顺序迷宫 · 小学数学</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/507cf1e84724.css" />
+    <script defer src="./assets/d3f4ef1d6ce1.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture class="bg" aria-hidden="true"
+      ><source media="(max-aspect-ratio: 1/1)" srcset="./images/92aa4114e1e3.webp" />
+      <img alt="" src="./images/3f21ef119f49.webp" fetchpriority="high"
+    /></picture>
+    <div class="shell">
+      <header>
+        <nav aria-label="游戏导航">
+          <div id="primary"></div>
+          <div id="settings"></div>
+        </nav>
+        <h1>
+          <img
+            alt="运算顺序迷宫"
+            src="./images/4cf68e5c104e.webp"
+            width="914"
+            height="196"
+            fetchpriority="high"
+          />
+        </h1>
+      </header>
+      <main>
+        <section id="question" aria-label="当前题目">
+          <div id="stats"></div>
+          <button id="speak" data-act="speak" title="点算式听原题">
+            <strong id="math" aria-live="polite"></strong><span id="speaker"></span>
+          </button>
+        </section>
+        <div id="land" aria-label="寻宝迷宫">
+          <div id="maze">
+            <div id="links"></div>
+            <div id="tiles"></div>
+            <div id="cat"></div>
+          </div>
+        </div>
+        <div id="message" role="status"></div>
+        <div id="tools"></div>
+      </main>
+    </div>
+    <div id="shade" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="label"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio preload="none" id="fx" playsinline></audio><audio preload="none" id="speech" playsinline></audio
+    ><noscript>请使用能运行 JavaScript 的浏览器来玩运算顺序迷宫。</noscript>
+  </body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m083" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#05bbde" />
+    <title>数学消消乐 · 海底泡泡乐园</title>
+    <link rel="icon" href="./images/a460d88a1f.svg" />
+    <link rel="stylesheet" href="./assets/26a2da01b6.css" />
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main id="app">
+      <picture
+        ><source media="(max-aspect-ratio:1/1)" srcset="./images/cbab7f6780.webp" />
+        <img src="./images/a8063fd7ad.webp" fetchpriority="high" alt=""
+      /></picture>
+      <div class="drift" aria-hidden="true"></div>
+      <header>
+        <nav aria-label="游戏模式">
+          <button data-cmd="map" data-tab="adventure">
+            <svg
+              class="ic flag"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path fill="#fff7dd" d="M5 3v19m-2 0h5" />
+              <path fill="#ff694d" d="M6 4Q10 1 15 4q4 2 7 0l-3 5 3 5c-6 3-10-4-16 0Z" />
+            </svg>
+            闯关<span>模式</span></button
+          ><button data-cmd="practice" data-tab="practice">
+            <svg
+              class="ic pen"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path fill="#ffc44b" d="M4 15 16 3q2-2 4 0t1 4L9 20l-7 2z" />
+              <path fill="#fff2c8" d="m4 15 5 5-7 2z" />
+              <path d="m14 5 5 5" />
+            </svg>
+            自由练习
+          </button>
+        </nav>
+        <button class="circle" data-cmd="audio" id="sound" aria-label="关闭音效">
+          <svg
+            class="ic audio"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M3 8h4l6-5v18l-6-5H3z" fill="currentColor" />
+            <path d="M16 8q4 4 0 8M19 5q6 7 0 14" />
+          </svg></button
+        ><button class="circle" data-cmd="help" aria-label="玩法说明">
+          <svg
+            class="ic help"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M6.9 7.5C6.9 1 17 1 17 7.5c0 4-5 4-5 7" stroke-width="3.4" />
+            <circle cx="12" cy="20" r="1.9" stroke="none" fill="currentColor" />
+          </svg>
+        </button>
+      </header>
+      <div class="play">
+        <section class="story" aria-label="本局目标">
+          <h1 aria-label="数学消消乐">
+            <span data-word="数学">数学</span><strong data-word="消消乐">消消乐</strong><i></i>
+          </h1>
+          <div class="goal"><span>目标数</span><b id="target">10</b></div>
+          <img
+            src="./images/6179dfb0fd.webp"
+            alt=""
+            id="buddy"
+            width="520"
+            height="520"
+            fetchpriority="high"
+          />
+          <div class="feedback"><div id="message" role="status">点两个数，凑成 10</div></div>
+        </section>
+        <section class="playarea" aria-label="消消乐棋盘">
+          <section id="frame">
+            <div class="info">
+              <button id="level" data-cmd="level"></button>
+              <div id="meter">
+                <svg
+                  class="ic chest"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M3 10V7q0-4 5-4h8q5 0 5 4v3zM3 11h18v9H3z" fill="#f48230" stroke="#ffe097" />
+                  <path d="M7 4v16M17 4v16M2 11h20" stroke="#ffdb47" stroke-width="2.2" />
+                  <rect x="10" y="9" width="4" height="5" rx="1" stroke="#ffed98" fill="#664283" />
+                </svg>
+                <div class="track"><i></i></div>
+                <b id="score"></b>
+              </div>
+            </div>
+            <div id="field" aria-label="数字方块"></div>
+          </section>
+          <div id="tools">
+            <button data-cmd="hear">
+              <svg
+                class="ic hear"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M2 14v-1a10 10 0 0 1 20 0v2" stroke-width="3" stroke="#c4fbff" />
+                <rect x="1" y="11" width="7" height="10" rx="3" fill="#ffbd28" stroke="#fffac2" />
+                <rect x="16" y="11" width="7" height="10" rx="3" fill="#ffbd28" stroke="#fffac2" /></svg
+              ><span>听玩法</span></button
+            ><button data-cmd="hint">
+              <svg
+                class="ic hint"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M9 16C9 13 5 13 5 8a7 7 0 1 1 14 0c0 5-4 5-4 8" fill="#ffeb63" stroke="#ffdc64" />
+                <path d="M10 18h4m-3 3h2" stroke="#fffbd2" stroke-width="2.9" />
+                <path d="M12 15v-4l-3-3m3 3 3-3" stroke="#ef8b14" stroke-width="1.8" /></svg
+              ><span>提示</span></button
+            ><button data-cmd="shuffle">
+              <svg
+                class="ic shuffle"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2 6h2c7 0 8 12 14 12h3m-4-4 4 4-4 4M2 18h2c2 0 3.5-1.5 5-3.2M15 7.2q1.2-1.2 3-1.2h3m-4-4 4 4-4 4"
+                  stroke-width="2.8"
+                  stroke="#9dffee"
+                /></svg
+              ><span>重排</span></button
+            ><button data-cmd="again">
+              <svg
+                class="ic again"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M20 9a8.5 8.5 0 1 0 .5 6M20 3v6h-6" stroke-width="2.9" stroke="#ffcfde" /></svg
+              ><span>重玩</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="mask" hidden>
+      <div role="dialog" aria-modal="true" aria-labelledby="heading" id="modal" tabindex="-1"></div>
+    </div>
+    <div id="notice" role="status"></div>
+    <audio id="voice" preload="none"></audio><audio id="fx" preload="none"></audio>
+    <script src="./assets/6cac0bb931.js"></script>
+  </body>
+</html>

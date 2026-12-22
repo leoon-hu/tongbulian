@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m003" data-subject="math">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#baf5f4" />
+    <meta
+      name="description"
+      content="用彩色计数器拨一拨，学会读数、写数和进退位。支持个位到万位，照数拨珠和看珠写数。"
+    />
+    <title>拨数字 · 小学数学计数器</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/8e0a5457b5.css" />
+    <script src="./assets/df7daf460a.js" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture aria-hidden="true"
+      ><source media="(max-width:760px)" srcset="./assets/lawn.webp" />
+      <img class="scenery" alt="" src="./assets/field.webp" fetchpriority="high" draggable="false"
+    /></picture>
+    <div class="wrap">
+      <header>
+        <h1>
+          <svg width="64" height="63" viewBox="0 0 64 63" aria-hidden="true">
+            <rect x="4" y="5" width="56" height="53" rx="11" fill="#ce7932" stroke="white" stroke-width="6" />
+            <rect x="4" y="4" width="56" height="51" rx="10" fill="#ffb944" />
+            <rect x="10" y="10" width="44" height="39" rx="5" fill="#fff9e2" />
+            <path d="M18 10v39m14-39v39m14-39v39" stroke="#b87b53" stroke-width="3" />
+            <g fill="#249ef1">
+              <rect x="12" y="39" width="12" height="7" rx="3.5" />
+              <rect x="12" y="30" width="12" height="7" rx="3.5" />
+            </g>
+            <g fill="#08b89b">
+              <rect x="26" y="39" width="12" height="7" rx="3.5" />
+              <rect x="26" y="30" width="12" height="7" rx="3.5" />
+              <rect x="26" y="21" width="12" height="7" rx="3.5" />
+            </g>
+            <g fill="#ff624c">
+              <rect x="40" y="39" width="12" height="7" rx="3.5" />
+              <rect x="40" y="30" width="12" height="7" rx="3.5" />
+              <rect x="40" y="21" width="12" height="7" rx="3.5" />
+              <rect x="40" y="12" width="12" height="7" rx="3.5" />
+            </g></svg
+          ><span>拨<b>数字</b></span>
+        </h1>
+        <nav aria-label="玩法">
+          <button data-mode="0" aria-pressed="true"><i data-i="bead"></i>自由拨珠</button
+          ><button data-mode="1" aria-pressed="false"><i data-i="aim"></i>照数拨珠</button
+          ><button data-mode="2" aria-pressed="false"><i data-i="write"></i>看珠写数</button>
+        </nav>
+        <div class="tools">
+          <button id="audio" aria-label="音效" title="音效"></button
+          ><button id="help" title="怎么玩" aria-label="怎么玩"><i data-i="help"></i></button>
+        </div>
+      </header>
+      <main id="body" data-mode="0">
+        <section class="board paper" aria-label="计数器">
+          <div class="row settings">
+            <div class="levels" role="group" aria-label="计数器数位">
+              <button data-level="2">两位</button><button data-level="3">三位</button
+              ><button data-level="4">四位</button><button data-level="5">五位</button>
+            </div>
+            <div class="actions">
+              <button id="undo"><i data-i="undo"></i>撤销</button
+              ><button id="clear"><i data-i="clean"></i>清空</button
+              ><span id="watch"><i data-i="eye"></i>看一看</span>
+            </div>
+          </div>
+          <div class="machine">
+            <div id="rods"></div>
+            <div class="wood">
+              <div class="woodtop"></div>
+              <div id="labels"></div>
+            </div>
+            <div id="buttons"></div>
+          </div>
+          <div id="bottomTip"><i data-i="hand"></i><span id="bottomText"></span></div>
+        </section>
+        <div id="sheet" class="paper">
+          <div id="learn">
+            <div class="row">
+              <h2><i data-i="write"></i>写作</h2>
+              <div class="mini">
+                <button id="edit"><i data-i="keys"></i>输入</button
+                ><button id="random"><i data-i="shuffle"></i>随机</button>
+              </div>
+            </div>
+            <output id="digits" class="tiles" aria-label="写作"></output>
+            <div class="row reading">
+              <h2><i data-i="book"></i>读作</h2>
+              <button class="speak" id="say"><i data-i="volume"></i>读一读</button>
+            </div>
+            <strong id="chinese"></strong>
+            <div class="row sum">
+              <h2><i data-i="blocks"></i>数的组成</h2>
+            </div>
+            <div class="parts" id="parts"></div>
+          </div>
+          <section id="quiz" aria-label="练习" hidden></section>
+        </div>
+        <div id="teacher">
+          <picture
+            ><source media="(max-width:760px)" srcset="./assets/small.webp" />
+            <img src="./assets/pup.webp" alt="" draggable="false"
+          /></picture>
+          <div id="bubble" role="status"></div>
+        </div>
+      </main>
+    </div>
+    <div id="shade" hidden>
+      <section role="dialog" aria-modal="true" class="paper" aria-labelledby="dialogTitle" id="popup">
+        <div class="row">
+          <h2 id="dialogTitle"></h2>
+          <button id="close" aria-label="关闭"><i data-i="x"></i></button>
+        </div>
+        <div id="inside"></div>
+      </section>
+    </div>
+    <noscript>请在浏览器里启用 JavaScript 后使用计数器。</noscript>
+  </body>
+</html>

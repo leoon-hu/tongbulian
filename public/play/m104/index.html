@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m104" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fff8e9" />
+    <title>算数侦探 · 月光小镇</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/ae31a329f121.css" />
+    <script defer src="./assets/dabb92a80387.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg class="trail" aria-hidden="true" width="100%" height="100%">
+      <defs>
+        <pattern id="track" width="1620" height="954" patternUnits="userSpaceOnUse">
+          <path
+            fill="none"
+            stroke="#bd874e"
+            stroke-dasharray="10 12"
+            stroke-width="3"
+            stroke-linecap="round"
+            d="M-20 497Q139 446 105 288C89 211 20 253 70 321Q170 434 315 171M1626 495Q1456 578 1521 737C1582 870 1653 717 1523 724Q1440 742 1398 942"
+          />
+          <g fill="#bd874e" transform="translate(125 625) rotate(-17)">
+            <ellipse rx="22" ry="17" />
+            <ellipse cx="-21" cy="-21" rx="8" ry="10" />
+            <ellipse cy="-29" rx="8" ry="10" />
+            <ellipse cx="21" cy="-21" rx="8" ry="10" />
+          </g>
+          <path stroke="#bd874e" stroke-width="7" d="M1515 198l34 27m-4-31-26 36" stroke-linecap="round" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#track)" />
+    </svg>
+    <header class="wrap">
+      <h1>
+        <svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="M33 33L47 47" stroke="#142c51" stroke-width="13" stroke-linecap="round" />
+          <path d="M37 37L47 47" stroke="#d48222" stroke-width="6" stroke-linecap="round" />
+          <path d="M39 37L47 45" stroke="#ffcc50" stroke-width="4" stroke-linecap="round" />
+          <circle fill="#ffbe37" stroke="#182d52" stroke-width="3" cx="22" cy="22" r="19" />
+          <circle fill="#fff" stroke="#263a62" stroke-width="2.4" cx="22" cy="22" r="14" />
+          <path d="M11 21Q12 33 24 33Q33 31 33 20L28 22Q17 25 11 21" fill="#cee6fb" />
+          <path d="M22 12L25 19 32 22 25 24 22 32 19 24 12 22 19 19Z" fill="#ffa724" />
+          <path d="M46 1l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffb324" /></svg
+        ><span>算数<b>侦探</b></span>
+      </h1>
+      <nav id="nav" aria-label="侦探工具"></nav>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-label="当前案件">
+        <picture
+          ><source media="(max-width:700px)" srcset="./images/e7dfca81ef6e.webp" />
+          <img
+            src="./images/3af0dc69cc7f.webp"
+            width="1536"
+            height="512"
+            alt=""
+            fetchpriority="high"
+            draggable="false"
+        /></picture>
+        <div class="sky"></div>
+        <div id="story"></div>
+      </section>
+      <div class="columns">
+        <section class="paper" id="puzzle" aria-label="算式线索"></section>
+        <section class="board" id="board" aria-label="调查对象"></section>
+      </div>
+    </main>
+    <img hidden id="atlas" alt="" src="./images/5e60a10022f2.webp" fetchpriority="high" />
+    <div class="overlay" id="overlay" hidden>
+      <section role="dialog" aria-modal="true" id="modal" aria-labelledby="title"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="bits" aria-hidden="true"></div>
+    <audio id="sfx" playsinline preload="none"></audio><audio id="voice" playsinline preload="none"></audio
+    ><noscript>请在支持 JavaScript 的浏览器中打开算数侦探。</noscript>
+  </body>
+</html>

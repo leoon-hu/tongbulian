@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c017" data-subject="chinese" data-paper>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f8f0" />
+    <title>古诗儿歌诵读</title>
+    <meta name="description" content="小学一至六年级古诗词与原创儿歌，支持拼音、逐句点读、跟读和背诵。" />
+    <link rel="preload" href="./art/goose.webp" media="(min-width:861px)" as="image" fetchpriority="high" />
+    <link rel="preload" href="./art/mini.webp" media="(max-width:860px)" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="./assets/reader.css?v=3000999016ee" />
+    <script defer src="./assets/reader.js?v=9d049e182059"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg class="brand" viewBox="0 0 60 55" fill="none" aria-hidden="true">
+          <path d="M3 18 7 44Q19 43 30 50Q40 43 53 44L57 18Q43 17 30 26Q16 17 3 18" fill="#136755" />
+          <path
+            d="M7 13Q19 13 30 23Q42 13 53 13L50 39Q39 39 30 47Q20 39 10 39Z"
+            fill="#fffcdd"
+            stroke="#fbf9ee"
+            stroke-width="2"
+          />
+          <path d="M8 11Q20 10 29 21V44Q21 36 11 36Z" fill="#61b59b" />
+          <path d="M52 11Q40 10 31 21V44Q39 36 49 36Z" fill="#108571" />
+          <path
+            d="M16 21Q23 23 28 30M15 27Q23 29 28 35"
+            stroke="#f7f3d9"
+            stroke-linecap="round"
+            stroke-width="2.2"
+          />
+          <path d="M30 16Q27 5 38 2Q40 12 30 16" fill="#61a344" />
+          <path d="M28 16Q26 7 18 7Q18 15 28 16" fill="#ffae41" />
+          <path d="m45 17-1 11M45 17l-6 3" stroke="#fff4b1" stroke-width="3" stroke-linecap="round" />
+          <ellipse cx="40" cy="29" rx="5.1" ry="3.7" transform="rotate(-25 40 29)" fill="#fff4b1" /></svg
+        ><img src="./assets/logo.webp" alt="古诗儿歌诵读" class="wordmark" />
+      </h1>
+      <nav aria-label="选择内容">
+        <button data-kind="0"><i data-i="book"></i>古诗词</button
+        ><button data-kind="1"><i data-i="music"></i>儿歌</button
+        ><button data-kind="2"><i data-i="heart"></i>我的收藏</button
+        ><button id="directory" aria-expanded="false" aria-controls="shelf"><i data-i="list"></i>目录</button>
+      </nav>
+      <div class="toptools">
+        <button id="sound" aria-label="开关提示音效"></button
+        ><button id="help" title="使用帮助" aria-label="使用帮助"><i data-i="help"></i></button>
+      </div>
+    </header>
+    <main>
+      <div id="shade" hidden></div>
+      <aside id="shelf" aria-label="诵读目录">
+        <div class="shead">
+          <h2 id="catalog">诵读目录</h2>
+          <small id="count"></small
+          ><label class="select" id="filterBox"
+            ><select id="filter" aria-label="筛选年级或主题"></select
+            ><i data-i="down"></i></label
+          ><button id="dismiss" aria-label="关闭目录"><i data-i="close"></i></button>
+        </div>
+        <label class="search"
+          ><i data-i="search"></i
+          ><input
+            type="search"
+            id="find"
+            aria-label="搜索篇名、作者、正文"
+            autocomplete="off"
+            placeholder="搜索诗名、作者或诗句"
+        /></label>
+        <div id="items" tabindex="-1"></div>
+        <div class="footnote">
+          <i data-i="phones"></i><span id="listened"></span>
+          <div id="meter"><div></div></div>
+        </div>
+      </aside>
+      <section id="reader" aria-label="诵读区">
+        <div class="cover">
+          <img id="scene" alt="" fetchpriority="high" />
+          <div class="caption">
+            <div id="grade"></div>
+            <h2 id="title"></h2>
+            <p id="author"></p>
+          </div>
+          <button id="like" aria-label="收藏"><i data-i="heart"></i></button>
+        </div>
+        <div class="tools">
+          <span id="instruction" aria-live="polite"></span>
+          <div class="practice">
+            <button id="spell" aria-pressed="true"><span>ā</span>拼音</button
+            ><button id="follow" aria-pressed="false"><i data-i="mic"></i>跟读</button
+            ><button id="memorize" aria-pressed="false"><i data-i="eye"></i>背诵</button>
+          </div>
+        </div>
+        <div id="paper" tabindex="-1"><div id="lines"></div></div>
+        <div class="player">
+          <div class="track">
+            <time id="pos">00:00</time
+            ><input type="range" id="seek" aria-label="播放进度" min="0" step=".01" value="0" /><time
+              id="total"
+            ></time>
+          </div>
+          <div class="controls">
+            <button id="mode"></button>
+            <div class="transport">
+              <button id="prev" title="上一首" aria-label="上一首"><i data-i="prev"></i></button
+              ><button id="play" aria-label="播放"></button
+              ><button id="next" title="下一首" aria-label="下一首"><i data-i="next"></i></button>
+            </div>
+            <button id="speed" aria-label="播放速度"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    <div id="notice" role="status" hidden></div>
+    <div id="backdrop" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+        <div class="shead">
+          <h2 id="dtitle"></h2>
+          <button id="close" aria-label="关闭"><i data-i="close"></i></button>
+        </div>
+        <div id="dialogContent"></div>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 使用诵读功能。</noscript>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m018" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffebba" />
+    <title>等量代换 · 甜点实验室</title>
+    <meta
+      name="description"
+      content="观察甜点天平的平衡关系，用换一换、消去相同和连续代换解开 32 个数学谜题。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/style.css?v=8aaea7503e" />
+    <script defer src="./assets/reader.js?v=337bee2ef9"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main id="game">
+      <picture
+        ><source media="(max-aspect-ratio:4/5)" srcset="./art/3eb5e5178f36.webp" />
+        <img src="./art/f3274813fd8b.webp" alt="" fetchpriority="high" draggable="false"
+      /></picture>
+      <header>
+        <div id="map"></div>
+        <h1><img src="./art/076f5a16db7c.webp" fetchpriority="high" alt="等量代换" /></h1>
+        <div id="tools"></div>
+      </header>
+      <section id="clues" aria-label="已知线索与问题"></section>
+      <section id="bench" aria-label="甜点天平">
+        <div id="machine"></div>
+        <div id="left" class="plate"></div>
+        <div id="right" class="plate"></div>
+        <div id="switcher"></div>
+        <div id="counter"></div>
+      </section>
+      <div id="guide" role="status" aria-live="polite"></div>
+      <nav aria-label="学习工具"></nav>
+    </main>
+    <div id="shade" hidden></div>
+    <div id="drag" aria-hidden="true"></div>
+    <div id="sprinkles" aria-hidden="true"></div>
+    <div id="toast" role="status" hidden></div>
+    <audio id="sound" playsinline preload="none"></audio><audio id="voice" playsinline preload="none"></audio
+    ><noscript>请在浏览器中开启 JavaScript 来使用天平。</noscript>
+  </body>
+</html>

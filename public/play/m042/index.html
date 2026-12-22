@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m042">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#65dcff" />
+    <meta
+      name="description"
+      content="听算式、找答案，和小地鼠一起练习口算。支持加减法、表内乘除和错题重练。"
+    />
+    <title>口算打地鼠</title>
+    <link rel="stylesheet" href="./assets/b5f2e1b55aa7.css" />
+    <script defer src="./assets/152195f837c7.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="farm"
+      ><source media="(max-aspect-ratio: 4/5)" srcset="./images/grass.webp" />
+      <img src="./images/farm.webp" alt="" fetchpriority="high"
+    /></picture>
+    <main>
+      <header>
+        <h1><img src="./images/title.webp" alt="口算打地鼠" fetchpriority="high" /></h1>
+        <div class="utils">
+          <button class="round" data-a="mute" aria-label="关闭音效"></button
+          ><button class="round" data-a="help" aria-label="玩法说明">?</button
+          ><button class="round" data-a="pause" aria-label="暂停游戏"></button>
+        </div>
+        <div class="stats">
+          <div class="score"><img src="./images/star.webp" alt="" /><span>得分</span><b id="score">0</b></div>
+          <div class="combo"><span class="fire"></span><span>连击</span><b id="chain">0</b></div>
+          <div id="stage" role="status"></div>
+        </div>
+      </header>
+      <div class="sign">
+        <img class="wood" src="./images/sign.webp" alt="" />
+        <div id="math" aria-live="polite"></div>
+        <button data-a="speak" aria-label="听题" title="听题"></button>
+      </div>
+      <div id="guide" aria-live="polite"></div>
+      <section id="lawn" aria-label="点击举着正确答案的地鼠"></section>
+      <nav aria-label="游戏选项">
+        <button class="cream" data-a="range"><span id="range"></span></button
+        ><button class="orange" data-a="race" hidden>
+          <img src="./images/star.webp" alt="" /><span>轻松练习</span></button
+        ><button class="cream" data-a="notes"><span>错题本</span><i id="count" hidden></i></button>
+      </nav>
+    </main>
+    <div id="veil" hidden>
+      <article tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="subject"></article>
+    </div>
+    <output aria-live="polite"></output><audio id="voice" preload="none"></audio
+    ><audio id="fx" preload="none"></audio>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="c018" data-subject="chinese" data-night>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#092c3c" />
+    <title>古诗识别 · 诗画闯关</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/2c3b513e5d2e.css" />
+    <script defer src="./assets/d2c9ec851f21.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="lights" aria-hidden="true"></div>
+    <div class="defs" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+        <defs>
+          <linearGradient id="gold" x2="15%" y2="100%">
+            <stop stop-color="#fff9d7" />
+            <stop offset=".48" stop-color="#ffe5a5" />
+            <stop offset="1" stop-color="#e8ac54" />
+          </linearGradient>
+          <g
+            id="cloud"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M1 18H39C50 18 48 8 41 8C42-1 26-1 24 9C17 5 12 13 17 14H35C39 14 38 9 34 10M23 10H8M47 13H57"
+            />
+            <path d="M46 22H28M3 10H1M23 22H19" />
+          </g>
+          <path
+            id="frame"
+            d="M0 43V0H46M0 9H15V15H9V0M0 27H6V20H20V6H27V0M12 26l4 4 4-4-4-4ZM27 12l4 4-4 4-4-4Z"
+            stroke-linejoin="round"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.6"
+          />
+        </defs>
+      </svg>
+    </div>
+    <main id="app">
+      <header>
+        <nav><button id="levels"></button><button id="book"></button></nav>
+        <h1 aria-label="古诗识别闯关">
+          <svg viewBox="0 0 382 103" aria-hidden="true">
+            <g fill="url(#gold)" fill-rule="evenodd">
+              <g transform="translate(0 9) skewX(-5)">
+                <path
+                  d="M45 0Q66 4 58 14L54 30Q75 25 79 28L88 34L82 37L52 39L47 62L37 63L40 40Q14 45 9 42L3 36Q16 36 41 32L45 9L41 0ZM15 58Q19 56 25 58L58 52Q66 47 78 58L75 63L65 80L68 84L30 85Q26 94 23 87L18 65ZM29 65L31 79L55 76L61 59Z"
+                />
+              </g>
+              <g transform="translate(89 11) skewX(-6)">
+                <path
+                  d="M6 1Q29 5 26 18Q22 24 16 18ZM1 36Q11 36 19 31L27 35L22 62L41 48Q18 83 15 79L8 70Q13 66 15 41Q3 46 1 36ZM50 0Q69 0 63 11L62 18Q78 13 81 20L78 23L61 26L59 36L80 33Q96 37 85 41L35 47Q27 47 26 41L48 38L50 27Q35 31 33 23L51 20L52 10ZM61 41L73 43L72 51Q87 47 90 54L87 57L71 58L69 78Q67 91 57 89L46 77L57 79Q60 79 60 59L34 63L27 57L61 52ZM33 63Q51 64 48 74Q44 81 33 63Z"
+                />
+              </g>
+              <g transform="translate(182 12) skewX(-6)">
+                <path
+                  d="M5 2Q31 8 23 19Q16 23 5 2ZM1 35Q6 37 19 30L26 33L21 61L37 48Q27 68 15 79L9 70L14 41Q2 44 1 35ZM30 20L40 21Q59 19 68 14Q76 13 85 22L80 27L71 48L73 53L45 56Q42 63 39 55ZM44 29L45 50L62 46L69 23ZM42 59L55 65Q48 79 25 88Q40 73 42 59ZM64 61Q91 67 87 84Q83 91 78 84Z"
+                />
+              </g>
+              <g transform="translate(271 10) skewX(-5)">
+                <path
+                  d="M8 15L18 16L40 10L50 16L46 21L39 37L23 39L18 42Q15 43 13 38ZM21 22L22 34L33 31L37 18ZM23 40Q37 41 32 47L31 50L42 46L49 52Q41 88 29 85L20 74L30 76Q34 76 36 55L28 58Q21 78 1 87Q15 71 18 58Q10 57 8 52L21 51ZM54 23Q67 25 62 38L60 58Q57 67 53 58ZM66 1Q85 1 82 12L80 76Q78 93 68 89L54 74L68 77Q71 51 70 10Z"
+                />
+              </g>
+            </g>
+            <g transform="translate(356 39) rotate(4)">
+              <rect width="24" height="48" rx="4" fill="#a43929" stroke="#ffad71" stroke-width="1.4" />
+              <text
+                x="12"
+                y="20"
+                font-size="18"
+                font-family="KaiTi, STKaiti,serif"
+                fill="#ffeec2"
+                text-anchor="middle"
+              >
+                闯
+                <tspan x="12" dy="20">关</tspan>
+              </text>
+            </g>
+          </svg>
+        </h1>
+        <nav><button id="mistakes"></button><button id="effects"></button></nav>
+      </header>
+      <section id="play" aria-label="游戏区">
+        <div class="status">
+          <button id="stage"></button>
+          <div id="steps"></div>
+          <span id="score"></span>
+        </div>
+        <div id="view"></div>
+        <h2 id="question"></h2>
+        <div id="choices"></div>
+        <div class="tools">
+          <button id="type"></button><button id="listen"></button><button id="hint"></button>
+        </div>
+      </section>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <div id="mask" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="reader" preload="none" playsinline></audio
+    ><audio id="player" preload="none" playsinline></audio><noscript>请启用 JavaScript 后进入游戏。</noscript>
+  </body>
+</html>

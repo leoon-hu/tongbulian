@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m118" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#39a6fc" />
+    <title>时钟学习乐园 · 小学数学</title>
+    <meta name="description" content="小鸭带你认识时针、分针、秒针，动手拨时间，挑战看钟认读和时间计算。" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="./art/mobile.webp" media="(max-width:760px)" />
+    <link rel="preload" as="image" href="./art/sea.webp" media="(min-width:761px)" />
+    <link rel="stylesheet" href="./assets/style.css?v=8593fbbb52" />
+    <script defer src="./assets/reader.js?v=8825c49ae6"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div id="sky" aria-hidden="true"></div>
+    <main>
+      <header>
+        <div class="left"></div>
+        <h1><span data-word="时钟">时钟</span><span data-word="学习乐园">学习乐园</span></h1>
+        <div class="right"></div>
+      </header>
+      <nav id="nav" aria-label="学习模式"></nav>
+      <section id="stage">
+        <div id="leftside">
+          <div class="tower">
+            <div id="dial" aria-label="模拟钟表"></div>
+            <button type="button" id="duck" data-do="duck" aria-label="小鸭的读钟口诀">
+              <img src="./art/duck.webp" alt="水手小鸭" draggable="false" width="393" height="393" />
+            </button>
+          </div>
+          <div id="under"></div>
+        </div>
+        <section id="panel"></section>
+      </section>
+      <section id="routine"></section>
+      <noscript>请在浏览器中启用 JavaScript。</noscript>
+    </main>
+    <div id="modal" hidden></div>
+    <div role="status" hidden id="toast"></div>
+    <div id="party" aria-hidden="true"></div>
+    <audio id="voice" preload="none" playsinline></audio><audio id="fx" preload="none" playsinline></audio>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m108">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>图形数独 · 海岛闯关</title>
+    <meta name="theme-color" content="#168fef" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/page.css?v=844a1c9d937b" />
+    <script defer src="./assets/game.js?v=4c6689d4b871"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="scene" aria-hidden="true"
+      ><source media="(orientation:portrait)" srcset="./art/phone.webp" />
+      <img src="./art/beach.webp" fetchpriority="high" alt=""
+    /></picture>
+    <div id="app">
+      <header>
+        <div class="nav">
+          <button id="choose" class="sea" aria-label="选关" title="选关">
+            <i data-icon="grid"></i><span>选关</span></button
+          ><button id="shells" title="贝壳图鉴"><span id="score">0</span></button>
+        </div>
+        <h1><img src="./art/title.webp" alt="图形数独" fetchpriority="high" /></h1>
+        <div class="nav right">
+          <button id="help" aria-label="玩法说明" title="玩法说明"><i data-icon="help"></i></button
+          ><button id="sound" title="声音"></button>
+        </div>
+      </header>
+      <main>
+        <aside class="captain">
+          <img class="buddy" alt="水獭船长" src="./art/otter.webp" draggable="false" /><button
+            id="say"
+            aria-label="听船长讲解"
+          >
+            <span id="line" aria-live="polite"></span><i data-icon="sound"></i>
+          </button>
+        </aside>
+        <section id="frame" aria-label="数独棋盘">
+          <em></em><em></em><em></em><em></em>
+          <div id="board"></div>
+        </section>
+        <section class="box" aria-label="操作区">
+          <div class="status">
+            <button id="stage" title="选择关卡"></button><span id="kind"></span><span id="left"></span>
+          </div>
+          <div id="palette" aria-label="选择图形"></div>
+          <div class="tools">
+            <button id="undo"><i data-icon="undo"></i>撤销</button
+            ><button id="erase"><i data-icon="erase"></i>擦除</button
+            ><button id="note" aria-pressed="false"><i data-icon="pen"></i>笔记</button
+            ><button id="reset"><i data-icon="reset"></i>重来</button>
+          </div>
+          <div class="actions">
+            <button class="gold" id="hint"><img alt="" src="./art/light.webp" />提示</button
+            ><button class="sea" id="check"><i data-icon="ok"></i>检查</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="shade" hidden>
+      <section role="dialog" id="modal" aria-modal="true" aria-labelledby="heading" tabindex="-1"></section>
+    </div>
+    <div id="party" aria-hidden="true"></div>
+    <noscript>请开启浏览器的 JavaScript 功能来玩图形数独。</noscript>
+  </body>
+</html>

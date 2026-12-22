@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m028" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#94e2ff" />
+    <title>规律小侦探 · 数学观察游戏</title>
+    <meta
+      name="description"
+      content="和小猫侦探一起找规律，观察图案、方向、数量和数字，完成 15 关，收集侦探印章。支持听题、提示、规律讲解和错题重练。"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/detective.css?v=4e184035eec4" />
+    <script defer src="./assets/detective.js?v=54865445d1eb"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="world" aria-hidden="true">
+      <picture
+        ><source media="(max-width:630px)" srcset="./art/hill.webp" />
+        <source media="(max-width:1080px)" srcset="./art/valley.webp" />
+        <img alt="" fetchpriority="high" src="./art/garden.webp"
+      /></picture>
+    </div>
+    <div id="page">
+      <header>
+        <nav id="left" aria-label="闯关"></nav>
+        <h1>
+          <picture
+            ><source media="(max-width:700px)" srcset="./art/kitty.webp" />
+            <img
+              src="./art/title.webp"
+              width="900"
+              height="216"
+              draggable="false"
+              alt="规律小侦探"
+              fetchpriority="high"
+          /></picture>
+        </h1>
+        <nav id="right" aria-label="收藏与设置"></nav>
+      </header>
+      <main id="notebook" aria-label="观察规律游戏"></main>
+    </div>
+    <div id="shade" hidden>
+      <section id="modal" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="title"></section>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="live" class="sr" aria-live="polite"></div>
+    <audio preload="none" id="speech"></audio><audio preload="none" id="fx"></audio
+    ><noscript>请用支持 JavaScript 的浏览器打开游戏。</noscript>
+  </body>
+</html>

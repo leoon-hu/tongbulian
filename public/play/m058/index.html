@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-activity="m058" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fff9e9" />
+    <meta
+      name="description"
+      content="小熊超市开张啦！和小熊一起认识人民币，练习购物付款、找零钱和元角分换算。"
+    />
+    <title>认识人民币 · 小熊超市</title>
+    <link rel="icon" href="art/pig.webp" />
+    <link rel="stylesheet" href="shop.css?v=89b7fe0f07" />
+    <script src="shop.js?v=5e95f80ad5" defer></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img src="art/pig.webp" width="70" height="70" alt="" />认识<span>人民币</span></h1>
+        <div class="options">
+          <button data-act="guide" aria-label="钱币图鉴" class="book" data-icon="book">
+            <span><i>钱币</i>图鉴</span></button
+          ><button data-act="rules" aria-label="玩法说明" title="玩法说明" data-icon="help"></button
+          ><button data-act="sound" id="sound"></button>
+        </div>
+      </header>
+      <nav aria-label="玩法" id="tabs"></nav>
+      <section class="board" aria-label="小熊超市游戏区">
+        <div class="bar">
+          <div class="round">
+            <span id="count"></span>
+            <div id="track"></div>
+          </div>
+          <button data-act="score" id="stars" aria-label="查看星星记录"></button
+          ><button data-act="levels" id="level"></button>
+        </div>
+        <div class="arena">
+          <div class="scene">
+            <picture
+              ><source media="(max-width:740px)" srcset="art/booth-s.webp" />
+              <img class="bear" src="art/booth.webp" alt="小熊店员在超市柜台挥手" fetchpriority="high"
+            /></picture>
+            <div id="tag"></div>
+          </div>
+          <section id="tray"></section>
+          <section id="wallet"></section>
+          <div id="actions"></div>
+        </div>
+      </section>
+    </main>
+    <div id="live" class="sr" aria-live="polite"></div>
+    <div id="toast" role="status" hidden></div>
+    <div class="mask" hidden id="mask">
+      <article
+        tabindex="-1"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialogtitle"
+        id="modal"
+      ></article>
+    </div>
+  </body>
+</html>

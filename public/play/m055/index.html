@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m055" data-subject="math">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fff3db" />
+    <title>披萨分数屋 · 切披萨学分数</title>
+    <link rel="icon" href="./art/chef.webp" />
+    <link rel="preload" as="image" href="./art/pizza.webp" />
+    <link rel="stylesheet" href="./assets/base.css?v=fe9efa3a67" />
+    <script defer src="./assets/main.js?v=fe9efa3a67"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg width="0" height="0" class="definitions" aria-hidden="true">
+      <defs>
+        <pattern id="pizza" width="600" height="600" patternUnits="userSpaceOnUse">
+          <image href="./art/pizza.webp" width="600" height="600" preserveAspectRatio="none" />
+        </pattern>
+      </defs>
+    </svg>
+    <div class="awning" aria-hidden="true"></div>
+    <header>
+      <h1><img src="./art/shop.webp" alt="披萨分数屋" fetchpriority="high" /></h1>
+      <nav aria-label="选择玩法">
+        <button data-act="mode" data-v="0" aria-pressed="true"><i data-icon="slice"></i>自由切分</button
+        ><button data-act="mode" data-v="1"><i data-icon="order"></i>订单挑战</button
+        ><button data-act="mode" data-v="2"><i data-icon="scale"></i>比比大小</button>
+      </nav>
+      <div class="tools">
+        <button data-act="sound" class="round" id="sound" aria-label="音效开关"></button
+        ><button class="round" data-act="help" aria-label="玩法说明" title="玩法说明">
+          <i data-icon="help"></i>
+        </button>
+      </div>
+    </header>
+    <main data-mode="0">
+      <div id="request"></div>
+      <section class="stage" aria-label="披萨操作区">
+        <div class="table">
+          <div class="cloth"></div>
+          <img alt="" class="deco tomato" src="./art/tomato.webp" /><img
+            alt=""
+            class="deco basil"
+            src="./art/basil.webp"
+          /><img alt="" class="deco leaves" src="./art/basil.webp" /><button
+            class="deco wheel"
+            aria-label="滚轮切披萨"
+            title="拖动滚轮切披萨"
+          >
+            <img alt="" src="./art/wheel.webp" />
+          </button>
+          <div class="board"><svg id="pie" viewBox="-50 -50 700 700" aria-label="点选披萨块"></svg></div>
+        </div>
+        <div class="tip" id="tip"></div>
+      </section>
+      <aside id="ticket" class="ticket">
+        <div class="receipt">
+          <h2><i data-icon="receipt"></i>分数小票</h2>
+          <button data-act="reset" class="reset"><i data-icon="reset"></i>重置</button>
+        </div>
+        <div id="meter" aria-live="polite"></div>
+        <div id="slicer"></div>
+      </aside>
+      <div id="compare"></div>
+    </main>
+    <div id="toast" role="status"></div>
+    <dialog id="modal" aria-labelledby="dlgTitle"></dialog>
+    <noscript>请开启 JavaScript 以开始游戏。</noscript>
+  </body>
+</html>

@@ -5,6 +5,8 @@
  * 和每个知识点各生成一张不用 JS 的静态 HTML：单元 / 知识点目录、几道固定种子生成的示例题（题干、选项、答案
  * 都是文字），再链回应用里对应的练习。入口页 index.html 里 <!-- seo:head --> 与 <!-- seo:body --> 两段
  * （标题、描述、JSON-LD、应用挂载前的静态简介）也由这里生成，知识点数量随目录变，不手写。
+ * 学习活动（需求 P11）：总页 activities/ 列出全部活动，写了正文的（play.ts）各有一张 activities/<id>.html，
+ * 知识点页、课程页列出的活动和应用里的一样（同一份查询 content/play）。
  * 只做中文：静态页是给家长和搜索引擎看的，不注音、不朗读。绝对地址（canonical / og:url / sitemap）来自
  * 构建机的 SITE_URL，没有就不写。
  */
@@ -17,6 +19,8 @@ import { AUTHOR_CONTACT, REPO_URL, SISTER_SITES } from '@/engine/sites'
 import { type AnalyticsConfig, analyticsTag } from '@/engine/analytics'
 import { SKINS } from '@/battle/skins'
 import { HELP_LEAD, HELP_TITLE, helpGames, helpSections } from '@/help/content'
+import { type Activity, PARK_GROUPS, type PlayFrom, kpActivities, parkActivities, playPath, tierOf, unitActivities, volumeActivities } from '@/content/play'
+import { ACTIVITIES } from '@/content/play/activities'
 import { EMOJI_ZH } from '@/content/math/shared/emoji'
 import { KP_SEO as SEO_G1, type KpSeo } from '@/content/math/grade1/seo'
 import { KP_SEO as SEO_G2 } from '@/content/math/grade2/seo'
@@ -61,6 +65,8 @@ import '@/content/morality/grade3'
 import '@/content/morality/grade4'
 import '@/content/morality/grade5'
 import '@/content/morality/grade6'
+
+import { PLAY_SEO } from './play'
 
 /** 每个知识点静态页的专属正文（怎么学 / 常见错误 / 家长怎么陪 / 搜索词），各内容包一份；没有的知识点就不出那几段 */
 const KP_SEO: Record<string, KpSeo> = { ...SEO_G1, ...SEO_G2, ...SEO_G3, ...SEO_G4, ...SEO_G5, ...SEO_G6, ...SEO_C1, ...SEO_C2, ...SEO_C3, ...SEO_C4, ...SEO_C5, ...SEO_C6, ...SEO_E3, ...SEO_E4, ...SEO_E5, ...SEO_E6, ...SEO_D1, ...SEO_D2, ...SEO_D3, ...SEO_D4, ...SEO_D5, ...SEO_D6 }
@@ -189,6 +195,9 @@ const ROOT = '../../'
 /** 帮助页在 help/ 下，一层深 */
 export const HELP_PATH = 'help/'
 const HELP_ROOT = '../'
+/** 学习活动的总页与单页都在 activities/ 下，一层深 */
+export const PLAY_DIR = 'activities/'
+const PLAY_ROOT = '../'
 const appMap = (c: Course): string => `${ROOT}#/s/${c.subjectId}/g/${c.gradeId}`
 const appPractice = (c: Course, kp: KnowledgePoint): string => `${appMap(c)}/practice/${kp.id}`
 /** 知识点的设置页（选怎么练：自己练或三种对战）：知识点页的主按钮深链到这里 */
@@ -846,6 +855,7 @@ ul.topics { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 ul.topics li a, ul.topics li span { display: block; padding: 12px 16px; border-radius: 14px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 0 0 1px #e5e3dc, 0 3px 0 #e5e3dc; }
 ul.topics li span { background: #ffe9c9; font-weight: 700; }
 ul.topics li a:hover { background: #ffe9c9; color: #ab430e; }
+ul.topics small { display: block; font-size: 14px; line-height: 1.55; color: #59697a; }
 ol.samples { margin: 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 10px; }
 ol.samples > li { counter-increment: q; padding: 14px 16px 12px 52px; border-radius: 16px; background: #fff; position: relative; box-shadow: 0 0 0 1px #e5e3dc, 0 3px 0 #e5e3dc; }
 ol.samples > li::before { content: counter(q); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: #ffe3ac; color: #233750; font-weight: 800; text-align: center; line-height: 28px; font-size: 15px; }
@@ -858,6 +868,7 @@ ol.samples > li::before { content: counter(q); position: absolute; left: 14px; t
 .unit h3 { margin: 0 0 12px; border-left: 5px solid #f29a24; padding-left: 10px; }
 .unit .no { color: #ab430e; margin-right: 6px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+ul.topics + .links { margin-top: 16px; }
 .links a { color: #ab430e; font-weight: 700; text-decoration: none; }
 footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e3dc; font-size: 14px; color: #59697a; }
 footer a { color: inherit; }
@@ -875,6 +886,8 @@ interface PageMeta {
   keywords?: string[]
   /** 不进 sitemap、不索引（404 页） */
   noindex?: boolean
+  /** 只有这一页用的样式（每页都内联一份 STYLE，别往那里加只有几页用的） */
+  style?: string
 }
 
 function absoluteTags(siteUrl: string, path: string): string {
@@ -973,7 +986,7 @@ function page(meta: PageMeta, siteUrl: string, crumbs: { href?: string; text: st
     ${absoluteTags(siteUrl, meta.path)}
     <script type="application/ld+json">${ldJson([breadcrumb, ...meta.jsonLd])}</script>${analytics ? `\n    ${analyticsTag(analytics)}` : ''}
     <style>
-${STYLE}
+${STYLE}${meta.style ? `\n${meta.style}` : ''}
     </style>
   </head>
   <body>
@@ -986,7 +999,7 @@ ${body}
     </main>
     <footer>
       <p>${SITE_NAME}：${SITE_PITCH}——打机器人、两人一台或各用各的设备，也能一个人安静地练；题目按人教版教材单元随机出，题目标拼音、每道题自动朗读；免费、无广告、不用注册，可以添加到主屏幕像 App 一样全屏打开。</p>
-      <p><a href="${root}">打开${SITE_NAME}</a> · <a href="${root}${HELP_PATH}">帮助与说明</a>（对战玩法、规则、技巧、学习内容、常见问题）</p>
+      <p><a href="${root}">打开${SITE_NAME}</a> · <a href="${root}${PLAY_DIR}">学习活动</a>（配课本的互动小游戏） · <a href="${root}${HELP_PATH}">帮助与说明</a>（对战玩法、规则、技巧、学习内容、常见问题）</p>
       <p>${openSourceLine()}</p>
       <p>${sisterLinks()}</p>
       ${contactBlock(root)}
@@ -1040,7 +1053,7 @@ ${kpsOfUnit(course, u.id)
   .join('')}
     </section>`,
   )
-  .join('')}
+  .join('')}${wholeActivities(course)}
     <h2>其它年级</h2>
     <p class="links">${liveCourses()
       .filter((o) => o.course.id !== course.id)
@@ -1130,7 +1143,7 @@ ${samples
         ? `
     <p class="links">${prev ? `<a href="${prev.id}.html" rel="prev">← 上一个：${esc(prev.title)}</a>` : ''}${next ? `<a href="${next.id}.html" rel="next">下一个：${esc(next.title)} →</a>` : ''}</p>`
         : ''
-    }${
+    }${kpActivityList(kp)}${
       siblings.length > 1
         ? `
     <h2>${esc(unitLabel(unit))}的其它知识点</h2>
@@ -1247,6 +1260,375 @@ ${s.blocks.map(render).join('\n')}
   return page({ path: HELP_PATH, title, description, jsonLd }, siteUrl, [{ href: HELP_ROOT, text: SITE_NAME }, { text: HELP_TITLE.zh }], body, analytics)
 }
 
+// ── 学习活动：activities/ 总页与 activities/<id>.html（需求 P11）─────────────
+
+/** 单独成页的活动：play.ts 里写了正文的 */
+export const hasPlayPage = (x: Activity): boolean => PLAY_SEO[x.id]?.what !== undefined
+export const playPagePath = (x: Activity): string => `${PLAY_DIR}${x.id}.html`
+/** 静态页里一个活动链到哪：有单页的去单页，没有的直接在应用里打开（带上从哪来，打开就在那个年级） */
+const playHref = (x: Activity, root: string, from: PlayFrom): string => (hasPlayPage(x) ? `${root}${playPagePath(x)}` : appPlay(x, root, from))
+const appPlay = (x: Activity, root: string, from: PlayFrom): string => esc(`${root}#${playPath(x.id, from)}`)
+/** 标题里的断行点（零宽空格）只给应用排版用 */
+const plain = (s: string): string => s.replace(/\u200b/g, '')
+
+/** 一个活动挂到的一个单元：whole = 挂的是整个单元；kps 是其中的哪些知识点 */
+interface PlayUnit {
+  lc: LiveCourse
+  unit: Unit
+  whole: boolean
+  kps: KnowledgePoint[]
+}
+interface PlayPlaces {
+  units: PlayUnit[]
+  /** 挂在整册上的 */
+  vols: { lc: LiveCourse; sem: 1 | 2 }[]
+}
+type PlaceIndex = Map<string, { for: PlayPlaces; see: PlayPlaces }>
+
+/** 活动 → 配套、推荐给哪些单元 / 知识点 / 册。从应用用的那几个查询反过来建，静态页写的和应用里列的不会不一样 */
+let placeIndex: PlaceIndex | undefined
+function placesOf(x: Activity): { for: PlayPlaces; see: PlayPlaces } {
+  if (!placeIndex) {
+    const index: PlaceIndex = new Map(ACTIVITIES.map((a) => [a.id, { for: { units: [], vols: [] }, see: { units: [], vols: [] } }]))
+    for (const lc of liveCourses()) {
+      for (const unit of lc.course.units) {
+        for (const kp of kpsOfUnit(lc.course, unit.id).filter((k) => getGenerator(k.id))) {
+          const { match, see } = kpActivities(kp.id)
+          for (const [tier, items] of [['for', match], ['see', see]] as const)
+            for (const a of items) {
+              const units = index.get(a.id)![tier].units
+              const last = units.at(-1)
+              if (last?.unit === unit) last.kps.push(kp)
+              else units.push({ lc, unit, whole: a[tier].includes(unit.id), kps: [kp] })
+            }
+        }
+      }
+      for (const sem of semestersOf(lc.course)) {
+        const { whole, see } = volumeActivities(lc.course.id, sem)
+        for (const a of whole) index.get(a.id)!.for.vols.push({ lc, sem })
+        for (const a of see) index.get(a.id)!.see.vols.push({ lc, sem })
+      }
+    }
+    placeIndex = index
+  }
+  return placeIndex.get(x.id)!
+}
+
+/** 这个活动主要跟着哪一层看：配套的看配套，只有推荐的看推荐 */
+const mainPlaces = (x: Activity): PlayPlaces => placesOf(x)[tierOf(x) === 'see' ? 'see' : 'for']
+
+/** 活动表里写在最前面的那个地方：算哪个学科、哪个年级的，从哪里打开；乐园里的没有 */
+function firstPlace(x: Activity): { lc: LiveCourse; from: PlayFrom } | null {
+  const at = x.for[0] ?? x.see[0]
+  if (!at) return null
+  const { units, vols } = mainPlaces(x)
+  const courseId = at.split(/[#/]/)[0]!
+  const vol = vols.find((v) => v.lc.course.id === courseId)
+  const place = units.find((u) => u.unit.id === at || u.kps.some((k) => k.id === at)) ?? (vol ? undefined : units.find((u) => u.lc.course.id === courseId))
+  if (place) {
+    const kp = place.kps.find((k) => k.id === at) ?? place.kps[0]!
+    return { lc: place.lc, from: place.whole ? { course: place.lc.course.id, sem: place.unit.semester } : { kp: kp.id } }
+  }
+  return vol ? { lc: vol.lc, from: { course: vol.lc.course.id, sem: vol.sem } } : null
+}
+
+/** 涉及的课程（按目录顺序、不重复） */
+function placeCourses(p: PlayPlaces): LiveCourse[] {
+  const ids = new Set([...p.units, ...p.vols].map((x) => x.lc.course.id))
+  return liveCourses().filter((lc) => ids.has(lc.course.id))
+}
+/** 「四年级数学下册」；一门课两册都有写「一年级数学」；好几门写「一至三年级数学」 */
+function placeSpan(p: PlayPlaces): string {
+  const lcs = placeCourses(p)
+  if (lcs.length !== 1) return coursesSummary(lcs)
+  const sems = new Set([...p.units.map((u) => u.unit.semester), ...p.vols.map((v) => v.sem)])
+  return `${lcs[0]!.name}${sems.size === 1 ? semName([...sems][0]!) : ''}`
+}
+/** 挂到的单元 / 知识点的名字：整个单元挂的写单元名（语文的单元名是「阅读」「识字」，看不出是哪个，写第几单元） */
+const placeNames = (p: PlayPlaces): string[] =>
+  p.units.flatMap((u) =>
+    u.whole ? [u.lc.course.subjectId === 'chinese' && u.unit.numbered !== false ? unitNo(u.unit) : `「${plain(u.unit.title)}」`] : u.kps.map((k) => `「${plain(k.title)}」`),
+  )
+/** 简短的一句：「四年级数学下册「鸡兔同笼」」；多了只写前两个 +「等 24 处」；跟着整册走的只写年级 */
+function placeText(p: PlayPlaces): string {
+  const names = p.vols.length ? [] : placeNames(p)
+  return `${placeSpan(p)}${names.slice(0, 2).join('、').replace('」、「', '」「')}${names.length > 2 ? `等 ${names.length} 处` : ''}`
+}
+
+const introOf = (x: Activity): string => PLAY_SEO[x.id]?.intro ?? ''
+/** 一格：名字，下面一句介绍（还没写的只有名字） */
+const playItem = (x: Activity, root: string, from: PlayFrom): string =>
+  `      <li><a href="${playHref(x, root, from)}">${esc(x.title)}${introOf(x) ? `<small>${esc(introOf(x))}</small>` : ''}</a></li>`
+
+/** 知识点页的「配套活动」「推荐活动」：和应用里这个知识点的设置页列的一样；没有就什么都不写。推荐的只写名字，页面别太长 */
+function kpActivityList(kp: KnowledgePoint): string {
+  const { match, see } = kpActivities(kp.id)
+  const from = { kp: kp.id }
+  return `${
+    match.length
+      ? `
+    <h2>${zh({ k: 'play.for' })}</h2>
+    <ul class="topics play-for">
+${match.map((x) => playItem(x, ROOT, from)).join('\n')}
+    </ul>`
+      : ''
+  }${
+    see.length
+      ? `
+    <h2>${zh({ k: 'play.see' })}</h2>
+    <p class="links play-see">${see.map((x) => `<a href="${playHref(x, ROOT, from)}">${esc(x.title)}</a>`).join('')}</p>`
+      : ''
+  }`
+}
+
+/** 课程页的「整册活动」：上下册合在一起列一次（按年级出题的两册都有） */
+function wholeActivities(course: Course): string {
+  const items = new Map<Activity, 1 | 2>()
+  for (const sem of semestersOf(course)) for (const x of volumeActivities(course.id, sem).whole) if (!items.has(x)) items.set(x, sem)
+  if (!items.size) return ''
+  return `
+    <h2>${zh({ k: 'play.whole' })}</h2>
+    <ul class="topics play-for">
+${[...items].map(([x, sem]) => playItem(x, ROOT, { course: course.id, sem })).join('\n')}
+    </ul>
+    <p class="links"><a href="${ROOT}${PLAY_DIR}">全部学习活动 →</a></p>`
+}
+
+const PLAY_STYLE = `
+.toc { margin: 18px 0; padding: 12px 18px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #e5e3dc; }
+.toc p { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 4px 0; }
+.toc a { padding: 4px 0; color: #ab430e; text-decoration: none; }
+.toc b { flex: 0 0 11em; padding: 4px 0; }
+@media (max-width: 560px) { .toc b { flex-basis: 100%; padding-bottom: 0; } }
+h2, h3 { scroll-margin-top: 12px; }
+.acts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 4px 28px; }
+.acts li { padding: 10px 0; border-bottom: 1px solid #e5e3dc; font-size: 15px; line-height: 1.6; }
+.acts a { font-size: 17px; font-weight: 700; color: #ab430e; text-decoration: none; }
+.acts small { display: block; font-size: 13px; color: #59697a; }
+.play-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 16px; }
+.play-top > div { flex: 1 1 300px; }
+.art { position: relative; flex: none; width: 228px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 1px #e5e3dc, 0 3px 0 #e5e3dc; }
+.art img { position: absolute; top: -41%; left: -6%; width: 112%; height: auto; }
+.books { margin: 0; padding-left: 1.2em; }
+.books a { color: #ab430e; }
+`.trim()
+
+interface PlayGroup {
+  id: string
+  title: string
+  items: Activity[]
+}
+interface PlaySection {
+  title: string
+  note: string
+  groups: PlayGroup[]
+}
+
+/** 总页的分节：学科 × 配套 / 推荐，里面按年级；最后是活动乐园各组。每个活动只出现一次 */
+function playSections(): PlaySection[] {
+  const sections: PlaySection[] = []
+  const firsts = new Map(ACTIVITIES.map((x) => [x, firstPlace(x)]))
+  for (const subject of SUBJECTS) {
+    for (const tier of ['for', 'see'] as const) {
+      const items = ACTIVITIES.filter((x) => tierOf(x) === tier && firsts.get(x)?.lc.subject.id === subject.id)
+      if (!items.length) continue
+      // 跟着整册走的配套（按年级出题）、推荐给四个以上年级的，单独一组；其余归到最先挂的那个年级
+      const wide = (x: Activity): boolean => (tier === 'for' ? !placesOf(x).for.units.length : placeCourses(placesOf(x).see).length > 3)
+      const grades = subject.grades.map((g) => ({
+        id: `${subject.id}-${tier}-${g.id}`,
+        title: zh(g.title),
+        items: items.filter((x) => !wide(x) && firsts.get(x)!.lc.grade.id === g.id),
+      }))
+      sections.push({
+        title: `${zh(subject.title)} · ${zh({ k: `play.${tier}` })}`,
+        note: tier === 'for' ? '玩的内容就是课本里在学的，后面写着配哪一课。' : '不是课本里的这一课，学到这部分时玩一玩有帮助。',
+        groups: [...grades, { id: `${subject.id}-${tier}-all`, title: tier === 'for' ? zh({ k: 'play.whole' }) : '好几个年级都能玩', items: items.filter(wide) }].filter((g) => g.items.length),
+      })
+    }
+  }
+  sections.push({
+    title: zh({ k: 'play.park' }),
+    note: '不跟着哪一册课本走，想玩哪个点哪个。',
+    groups: PARK_GROUPS.map((g) => ({ id: `park-${g}`, title: zh({ k: `play.group.${g}` }), items: parkActivities(g) })),
+  })
+  return sections
+}
+
+/** 总页里没有单页的活动从哪打开：只跟一个年级的带上那个年级，跨年级的不带（打开后自己选） */
+const listFrom = (x: Activity): PlayFrom => (placeCourses(mainPlaces(x)).length === 1 ? firstPlace(x)!.from : null)
+
+function activitiesPage(siteUrl: string, analytics: AnalyticsConfig | null): string {
+  const n = ACTIVITIES.length
+  const sections = playSections()
+  const title = `小学数学、语文互动小游戏：${n} 个学习活动，配人教版课本`
+  const description = `${n} 个小学生学习活动，按人教版课本归好类：数学、语文每个年级的配套小游戏和推荐活动，还有数独、推理、猜谜语。每个一句话说清玩什么，配套的写着配课本哪一课；在浏览器里点开就玩，免费、无广告。`
+  const item = (x: Activity): string => {
+    const tier = tierOf(x)
+    return `        <li><a href="${playHref(x, PLAY_ROOT, listFrom(x))}">${esc(x.title)}</a>${introOf(x) ? `<br />${esc(introOf(x))}` : ''}${
+      tier === 'park' ? '' : `<small>${tier === 'for' ? '配套' : '推荐'}：${esc(placeText(mainPlaces(x)))}</small>`
+    }</li>`
+  }
+  const body = `
+    <h1>学习活动：配着课本玩的互动小游戏</h1>
+    <p class="lead">${esc(description)}</p>
+    <nav class="toc" aria-label="目录">
+${sections.map((s) => `      <p><b>${esc(s.title)}</b>${s.groups.map((g) => `<a href="#${g.id}">${esc(g.title)}</a>`).join('')}</p>`).join('\n')}
+    </nav>
+${sections
+  .map(
+    (s) => `
+    <section class="sem">
+      <h2>${esc(s.title)}（${s.groups.reduce((sum, g) => sum + g.items.length, 0)} 个）</h2>
+      <p class="note">${esc(s.note)}</p>
+${s.groups
+  .map(
+    (g) => `      <h3 id="${g.id}">${esc(g.title)}</h3>
+      <ul class="acts">
+${g.items.map(item).join('\n')}
+      </ul>`,
+  )
+  .join('\n')}
+    </section>`,
+  )
+  .join('')}
+    <h2>按课本练习、对战</h2>
+    <p class="links">${liveCourses()
+      .map((o) => `<a href="${PLAY_ROOT}${coursePath(o.course)}">${esc(o.name)}</a>`)
+      .join('')}<a href="${PLAY_ROOT}">${SITE_NAME}首页</a></p>`
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    inLanguage: 'zh-CN',
+    author: AUTHOR,
+    isPartOf: webApp(siteUrl),
+    hasPart: {
+      '@type': 'ItemList',
+      name: '学习活动',
+      itemListElement: ACTIVITIES.filter(hasPlayPage).map((x, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: x.title,
+        ...(siteUrl ? { url: `${siteUrl}/${playPagePath(x)}` } : {}),
+      })),
+    },
+  }
+  return page({ path: PLAY_DIR, title, description, jsonLd: [jsonLd], style: PLAY_STYLE }, siteUrl, [{ href: PLAY_ROOT, text: SITE_NAME }, { text: '学习活动' }], body, analytics)
+}
+
+/** 推荐给的地方超过这么多个就只写年级 */
+const SEE_MAX = 6
+const RELATED_MAX = 8
+
+/** 「配套课本」一节：每个单元一行，链到知识点页（整个单元都配套的链到课程页的那个单元，后面照样列知识点） */
+function playBooks(x: Activity): string {
+  const { for: match, see } = placesOf(x)
+  const kpLink = (u: PlayUnit, k: KnowledgePoint): string => `<a href="${PLAY_ROOT}${kpPath(u.lc.course, k)}">${esc(plain(k.title))}</a>`
+  const row = (u: PlayUnit): string =>
+    `      <li>人教版${esc(u.lc.name)}${semName(u.unit.semester)} <a href="${PLAY_ROOT}${coursePath(u.lc.course)}#u-${u.unit.id}">${esc(plain(unitLabel(u.unit)))}</a>：${u.kps.map((k) => kpLink(u, k)).join('、')}</li>`
+  const seeKps = see.units.reduce((n, u) => n + u.kps.length, 0)
+  const seeLine =
+    see.vols.length || seeKps > SEE_MAX
+      ? placeCourses(see)
+          .map((lc) => `<a href="${PLAY_ROOT}${coursePath(lc.course)}">${esc(lc.name)}</a>`)
+          .join('、')
+      : see.units.flatMap((u) => u.kps.map((k) => `${esc(u.lc.name)}${semName(u.unit.semester)}「${kpLink(u, k)}」`)).join('、')
+  return `
+    <h2>配套课本</h2>
+${
+  match.units.length
+    ? `    <ul class="books">
+${match.units.map(row).join('\n')}
+    </ul>`
+    : `    <p>这个活动不跟着哪一册课本走，什么时候想换换脑筋都可以玩。</p>`
+}${seeLine ? `\n    <p class="note">学到这些内容时也推荐玩：${seeLine}</p>` : ''}`
+}
+
+/** 单页底部的其它活动：先列同单元的，不够再补同一门课里别的配套活动（活动表里挨得近的先列，内容最像，也不会每页都是同样几个）；乐园的列同一组 */
+function relatedActivities(x: Activity): { title: string; items: Activity[] }[] {
+  if (x.park) return [{ title: `其它${zh({ k: `play.group.${x.park}` })}活动`, items: parkActivities(x.park).filter((o) => o !== x) }]
+  const units = placesOf(x).for.units
+  const near = [...new Set(units.flatMap((u) => unitActivities(u.lc.course, u.unit)))].filter((o) => o !== x).slice(0, RELATED_MAX)
+  const lc = firstPlace(x)!.lc
+  const away = (o: Activity): number => Math.abs(ACTIVITIES.indexOf(o) - ACTIVITIES.indexOf(x))
+  const more = ACTIVITIES.filter((o) => o !== x && !near.includes(o) && placesOf(o).for.units.some((u) => u.lc.course.id === lc.course.id))
+    .sort((p, q) => away(p) - away(q))
+    .slice(0, RELATED_MAX - near.length)
+  return [
+    { title: '同单元的其它活动', items: near },
+    { title: `${lc.name}的其它活动`, items: more },
+  ].filter((g) => g.items.length)
+}
+
+/** 单页的标题：连站名不超过 42 个字，写得下就带上课本那一课的名字（活动名里已经有的不重复） */
+function playTitle(x: Activity): string {
+  const name = x.title.includes('游戏') ? x.title : `${x.title}互动小游戏`
+  if (!placesOf(x).for.units.length) return `${name}｜小学生逻辑推理在线玩`
+  const span = placeSpan(placesOf(x).for)
+  const lesson = placeNames(placesOf(x).for)
+  const options = [...(lesson.length === 1 && lesson[0] !== `「${x.title}」` ? [`${name}｜人教版${span}${lesson[0]}`] : []), `${name}｜人教版${span}`, `${name}｜${span}`]
+  return options.find((t) => [...`${t} · ${SITE_NAME}`].length <= 42) ?? `${name}｜人教版小学${zh(firstPlace(x)!.lc.subject.title)}`
+}
+
+function activityPage(x: Activity, siteUrl: string, analytics: AnalyticsConfig | null): string {
+  const copy = PLAY_SEO[x.id]!
+  const places = placesOf(x).for
+  const inBook = places.units.length > 0
+  const title = playTitle(x)
+  const description = `${copy.intro}${inBook ? `配套人教版${placeText(places)}。` : ''}在手机、平板、电脑的浏览器里打开就能玩，免费、无广告。`
+  const body = `
+    <h1>${esc(x.title)}</h1>
+    <div class="play-top">
+      <span class="art"><img src="${PLAY_ROOT}play/covers/${x.id}.webp" alt="${esc(x.title)}的插画" width="256" height="256" loading="lazy" /></span>
+      <div>
+        <p class="lead">${esc(copy.intro)}</p>
+        <a class="cta" href="${appPlay(x, PLAY_ROOT, firstPlace(x)?.from ?? null)}">打开这个活动</a>
+        <p class="note">在手机、平板、电脑的浏览器里直接玩，免费、无广告、不用注册。</p>
+      </div>
+    </div>
+    <h2>玩什么</h2>
+    <p>${esc(copy.what ?? '')}</p>
+    <h2>怎么玩</h2>
+    <p>${esc(copy.how ?? '')}</p>
+    <h2>练什么</h2>
+    <p>${esc(copy.learn ?? '')}</p>${playBooks(x)}${relatedActivities(x)
+      .map(
+        (g) => `
+    <h2>${esc(g.title)}</h2>
+    <p class="links">${g.items.map((o) => `<a href="${playHref(o, PLAY_ROOT, firstPlace(o)?.from ?? null)}">${esc(o.title)}</a>`).join('')}</p>`,
+      )
+      .join('')}
+    <h2>更多</h2>
+    <p class="links"><a href="./">全部学习活动</a>${placeCourses(places)
+      .map((o) => `<a href="${PLAY_ROOT}${coursePath(o.course)}">${esc(o.name)}全部知识点</a>`)
+      .join('')}<a href="${PLAY_ROOT}">${SITE_NAME}首页</a></p>`
+  const grades = [...new Set(placeCourses(places).map((lc) => `小学${zh(lc.grade.title)}`))]
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: x.title,
+    description,
+    inLanguage: 'zh-CN',
+    learningResourceType: '互动小游戏',
+    ...(grades.length ? { educationalLevel: grades } : {}),
+    educationalUse: 'practice',
+    teaches: copy.learn,
+    ...(inBook ? { about: `人教版${placeText(places)}` } : {}),
+    audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+    isAccessibleForFree: true,
+    author: AUTHOR,
+    isPartOf: webApp(siteUrl),
+  }
+  return page(
+    { path: playPagePath(x), title, description, jsonLd: [jsonLd], style: PLAY_STYLE },
+    siteUrl,
+    [{ href: PLAY_ROOT, text: SITE_NAME }, { href: './', text: '学习活动' }, { text: x.title }],
+    body,
+    analytics,
+  )
+}
+
 // ── 全部静态页 + robots / sitemap ──────────────────────────────────────
 
 export interface StaticPage {
@@ -1286,13 +1668,15 @@ export function staticPages(siteUrl: string, analytics: AnalyticsConfig | null =
       out.push({ file: kpPath(lc.course, kp), path: kpPath(lc.course, kp), html: kpPage(lc, kp, siteUrl, analytics) })
     }
   }
+  out.push({ file: `${PLAY_DIR}index.html`, path: PLAY_DIR, html: activitiesPage(siteUrl, analytics) })
+  for (const x of ACTIVITIES.filter(hasPlayPage)) out.push({ file: playPagePath(x), path: playPagePath(x), html: activityPage(x, siteUrl, analytics) })
   out.push({ file: `${HELP_PATH}index.html`, path: HELP_PATH, html: helpPage(siteUrl, analytics) })
   out.push({ file: NOT_FOUND_FILE, path: NOT_FOUND_FILE, html: notFoundPage(siteUrl, analytics), noindex: true })
   return out
 }
 
-/** 静态页所在的顶层目录（= 学科 id + help），脚本重新生成前先清掉，改了知识点 id 不会留下旧页 */
-export const STATIC_DIRS: string[] = [...SUBJECTS.map((s) => s.id), 'help']
+/** 静态页所在的顶层目录（= 学科 id + 学习活动 + help），脚本重新生成前先清掉，改了知识点 id 不会留下旧页 */
+export const STATIC_DIRS: string[] = [...SUBJECTS.map((s) => s.id), 'activities', 'help']
 
 /** SEO 工具的外链爬虫（Semrush、Ahrefs、Moz）整站拒掉：抓来的数据卖给它们自己的付费用户，不带来访客 */
 const BLOCKED_CRAWLERS = ['SemrushBot', 'AhrefsBot', 'DotBot']
@@ -1426,7 +1810,10 @@ export function homeBody(): string {
         <p>同一个知识点的课本题，红队和蓝队各答各的，谁先答对 8 题谁赢：可以打机器人（三档速度），可以两个人一台平板左右分屏，也可以每人一台设备扫码进同一个房间（两队各最多 6 人，还能观战）；每答对一题，${SKINS.length} 种实时绘图的游戏画面就走一步（${esc(SKINS.map((s) => zh({ k: `skin.${s.id}` })).join('、'))}），开局先讲一句规则，得分有音效和语音提示。不想比的时候，直接点知识点就是一份安静的同步练习：一轮 8 题，做完打勾。</p>
 ${sections}
 ${soonLine ? `        <p>${esc(soonLine)}</p>
-` : ''}        <p><a href="./${HELP_PATH}">帮助与说明：对战玩法、规则、技巧、学习内容、常见问题 →</a></p>
+` : ''}        <h2>学习活动</h2>
+        <p>除了对战和练习，还有 ${ACTIVITIES.length} 个互动小活动：和课本某一课配套的，按年级出题的，还有数独、猜谜语这些换换脑筋的，点开就能玩。</p>
+        <p><a href="./${PLAY_DIR}">按年级看全部学习活动 →</a></p>
+        <p><a href="./${HELP_PATH}">帮助与说明：对战玩法、规则、技巧、学习内容、常见问题 →</a></p>
         <p>${openSourceLine()}</p>
         <p>${sisterLinks()}</p>
         ${contactBlock('./')}

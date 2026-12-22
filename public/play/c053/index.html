@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c053" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>量词对对碰 · 小学语文</title>
+    <meta name="theme-color" content="#91ebf4" />
+    <meta name="author" content="play" />
+    <link rel="icon" href="data:," />
+    <link rel="preload" as="image" href="img/sea900.webp?v=1fd2904c16" media="(max-width:540px)" />
+    <link rel="preload" as="image" href="img/sea1560.webp?v=69942aa779" media="(min-width:541px)" />
+    <link rel="stylesheet" href="style.css?v=7c680b6bd7" />
+    <script defer src="app.js?v=c1adab080c"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <div class="ocean" aria-hidden="true">
+      <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" fill="currentColor">
+        <defs>
+          <g id="weed">
+            <path d="M0 0C-24-48 0-88-22-130Q-42-170-25-184C-28-147 32-121 12-72Q1-39 8 0Z" />
+            <path d="M2-5C-45-75 4-93-83-130C-43-92-92-57 2-5M4-32C3-114 57-77 49-183C95-95 30-95 4-32" />
+            <path d="M0 0Q-8-70 67-86C31-70 48-24 0 0" />
+          </g>
+          <g id="reef" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="15">
+            <path
+              d="M0 0Q-3-46-27-76T-35-159M-8-34Q31-35 58-98T77-177M44-73Q23-104 33-143M-23-78Q-92-75-87-143M-39-115Q-11-125-7-183M67-128Q104-119 111-163"
+            />
+          </g>
+          <g id="school">
+            <path id="fish" d="M0 0Q25-20 54-4L71-13L68 0L71 13L54 5Q25 23 0 0" />
+            <use href="#fish" transform="translate(72 -34)scale(.66)" />
+            <use href="#fish" transform="translate(82 35)scale(.47)" />
+            <use href="#fish" transform="translate(145 -12)scale(.3)" />
+          </g>
+        </defs>
+        <g opacity=".23">
+          <use href="#school" transform="translate(35 138)scale(1.04)" />
+          <use href="#school" transform="translate(1150 70)scale(-.77 .77)" />
+        </g>
+        <g opacity=".35">
+          <use href="#weed" transform="translate(1180 426)scale(1.65)" />
+          <use href="#reef" transform="translate(1050 460)scale(1.2)" />
+          <use href="#weed" transform="translate(150 488)scale(1.23)" />
+          <use href="#reef" transform="translate(34 415)scale(1.03)" />
+        </g>
+        <path opacity=".36" d="M0 380Q128 388 239 430T645 435T960 424T1200 399V460H0" />
+        <g opacity=".55">
+          <use href="#weed" transform="translate(1110 483)scale(1.02)" />
+          <use href="#weed" transform="translate(46 486)scale(1.1)" />
+        </g>
+      </svg>
+    </div>
+    <main>
+      <header>
+        <picture
+          ><source media="(max-width:540px)" srcset="img/sea900.webp?v=1fd2904c16" />
+          <img src="img/sea1560.webp?v=69942aa779" width="1560" height="520" fetchpriority="high" alt=""
+        /></picture>
+        <div class="title">
+          <div class="subject">小学语文</div>
+          <h1><span>量词</span><em>对对碰</em></h1>
+          <nav aria-label="辅助功能">
+            <button id="sound" data-a="sound"></button
+            ><button id="py" data-a="py" aria-label="拼音">拼音</button
+            ><button data-a="help" aria-label="玩法说明" id="help"></button>
+          </nav>
+        </div>
+      </header>
+      <div class="panel">
+        <div class="status">
+          <button id="level" data-a="levels" aria-label="选择关卡"></button>
+          <div class="progress">
+            <div id="track"></div>
+            <strong id="count"></strong>
+          </div>
+          <button id="points" data-a="stats" aria-label="我的星星"></button>
+        </div>
+        <div id="message" role="status" aria-live="polite"></div>
+        <section id="board" aria-label="量词连线">
+          <div id="left"></div>
+          <svg id="links" aria-hidden="true"></svg>
+          <div id="right"></div>
+        </section>
+        <div class="actions">
+          <button id="book" data-a="book">图鉴</button><button id="hint" data-a="hint">提示</button
+          ><button id="errors" data-a="errors">错题本</button>
+        </div>
+      </div>
+    </main>
+    <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    <div id="overlay" hidden>
+      <section role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="dlgtitle" id="modal"></section>
+    </div>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

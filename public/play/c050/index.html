@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c050" data-subject="chinese">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#e6f4ff" />
+    <title>小学语文 · 错别字警局</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css?v=5156ea328" />
+    <script defer src="game.js?v=ffdb9fc78"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <picture
+          ><source media="(max-width:640px)" srcset="img/patrol-s.webp" />
+          <img src="img/patrol.webp" alt="" width="1650" height="550" fetchpriority="high"
+        /></picture>
+        <h1>
+          <span data-word="错别字">错别字</span
+          ><span class="yellow" data-word="警局"
+            >警局<svg class="siren" viewBox="0 0 78 72" aria-hidden="true">
+              <defs>
+                <linearGradient id="s1" x2="0" y2="1">
+                  <stop stop-color="#ff9e77" />
+                  <stop offset=".55" stop-color="#ff4449" />
+                  <stop offset="1" stop-color="#c92139" />
+                </linearGradient>
+              </defs>
+              <path d="M10 55h58v8H10z" stroke="#fff" stroke-width="7" stroke-linejoin="round" />
+              <path d="M16 54l4-23a19 19 0 0 1 38 0l4 23Z" fill="url(#s1)" stroke="#fff" stroke-width="4" />
+              <path
+                d="M27 38q0-14 10-15"
+                fill="none"
+                stroke="#fff3d9"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+              <rect x="9" y="53" width="60" height="11" rx="5" fill="#13569f" />
+              <path
+                d="M14 31l-8-7M22 14l-5-9M61 15l5-9M66 32l8-6"
+                stroke="#fff"
+                stroke-width="5"
+                stroke-linecap="round"
+              /></svg
+          ></span>
+        </h1>
+        <button id="sound" class="round" aria-label="关闭音效"></button>
+      </header>
+      <section class="folder">
+        <div class="bar">
+          <button id="level" aria-label="选择年级和关卡"></button>
+          <div class="streak"><span data-art="fire"></span>连对 <b id="count">0</b></div>
+        </div>
+        <div class="paper">
+          <div class="progress">
+            <span id="num"></span>
+            <div id="steps" aria-hidden="true"></div>
+            <button id="help" aria-label="玩法说明" title="玩法说明" data-icon="question"></button>
+          </div>
+          <section id="task">
+            <h2 id="question" aria-live="polite"></h2>
+            <div class="sheet" id="sheet">
+              <span class="clip" aria-hidden="true"></span>
+              <div id="line"></div>
+              <span class="paw" data-icon="paw" aria-hidden="true"></span>
+            </div>
+            <div role="status" id="feedback" hidden></div>
+            <div id="options"></div>
+            <div id="tools">
+              <button id="hint" data-icon="bulb">查看线索</button
+              ><button id="skip" data-icon="turn">稍后再查</button>
+            </div>
+            <div id="answer" hidden></div>
+          </section>
+          <div id="summary" hidden></div>
+        </div>
+      </section>
+      <nav aria-label="警局大厅">
+        <button id="book"><span data-art="book"></span>错题档案<b id="badge" hidden></b></button
+        ><button id="fast"><span data-art="shield"></span>词语安检</button
+        ><button id="honors"><span data-art="medal"></span>我的勋章</button>
+      </nav>
+      <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    </main>
+    <div id="shade" hidden>
+      <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+        <div class="titlebar">
+          <h2 id="heading"></h2>
+          <button id="close" data-icon="close" aria-label="关闭"></button>
+        </div>
+        <div id="content"></div>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

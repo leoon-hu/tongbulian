@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="c064" data-subject="chinese" data-paper data-masthead>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#faf7ef" />
+    <title>中华成语馆</title>
+    <meta name="description" content="在八个主题展厅中探索160个成语，听典故、学用法，玩成语闯关游戏。" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23b53927' rx='10'/%3E%3Ctext x='4' y='33' font-size='34' fill='ivory'%3E成%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./assets/museum.css?v=cef405ea" />
+    <script defer src="./assets/museum.js?v=cef405ea"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="home" viewBox="0 0 24 24">
+          <path d="M2 10 12 2l10 8M4 9v10q0 2 2 2h4v-7h4v7h4q2 0 2-2V9" />
+        </symbol>
+        <symbol id="book" viewBox="0 0 24 24">
+          <path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15" />
+        </symbol>
+        <symbol id="game" viewBox="0 0 24 24">
+          <path d="M5 3h14v5c0 5-4 9-7 9s-7-4-7-9zM5 5H1q0 8 5 8m13-8h4q0 8-5 8M12 17v4m-5 0h10" />
+        </symbol>
+        <symbol id="star" viewBox="0 0 24 24">
+          <path
+            d="m12 2 3.25 6.45 7.1 1.02-5.17 5.02 1.2 7.02L12 18.16l-6.38 3.35 1.2-7.02L1.65 9.47l7.1-1.02Z"
+          />
+        </symbol>
+        <symbol id="search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="7.4" />
+          <path d="m16 16 5.5 5.5" />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M11 3 5.8 8H2v8h3.8l5.2 5zM15 8q4 4 0 8m3.5-12q8 8 0 16" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M11 3 5.8 8H2v8h3.8l5.2 5zM16 9l6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="music" viewBox="0 0 24 24">
+          <path d="M3 16v-4a9 9 0 0 1 18 0v4" />
+          <rect x="3" y="12" width="5" height="9" rx="2" />
+          <rect x="16" y="12" width="5" height="9" rx="2" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol>
+        <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14" /></symbol>
+        <symbol id="tick" viewBox="0 0 24 24"><path d="M3 12l6 6L21 5" /></symbol>
+        <symbol id="redo" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></symbol>
+        <symbol id="hall" viewBox="0 0 32 32">
+          <path
+            d="M16 2c-2 4-10 7-14 6 2 2 3 3 6 3h16q4 0 6-3c-5 1-11-2-14-6ZM16 1v2M5 15h22M3 29h26M6 25h20M8 16v9m16-9v9m-11 0v-6h6v6M10 12v2m12-2v2"
+          />
+        </symbol>
+        <symbol id="cloud" viewBox="0 0 64 24">
+          <path
+            d="M1 18h26c2 0 2-3 0-3h-9c-8 0-7-8-1-8 0-7 12-8 14 0 5-5 11-1 10 4h9c7 0 7 7 1 7H34c-3 0-3-4 0-4h4M21 11q-3-5 3-5 4 0 4 4M16 22h27m3 0h4m8-8h5"
+          />
+        </symbol>
+        <symbol id="corner" viewBox="0 0 38 38">
+          <path d="M0 38V0h38M4 31V13h9v-9h18M0 9h9V0M4 4h1v1H4zm13 0v5h6V4M4 17h5v6H4" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a href="#home" class="logo" aria-label="中华成语馆首页"
+          ><span
+            ><svg class="ic" aria-hidden="true"><use href="#hall" /></svg></span
+          ><img alt="中华成语馆" src="./assets/brand.webp" width="184" height="39"
+        /></a>
+        <nav aria-label="主导航">
+          <a href="#home"
+            ><svg class="ic" aria-hidden="true"><use href="#home" /></svg>首页</a
+          ><a href="#library"
+            ><svg class="ic" aria-hidden="true"><use href="#book" /></svg>成语词典</a
+          ><a href="#quiz"
+            ><svg class="ic" aria-hidden="true"><use href="#game" /></svg>趣味闯关</a
+          ><a href="#saved"
+            ><svg class="ic" aria-hidden="true"><use href="#star" /></svg>我的收藏</a
+          >
+        </nav>
+        <div class="extras">
+          <button class="find" data-do="search" aria-label="搜索成语或拼音">
+            <svg class="ic" aria-hidden="true"><use href="#search" /></svg><span>搜索成语或拼音</span></button
+          ><button id="fxButton" class="round" data-do="sound" title="关闭游戏音效" aria-label="关闭游戏音效">
+            <svg class="ic" aria-hidden="true"><use href="#sound" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="front">
+        <section class="hero">
+          <picture
+            ><source media="(max-width: 680px)" srcset="./assets/mobile.webp" />
+            <img
+              alt="画家提笔，为云雾中的青龙点上眼睛"
+              fetchpriority="high"
+              src="./assets/hero.webp"
+              width="1640"
+              height="618"
+          /></picture>
+          <div class="frame">
+            <svg class="ic" aria-hidden="true"><use href="#corner" /></svg
+            ><svg class="ic" aria-hidden="true"><use href="#corner" /></svg
+            ><svg class="ic" aria-hidden="true"><use href="#corner" /></svg
+            ><svg class="ic" aria-hidden="true"><use href="#corner" /></svg>
+          </div>
+          <div class="intro">
+            <div class="tag">
+              <svg class="ic" aria-hidden="true"><use href="#book" /></svg>成语故事<span></span>
+            </div>
+            <h1><img src="./assets/title.webp" width="318" height="79" alt="画龙点睛" /></h1>
+            <div class="spell">
+              huà lóng diǎn jīng<button class="say" data-do="say" data-id="0" aria-label="朗读画龙点睛">
+                <svg class="ic" aria-hidden="true"><use href="#sound" /></svg>
+              </button>
+            </div>
+            <p>比喻在关键处加上精彩的一笔，让整体更生动。</p>
+            <div class="actions">
+              <button class="btn red" data-do="read" data-id="0">
+                <svg class="ic" aria-hidden="true"><use href="#book" /></svg>读故事</button
+              ><button class="btn outline" data-do="listen">
+                <svg class="ic" aria-hidden="true"><use href="#music" /></svg>听故事
+              </button>
+            </div>
+          </div>
+        </section>
+        <section>
+          <div class="heading">
+            <h2>
+              <svg class="ic" aria-hidden="true"><use href="#hall" /></svg>主题展厅<svg
+                class="ic"
+                aria-hidden="true"
+              >
+                <use href="#cloud" />
+              </svg>
+            </h2>
+            <a href="#library"
+              >全部成语<span>160</span><svg class="ic" aria-hidden="true"><use href="#right" /></svg
+            ></a>
+          </div>
+          <div id="tiles"></div>
+        </section>
+        <section>
+          <div class="heading">
+            <h2>
+              <svg class="ic" aria-hidden="true"><use href="#game" /></svg>趣味闯关<svg
+                class="ic"
+                aria-hidden="true"
+              >
+                <use href="#cloud" />
+              </svg>
+            </h2>
+            <a href="#quiz"
+              >选择范围<svg class="ic" aria-hidden="true"><use href="#right" /></svg
+            ></a>
+          </div>
+          <div class="modes" id="homeGames"></div>
+        </section>
+      </div>
+      <div id="page" hidden></div>
+    </main>
+    <footer>&ensp;&ensp;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;&#12288;</footer>
+    <div id="sheet" hidden>
+      <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="word"></section>
+    </div>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

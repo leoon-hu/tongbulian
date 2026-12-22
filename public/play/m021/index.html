@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-activity="m021" data-subject="math">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <script src="../bridge.js?v=3b666358"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#37c6ff" />
+    <meta name="description" content="和小狐狸一起看图认方位、给小火车排队、学习东南西北、按指令寻找宝箱。" />
+    <title>方位大冒险</title>
+    <link rel="stylesheet" href="./assets/10154c0b8982.css" />
+    <script defer src="./assets/ad8c2bf3dfe2.js"></script>
+    <link rel="stylesheet" href="../activity.css?v=0d4a565a" media="screen" />
+  </head>
+  <body>
+    <picture id="valley"
+      ><source media="(max-aspect-ratio: 4/5)" srcset="./images/sky.webp" />
+      <img src="./images/land.webp" alt="" fetchpriority="high"
+    /></picture>
+    <main>
+      <header>
+        <button data-act="album" class="collection bubble" aria-label="我的星星">
+          <img data-img="star" alt="" /><strong id="earned">0</strong><span>/32</span>
+        </button>
+        <h1><img data-img="compass" alt="" /><span>方位</span><b>大冒险</b></h1>
+        <div class="tools">
+          <button data-act="sound" class="bubble" aria-label="声音"></button
+          ><button data-act="help" class="bubble" aria-label="游戏玩法">?</button>
+        </div>
+      </header>
+      <nav aria-label="选择玩法"></nav>
+      <section class="game">
+        <div class="ask">
+          <button data-act="listen" aria-label="听题" title="听题"></button>
+          <h2 id="prompt" aria-live="polite"></h2>
+          <button data-act="hint" aria-label="提示" title="提示"></button>
+        </div>
+        <div id="board"></div>
+        <p id="message" role="status"></p>
+        <div class="under">
+          <div id="progress"></div>
+          <button data-act="again"></button>
+        </div>
+      </section>
+    </main>
+    <div id="shade" hidden>
+      <article role="dialog" aria-modal="true" aria-labelledby="heading" tabindex="-1"></article>
+    </div>
+    <output role="status"></output><audio id="speech" preload="none"></audio
+    ><audio id="fx" preload="none"></audio>
+  </body>
+</html>
