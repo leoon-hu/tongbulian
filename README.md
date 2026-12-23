@@ -678,7 +678,7 @@ screenshots/                 README 用的预览图（npm run screenshots 生成
 scripts/                     collect-speech.mjs 收集语料、build-audio.py 生成音频包、seo.mjs 生成静态页、og.mjs 渲染分享图、
                              videos.mjs 生成课程视频对照表（src/content/videos.ts，地图上的「▶ 视频」，没有同步课的用标了来源的替代视频）、
                              promo.mjs + promo/ 渲染首页宣传片（画面页 scene.ts 用的就是对战和打怪兽的游戏模块，逐帧截图交给 ffmpeg）、
-                             play-import.mjs 整理学习活动（play/ 里是它们的公共样式、换主色的规则、声音桥接，和对活动内容的改动 patches*.mjs：去掉锁关和限时玩法、改掉超出课本的题型）、play-check.mjs 逐个打开核对、
+                             play-import.mjs 整理学习活动（play/ 里是它们的公共样式、换主色的规则、声音桥接，和对活动内容的改动 patches*.mjs：去掉锁关和限时玩法、改掉超出课本的题型；art/ 是自己画来替换原图的背景）、play-check.mjs 逐个打开核对、
                              screenshots.mjs / battle-survey.mjs / game-survey.mjs 截图核对（lib/ 里是无头 Chrome 工具与版本号）
 vite.config.ts               base './'、PWA 清单与预缓存（静态页不进预缓存）、siteMeta（按 .env 的 SITE_URL 填绝对地址）、
                              analyticsTag（按 .env 的 VITE_UMAMI_* 加访问统计标签）、dev 的 /ws 代理

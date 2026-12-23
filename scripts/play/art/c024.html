@@ -1,0 +1,508 @@
+<!doctype html>
+<!-- 汉字拼音消消乐（c024）的背景：自己画的草地、苹果树、风车和热气球。直接打开是横屏（1512×946），地址后面加 #portrait 是竖屏（780×1231）。
+     画布按两倍画，导出时缩回原尺寸，存成 c024-landscape.webp / c024-portrait.webp -->
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; background: #000 }
+  canvas { display: block }
+</style>
+<canvas id="c"></canvas>
+<script>
+  const TALL = location.hash === '#portrait'
+  const [W, H, HORIZON] = TALL ? [780, 1231, 790] : [1512, 946, 560]
+  const canvas = document.getElementById('c')
+  canvas.width = W * 2
+  canvas.height = H * 2
+  canvas.style.width = W + 'px'
+  const g = canvas.getContext('2d')
+  g.scale(2, 2)
+  let seed = 20261223
+  const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296)
+  const rr = (a, b) => a + rnd() * (b - a)
+  const pick = (list) => list[Math.floor(rnd() * list.length)]
+  const { PI, sin, cos, hypot, sqrt, max, min } = Math
+  const linear = (x0, y0, x1, y1, ...stops) => {
+    const f = g.createLinearGradient(x0, y0, x1, y1)
+    stops.forEach(([at, c]) => f.addColorStop(at, c))
+    return f
+  }
+  const radial = (x, y, r, ...stops) => {
+    const f = g.createRadialGradient(x, y, 0, x, y, r)
+    stops.forEach(([at, c]) => f.addColorStop(at, c))
+    return f
+  }
+  const oval = (x, y, rx, ry, fill, turn = 0) => {
+    g.beginPath()
+    g.ellipse(x, y, rx, ry, turn, 0, PI * 2)
+    g.fillStyle = fill
+    g.fill()
+  }
+  const shape = (fill, draw) => {
+    g.beginPath()
+    draw()
+    g.fillStyle = fill
+    g.fill()
+  }
+  /** 横屏的位置画好的东西，整个挪到竖屏的位置：原来的 (x, y) 落到 (tx, ty)，放大 k 倍 */
+  const moved = (x, y, tx, ty, k, draw) => {
+    g.save()
+    g.translate(tx, ty)
+    g.scale(k, k)
+    g.translate(-x, -y)
+    draw()
+    g.restore()
+  }
+  const soft = (blur, draw) => {
+    g.save()
+    g.filter = `blur(${blur}px)`
+    draw()
+    g.restore()
+  }
+
+  // —— 天空、太阳光 ——
+  g.fillStyle = linear(0, 0, 0, HORIZON + 40, [0, '#37b4f2'], [0.45, '#79d5fa'], [0.85, '#c9f1fb'], [1, '#eafaf3'])
+  g.fillRect(0, 0, W, H)
+  g.fillStyle = radial(TALL ? W / 2 : 760, -30, 640, [0, 'rgba(255,255,255,.85)'], [0.3, 'rgba(255,255,255,.42)'], [1, 'rgba(255,255,255,0)'])
+  g.fillRect(0, 0, W, HORIZON + 60)
+
+  // —— 云：一团团圆球，底下带一点蓝影 ——
+  function cloud(cx, cy, k) {
+    const puffs = []
+    for (let i = 0; i < 13; i++) {
+      const t = i / 12
+      const r = (22 + 34 * sin(PI * t) * rr(0.75, 1.15)) * k
+      puffs.push([cx + (t - 0.5) * 230 * k, cy - r * 0.55 - 20 * k * sin(PI * t) * rr(0.2, 1), r])
+    }
+    soft(5 * k, () => puffs.forEach(([x, y, r]) => oval(x, y + 9 * k, r * 1.02, r * 0.95, 'rgba(120,186,228,.35)')))
+    puffs.forEach(([x, y, r]) => oval(x, y, r, r * 0.95, linear(0, y - r, 0, y + r, [0, '#ffffff'], [0.62, '#f8fcff'], [1, '#cfe8f8'])))
+    puffs.forEach(([x, y, r]) => oval(x - r * 0.15, y - r * 0.2, r * 0.8, r * 0.72, radial(x - r * 0.25, y - r * 0.35, r * 0.85, [0, 'rgba(255,255,255,1)'], [1, 'rgba(255,255,255,0)'])))
+  }
+  const CLOUDS = TALL
+    ? [[105, 265, 0.8], [655, 300, 0.92], [300, 92, 0.5], [590, 120, 0.45], [420, 560, 0.55], [90, 610, 0.42]]
+    : [[130, 175, 0.95], [480, 92, 0.62], [1045, 105, 0.7], [1420, 190, 0.9], [1215, 415, 0.5], [330, 400, 0.45]]
+  CLOUDS.forEach((c) => cloud(...c))
+
+  // —— 飞鸟 ——
+  g.strokeStyle = '#4d86ad'
+  g.lineWidth = 2.2
+  g.lineCap = 'round'
+  const BIRDS = TALL
+    ? [[430, 190, 1], [464, 210, 0.75], [404, 220, 0.7], [520, 470, 0.8]]
+    : [[640, 70, 1], [676, 92, 0.75], [612, 101, 0.7], [1232, 300, 0.8], [1256, 318, 0.6]]
+  for (const [x, y, k] of BIRDS) {
+    g.beginPath()
+    g.moveTo(x - 11 * k, y - 4 * k)
+    g.quadraticCurveTo(x - 5 * k, y - 8 * k, x, y)
+    g.quadraticCurveTo(x + 5 * k, y - 8 * k, x + 11 * k, y - 4 * k)
+    g.stroke()
+  }
+
+  // —— 热气球 ——
+  function balloon(x, y, r, colors) {
+    g.save()
+    g.beginPath()
+    g.moveTo(x - r * 0.3, y + r * 1.32)
+    g.bezierCurveTo(x - r * 0.5, y + r * 0.95, x - r, y + r * 0.6, x - r, y)
+    g.arc(x, y, r, PI, 0)
+    g.bezierCurveTo(x + r, y + r * 0.6, x + r * 0.5, y + r * 0.95, x + r * 0.3, y + r * 1.32)
+    g.closePath()
+    g.clip()
+    const n = 7
+    for (let i = n; i >= 1; i--) {
+      const rx = r * 1.02 * sin((PI / 2) * (i / n))
+      oval(x, y + r * 0.16, rx, r * 1.25, colors[i % colors.length])
+    }
+    g.fillStyle = radial(x - r * 0.4, y - r * 0.45, r * 2, [0, 'rgba(255,255,255,.55)'], [0.35, 'rgba(255,255,255,0)'], [0.7, 'rgba(120,40,40,.08)'], [1, 'rgba(90,30,60,.38)'])
+    g.fillRect(x - r, y - r, r * 2, r * 2.6)
+    g.restore()
+    g.strokeStyle = '#8d5a33'
+    g.lineWidth = r * 0.035
+    for (const s of [-1, -0.35, 0.35, 1]) {
+      g.beginPath()
+      g.moveTo(x + s * r * 0.28, y + r * 1.32)
+      g.lineTo(x + s * r * 0.2, y + r * 1.72)
+      g.stroke()
+    }
+    g.beginPath()
+    g.roundRect(x - r * 0.25, y + r * 1.7, r * 0.5, r * 0.36, r * 0.09)
+    g.fillStyle = linear(x - r * 0.25, 0, x + r * 0.25, 0, [0, '#d99a56'], [1, '#a5672f'])
+    g.fill()
+    g.beginPath()
+    g.roundRect(x - r * 0.29, y + r * 1.66, r * 0.58, r * 0.1, r * 0.05)
+    g.fillStyle = '#8a5125'
+    g.fill()
+  }
+  balloon(...(TALL ? [640, 392, 45] : [1268, 205, 42]), ['#ff7d6b', '#ffd45e'])
+  balloon(...(TALL ? [215, 395, 27] : [272, 178, 23]), ['#8f7bea', '#ffe07a'])
+
+  // —— 远山 ——
+  const ridge = (base, amp, freq, phase, top, bottom) =>
+    shape(linear(0, base - amp * 1.6, 0, HORIZON + 50, [0, top], [1, bottom]), () => {
+      g.moveTo(0, HORIZON + 80)
+      for (let x = 0; x <= W; x += 6) g.lineTo(x, base - amp * (0.6 * sin(x * freq + phase) + 0.4 * sin(x * freq * 2.3 + phase * 1.7)))
+      g.lineTo(W, HORIZON + 80)
+    })
+  ridge(HORIZON - 82, 40, 0.0062, 0.6, '#8fcde4', '#cdeff0')
+  ridge(HORIZON - 52, 30, 0.0088, 2.5, '#77c5c4', '#bfeccf')
+  ridge(HORIZON - 22, 21, 0.0115, 4.4, '#74cb95', '#b4ea9f')
+
+  // —— 一团树叶：先铺暗底，再按受光一层层点叶子（光从左上来） ——
+  function leaves(cx, cy, rx, ry, { n, size, dark, mid, light, turn = 0.9 }) {
+    const at = () => {
+      const a = rnd() * PI * 2, d = sqrt(rnd())
+      return [cos(a) * d, sin(a) * d]
+    }
+    oval(cx, cy, rx * 0.95, ry * 0.95, dark[0])
+    for (const [colors, share, limit] of [[dark, 0.3, 2], [mid, 0.4, 0.55], [light, 0.3, -0.05]])
+      for (let i = 0; i < n * share; i++) {
+        const [u, v] = at()
+        if (u * 0.55 + v * 0.85 > limit) continue
+        const s = size * rr(0.7, 1.25)
+        oval(cx + u * rx * 1.04, cy + v * ry * 1.04, s, s * 0.55, pick(colors), rr(-turn, turn) + PI / 5)
+      }
+  }
+  const GREEN = { dark: ['#2f8a3f', '#38964a', '#2a7d3a'], mid: ['#4fb04c', '#5cbb4d', '#46a548'], light: ['#8dd653', '#a5e25f', '#79cb4c'] }
+  const FRESH = { dark: ['#5bb35c', '#66bd62'], mid: ['#7fce68', '#8cd66c'], light: ['#b4e97c', '#c5f08b'] }
+  const TEAL = { dark: ['#3d9f7b', '#469f84'], mid: ['#5bb98c', '#67c293'], light: ['#8fdba3', '#a2e4ac'] }
+
+  // 远处一排小树
+  for (let x = -10; x < W + 20; x += rr(17, 30)) {
+    const r = rr(11, 21), y = HORIZON - 7 + 7 * sin(x * 0.011) - r * 0.55
+    leaves(x, y, r, r * rr(0.85, 1.1), { n: 90, size: 3.1, ...pick([TEAL, TEAL, FRESH]) })
+  }
+
+  // —— 草地 ——
+  const edge = (x) => HORIZON + 5 + 7 * sin(x * 0.0075 + 1)
+  shape(linear(0, HORIZON, 0, H, [0, '#b9ea62'], [0.3, '#9adb4c'], [0.7, '#76c63f'], [1, '#54ab35']), () => {
+    g.moveTo(0, H)
+    for (let x = 0; x < W + 8; x += 8) g.lineTo(x, edge(x))
+    g.lineTo(W, H)
+  })
+  soft(16, () => {
+    for (let i = 0; i < 34; i++) {
+      const y = rr(HORIZON + 30, H), d = (y - HORIZON) / (H - HORIZON)
+      oval(rr(0, W), y, 60 + 150 * d, 7 + 17 * d, pick(['rgba(222,250,128,.55)', 'rgba(205,244,110,.5)', 'rgba(64,150,48,.3)']), rr(-0.05, 0.05))
+    }
+  })
+  // 草叶：越近越长
+  function blades(count, y0, y1, colors, k = 1) {
+    const list = Array.from({ length: count }, () => [rr(-5, W + 5), rr(y0, y1)]).sort((a, b) => a[1] - b[1])
+    for (const [x, y] of list) {
+      const d = (y - HORIZON) / (H - HORIZON)
+      const len = (3 + 15 * d) * rr(0.6, 1.3) * k
+      const lean = rr(-0.45, 0.45) * len
+      g.strokeStyle = pick(colors)
+      g.lineWidth = 0.7 + 1.3 * d
+      g.beginPath()
+      g.moveTo(x, y)
+      g.quadraticCurveTo(x + lean * 0.3, y - len * 0.6, x + lean, y - len)
+      g.stroke()
+    }
+  }
+  g.globalAlpha = 0.5
+  blades(15000, HORIZON + 14, H + 12, ['#d5f47d', '#a9e358', '#6cbd3d', '#58a936', '#8ed34a'])
+  g.globalAlpha = 1
+
+  // —— 右边：小土坡上的风车 ——
+  function knoll(cx, cy, rx, ry) {
+    shape(linear(0, cy - ry, 0, cy + ry * 0.6, [0, '#c6ef6c'], [0.55, '#98d94d'], [1, 'rgba(136,208,70,0)']), () => {
+      g.moveTo(cx - rx, cy + ry * 0.6)
+      g.bezierCurveTo(cx - rx * 0.55, cy + ry * 0.35, cx - rx * 0.5, cy - ry, cx, cy - ry)
+      g.bezierCurveTo(cx + rx * 0.5, cy - ry, cx + rx * 0.55, cy + ry * 0.35, cx + rx, cy + ry * 0.6)
+    })
+  }
+  const mill = () => {
+  knoll(1385, 640, 330, 58)
+  // 石板路：从门口弯到画面右下
+  for (let i = 0; i < 11; i++) {
+    const t = i / 10, x = 1392 - 96 * sin(t * 2.7) + 12 * t, y = 618 + 215 * t * t + 46 * t, k = 0.55 + 1.35 * t
+    oval(x + 1, y + 4 * k, 21 * k, 8 * k, 'rgba(52,110,40,.45)')
+    oval(x, y, 21 * k, 8 * k, linear(0, y - 8 * k, 0, y + 8 * k, [0, '#fbf3df'], [1, '#cdbb97']), rr(-0.08, 0.08))
+  }
+  }
+  function windmill(x, foot, k) {
+    const top = foot - 212 * k
+    soft(7, () => oval(x + 26 * k, foot + 3, 84 * k, 12 * k, 'rgba(42,98,38,.5)'))
+    const body = () => {
+      g.moveTo(x - 56 * k, foot)
+      g.quadraticCurveTo(x - 41 * k, foot - 110 * k, x - 35 * k, top)
+      g.lineTo(x + 35 * k, top)
+      g.quadraticCurveTo(x + 41 * k, foot - 110 * k, x + 56 * k, foot)
+      g.quadraticCurveTo(x, foot + 13 * k, x - 56 * k, foot)
+    }
+    shape(linear(x - 56 * k, 0, x + 56 * k, 0, [0, '#fff8e4'], [0.35, '#fff3d6'], [0.75, '#efd3a2'], [1, '#d3a970']), body)
+    g.save()
+    g.beginPath()
+    body()
+    g.clip()
+    // 砖缝和石脚
+    g.strokeStyle = 'rgba(196,150,92,.45)'
+    g.lineWidth = 1.6 * k
+    for (let i = 0; i < 24; i++) {
+      const bx = x + rr(-48, 40) * k, by = foot - rr(40, 200) * k
+      g.beginPath()
+      g.roundRect(bx, by, 15 * k, 7 * k, 2.5 * k)
+      g.stroke()
+    }
+    for (let row = 0; row < 3; row++)
+      for (let i = -5; i < 6; i++) {
+        const sx = x + (i * 21 + (row % 2) * 10) * k, sy = foot + (6 - row * 13) * k
+        g.beginPath()
+        g.roundRect(sx, sy - 12 * k, 19.5 * k, 11.6 * k, 4 * k)
+        g.fillStyle = pick(['#b9b1a6', '#cbc3b5', '#a79f95', '#d6cebf'])
+        g.fill()
+      }
+    g.restore()
+    // 门、窗
+    g.beginPath()
+    g.roundRect(x - 19 * k, foot - 62 * k, 38 * k, 65 * k, [19 * k, 19 * k, 2, 2])
+    g.fillStyle = '#8b5227'
+    g.fill()
+    g.beginPath()
+    g.roundRect(x - 14 * k, foot - 57 * k, 28 * k, 60 * k, [14 * k, 14 * k, 1, 1])
+    g.fillStyle = linear(x - 14 * k, 0, x + 14 * k, 0, [0, '#58b9c8'], [1, '#2f8ea3'])
+    g.fill()
+    oval(x + 8 * k, foot - 26 * k, 2.6 * k, 2.6 * k, '#ffe08a')
+    oval(x, foot - 112 * k, 15 * k, 17 * k, '#a5652f')
+    oval(x, foot - 112 * k, 11 * k, 13 * k, linear(0, foot - 125 * k, 0, foot - 99 * k, [0, '#fff3b5'], [1, '#ffcf62']))
+    g.strokeStyle = '#a5652f'
+    g.lineWidth = 2.6 * k
+    g.beginPath()
+    g.moveTo(x - 11 * k, foot - 112 * k)
+    g.lineTo(x + 11 * k, foot - 112 * k)
+    g.moveTo(x, foot - 125 * k)
+    g.lineTo(x, foot - 99 * k)
+    g.stroke()
+    // 圆顶
+    shape(linear(x - 48 * k, 0, x + 48 * k, 0, [0, '#ff9075'], [0.4, '#f0624e'], [1, '#b93a35']), () => {
+      g.moveTo(x - 47 * k, top + 5 * k)
+      g.bezierCurveTo(x - 42 * k, top - 42 * k, x - 14 * k, top - 63 * k, x, top - 66 * k)
+      g.bezierCurveTo(x + 14 * k, top - 63 * k, x + 42 * k, top - 42 * k, x + 47 * k, top + 5 * k)
+      g.quadraticCurveTo(x, top + 18 * k, x - 47 * k, top + 5 * k)
+    })
+    g.strokeStyle = 'rgba(150,40,40,.35)'
+    g.lineWidth = 2 * k
+    for (const r of [0.35, 0.68]) {
+      g.beginPath()
+      g.ellipse(x, top - 62 * k + 60 * k * r, 47 * k * r * 0.95, 9 * k, 0, 0.1, PI - 0.1)
+      g.stroke()
+    }
+    oval(x, top - 68 * k, 5 * k, 5 * k, '#ffd45e')
+    // 风叶
+    const hx = x, hy = top - 12 * k
+    for (let i = 0; i < 4; i++) {
+      g.save()
+      g.translate(hx, hy)
+      g.rotate(0.42 + (i * PI) / 2)
+      g.shadowColor = 'rgba(80,60,40,.3)'
+      g.shadowBlur = 8
+      g.shadowOffsetX = 5
+      g.shadowOffsetY = 7
+      g.fillStyle = '#fffdf6'
+      g.beginPath()
+      g.roundRect(5 * k, 30 * k, 31 * k, 104 * k, 5 * k)
+      g.fill()
+      g.shadowColor = 'transparent'
+      g.strokeStyle = '#dcb27a'
+      g.lineWidth = 2.2 * k
+      for (let r = 1; r < 6; r++) {
+        g.beginPath()
+        g.moveTo(5 * k, (30 + r * 17.3) * k)
+        g.lineTo(36 * k, (30 + r * 17.3) * k)
+        g.stroke()
+      }
+      g.beginPath()
+      g.moveTo(20.5 * k, 31 * k)
+      g.lineTo(20.5 * k, 133 * k)
+      g.stroke()
+      g.strokeStyle = '#a9682f'
+      g.lineWidth = 3 * k
+      g.beginPath()
+      g.roundRect(5 * k, 30 * k, 31 * k, 104 * k, 5 * k)
+      g.stroke()
+      g.lineWidth = 6.5 * k
+      g.strokeStyle = '#94572a'
+      g.beginPath()
+      g.moveTo(0, 0)
+      g.lineTo(3 * k, 136 * k)
+      g.stroke()
+      g.restore()
+    }
+    oval(hx, hy, 11 * k, 11 * k, '#7d4720')
+    oval(hx - 2 * k, hy - 2 * k, 6.5 * k, 6.5 * k, '#ffcf62')
+  }
+  const millHouse = () => {
+  windmill(1388, 622, 1)
+  for (const [x, y, r] of [[1290, 612, 25], [1262, 622, 18], [1476, 610, 30], [1508, 620, 24]]) leaves(x, y, r * 1.25, r, { n: 260, size: 5, ...GREEN })
+  }
+  const rightSide = () => {
+    mill()
+    millHouse()
+  }
+  if (TALL) moved(1388, 622, 668, 868, 0.92, rightSide)
+  else rightSide()
+
+  // —— 左边：木栅栏和苹果树 ——
+  function fence(x0, x1, y, k) {
+    for (const dy of [-27, -13]) {
+      g.beginPath()
+      g.roundRect(x0 - 6, y + dy * k, x1 - x0 + 12, 6 * k, 3 * k)
+      g.fillStyle = linear(0, y + dy * k, 0, y + (dy + 6) * k, [0, '#f2c583'], [1, '#b97b3f'])
+      g.fill()
+    }
+    for (let x = x0; x <= x1; x += 27 * k) {
+      oval(x + 5 * k, y + 1, 10 * k, 3 * k, 'rgba(50,110,40,.4)')
+      g.beginPath()
+      g.roundRect(x - 5 * k, y - 38 * k, 10 * k, 39 * k, [5 * k, 5 * k, 1, 1])
+      g.fillStyle = linear(x - 5 * k, 0, x + 5 * k, 0, [0, '#fbd799'], [1, '#c08345'])
+      g.fill()
+    }
+  }
+  const leftSide = () => {
+  fence(206, 420, 628, 0.95)
+  soft(9, () => oval(150, 716, 170, 24, 'rgba(40,100,38,.5)'))
+  // 树干
+  shape(linear(78, 0, 176, 0, [0, '#a9703f'], [0.3, '#96602f'], [0.75, '#774821'], [1, '#5c3517']), () => {
+    g.moveTo(48, 720)
+    g.bezierCurveTo(88, 700, 92, 640, 90, 560)
+    g.bezierCurveTo(88, 510, 70, 470, 34, 430)
+    g.lineTo(58, 420)
+    g.bezierCurveTo(90, 450, 104, 470, 112, 492)
+    g.bezierCurveTo(116, 450, 116, 420, 108, 390)
+    g.lineTo(142, 390)
+    g.bezierCurveTo(142, 430, 144, 460, 146, 494)
+    g.bezierCurveTo(160, 466, 186, 446, 214, 432)
+    g.lineTo(230, 448)
+    g.bezierCurveTo(190, 480, 164, 520, 164, 570)
+    g.bezierCurveTo(164, 640, 172, 696, 218, 720)
+    g.quadraticCurveTo(176, 716, 158, 726)
+    g.quadraticCurveTo(128, 714, 104, 727)
+    g.quadraticCurveTo(82, 716, 48, 720)
+  })
+  g.strokeStyle = 'rgba(72,40,16,.35)'
+  g.lineWidth = 2
+  for (let i = 0; i < 15; i++) {
+    const x = rr(98, 156), y = rr(510, 660)
+    g.beginPath()
+    g.moveTo(x, y)
+    g.quadraticCurveTo(x + rr(-6, 6), y + 18, x + rr(-3, 3), y + rr(28, 46))
+    g.stroke()
+  }
+  oval(126, 588, 12, 16, '#5a3315')
+  oval(127, 590, 8.5, 12, '#38200d')
+  // 树冠：后面暗的几团，前面亮的几团
+  const DEEP = { dark: ['#24773a', '#2b8241'], mid: ['#36924a', '#3f9c4a'], light: ['#56b14d', '#63bb50'] }
+  for (const [x, y, rx, ry] of [[24, 420, 92, 68], [222, 414, 88, 62], [122, 352, 128, 88]]) leaves(x, y, rx, ry, { n: 950, size: 9, ...DEEP })
+  for (const [x, y, rx, ry] of [[6, 362, 88, 66], [238, 366, 74, 54], [70, 300, 88, 62], [180, 306, 88, 60], [124, 400, 78, 46], [46, 440, 58, 36], [210, 432, 56, 34]])
+    leaves(x, y, rx, ry, { n: 900, size: 8.4, ...GREEN })
+  for (const [x, y] of [[30, 398], [84, 348], [148, 372], [206, 340], [250, 398], [112, 424], [182, 438], [58, 456], [140, 296], [16, 332], [226, 452]]) {
+    oval(x + 2, y + 5, 14, 13, 'rgba(24,80,34,.45)')
+    oval(x, y, 13, 12.4, radial(x - 4, y - 5, 18, [0, '#ff9b84'], [0.4, '#ec4a3d'], [1, '#b0212b']))
+    oval(x - 4.5, y - 5, 3.2, 2.2, 'rgba(255,255,255,.8)', -0.6)
+    g.strokeStyle = '#6a3d1a'
+    g.lineWidth = 2.2
+    g.beginPath()
+    g.moveTo(x, y - 10)
+    g.quadraticCurveTo(x + 1, y - 16, x + 4, y - 18)
+    g.stroke()
+    oval(x + 8, y - 16, 6, 3, '#a5e25f', -0.5)
+  }
+  for (const [x, y] of [[66, 742], [236, 726], [198, 752]]) {
+    oval(x + 2, y + 9, 13, 4, 'rgba(40,100,38,.5)')
+    oval(x, y, 11, 10.5, radial(x - 3, y - 4, 15, [0, '#ff9b84'], [0.4, '#ec4a3d'], [1, '#b0212b']))
+    oval(x - 4, y - 4, 2.8, 1.9, 'rgba(255,255,255,.8)', -0.6)
+  }
+
+  }
+  if (TALL) moved(127, 716, 104, 962, 0.9, leftSide)
+  else leftSide()
+
+  // —— 近处的花草 ——
+  function blade(x, y, len, lean, w, c0, c1) {
+    shape(linear(x, y, x + lean, y - len, [0, c0], [1, c1]), () => {
+      g.moveTo(x - w, y)
+      g.quadraticCurveTo(x - w + lean * 0.2, y - len * 0.6, x + lean, y - len)
+      g.quadraticCurveTo(x + w * 1.3 + lean * 0.3, y - len * 0.5, x + w, y)
+    })
+  }
+  const stem = (x, y, tx, ty, w = 4) => {
+    g.strokeStyle = linear(0, y, 0, ty, [0, '#2f8a3c'], [1, '#63b944'])
+    g.lineWidth = w
+    g.beginPath()
+    g.moveTo(x, y)
+    g.quadraticCurveTo(x, (y + ty) / 2, tx, ty)
+    g.stroke()
+  }
+  function daisy(x, y, r, petal, shade, heart) {
+    for (let i = 0; i < 11; i++) {
+      const a = (i / 11) * PI * 2 + 0.2
+      oval(x + cos(a) * r * 0.62, y + sin(a) * r * 0.55, r * 0.42, r * 0.2, linear(x, y - r, x, y + r, [0, petal], [1, shade]), Math.atan2(sin(a) * 0.55, cos(a) * 0.62))
+    }
+    oval(x, y + r * 0.03, r * 0.3, r * 0.27, radial(x - r * 0.1, y - r * 0.1, r * 0.4, [0, heart], [1, '#e08a1e']))
+  }
+  function tulip(x, y, r, c0, c1, c2) {
+    shape(linear(x - r, 0, x + r, 0, [0, c1], [1, c2]), () => {
+      g.moveTo(x - r * 0.72, y - r * 0.9)
+      g.bezierCurveTo(x - r * 1.05, y + r * 0.2, x - r * 0.6, y + r, x, y + r)
+      g.bezierCurveTo(x + r * 0.6, y + r, x + r * 1.05, y + r * 0.2, x + r * 0.72, y - r * 0.9)
+      g.quadraticCurveTo(x + r * 0.45, y - r * 0.5, x + r * 0.3, y - r * 0.35)
+      g.lineTo(x - r * 0.3, y - r * 0.35)
+      g.quadraticCurveTo(x - r * 0.45, y - r * 0.5, x - r * 0.72, y - r * 0.9)
+    })
+    shape(linear(x, y - r * 1.1, x, y + r, [0, c0], [1, c1]), () => {
+      g.moveTo(x, y - r * 1.12)
+      g.bezierCurveTo(x + r * 0.72, y - r * 0.4, x + r * 0.55, y + r * 0.7, x, y + r)
+      g.bezierCurveTo(x - r * 0.55, y + r * 0.7, x - r * 0.72, y - r * 0.4, x, y - r * 1.12)
+    })
+  }
+  const RED = ['#ffa08c', '#f0594e', '#c5333c'], PINK = ['#ffd0df', '#ff8fb5', '#dd5f90'], GOLD = ['#fff0a0', '#ffc93e', '#ee9a1c'], VIOLET = ['#dccbff', '#a78bf0', '#7a5fcf']
+  // 散在草地上的小花
+  for (let i = 0; i < 46; i++) {
+    const y = rr(HORIZON + 60, H - 34), x = rr(0, W), d = (y - HORIZON) / (H - HORIZON), r = 3.5 + 6.5 * d
+    if (TALL ? (x < 200 && y < 985) || (x > 560 && y < 1090) : (x < 235 && y < 735) || (x > 1260 && y < 860)) continue
+    daisy(x, y, r, ...pick([['#ffffff', '#dfeaf2', '#ffdf5c'], ['#ffffff', '#dfeaf2', '#ffdf5c'], ['#fff2a8', '#ffc93e', '#ffb02e']]))
+  }
+  // 两个下角各一丛
+  function clump(x0, x1, dir, flowers) {
+    for (let i = 0; i < 44; i++) {
+      const t = rnd(), x = x0 + (x1 - x0) * t, tall = (150 - 100 * t) * rr(0.65, 1.1)
+      blade(x, H + 10, tall, rr(-26, 26) + dir * 12, rr(5, 10), pick(['#1f7a3a', '#2a8a40', '#2f9447']), pick(['#6cc648', '#8bd954', '#4fb246']))
+    }
+    for (const [kind, x, y, r, c] of flowers) {
+      stem(x - dir * 8, H + 6, x, y, 4.5)
+      if (kind === 'tulip') tulip(x, y - r * 0.5, r, ...c)
+      else daisy(x, y, r, ...c)
+    }
+    for (let i = 0; i < 26; i++) {
+      const t = rnd(), x = x0 + (x1 - x0) * t, tall = (76 - 42 * t) * rr(0.6, 1.1)
+      blade(x, H + 10, tall, rr(-20, 20) + dir * 9, rr(4, 9), pick(['#2a8a40', '#36a04b']), pick(['#9be25c', '#7fd050', '#b4ec6e']))
+    }
+  }
+  const WHITE = ['#ffffff', '#dbe7f1', '#ffdf5c'], SUN = ['#ffe477', '#ffb927', '#ff9c2a']
+  // 花的位置照横屏的角落写，竖屏整丛平移到自己的两个下角（稍收小一点）
+  const corner = (dx, dy, k, list) => list.map(([kind, x, y, r, c]) => [kind, dx + x * k, dy + y * k, r * k, c])
+  const LEFT = [['tulip', 34, -134, 25, RED], ['tulip', 92, -100, 23, GOLD], ['daisy', 146, -78, 25, WHITE], ['tulip', 196, -62, 19, PINK], ['daisy', 246, -44, 18, SUN], ['daisy', 62, -50, 21, WHITE]]
+  const RIGHT = [['tulip', -34, -128, 25, VIOLET], ['daisy', -88, -96, 26, SUN], ['tulip', -140, -78, 21, PINK], ['daisy', -194, -58, 21, WHITE], ['tulip', -244, -46, 16, RED], ['daisy', -50, -52, 21, WHITE]]
+  const span = TALL ? 250 : 300
+  clump(-14, span, 1, corner(0, H, TALL ? 0.9 : 1, LEFT))
+  clump(W + 14, W - span - (TALL ? 0 : 6), -1, corner(W, H, TALL ? 0.9 : 1, RIGHT))
+  // 底边一圈草
+  blades(900, H - 6, H + 12, ['#7fd050', '#5cb944', '#a5e562', '#3f9f40'], 1.5)
+
+  // 蝴蝶
+  function butterfly(x, y, k, c0, c1, turn) {
+    g.save()
+    g.translate(x, y)
+    g.rotate(turn)
+    for (const s of [-1, 1]) {
+      oval(s * 9 * k, -5 * k, 9.5 * k, 7.5 * k, radial(s * 6 * k, -5 * k, 13 * k, [0, c0], [1, c1]), s * -0.6)
+      oval(s * 7 * k, 5 * k, 6.5 * k, 5.5 * k, c1, s * 0.5)
+      oval(s * 11 * k, -6 * k, 2.4 * k, 2.4 * k, 'rgba(255,255,255,.75)')
+    }
+    oval(0, 0, 1.8 * k, 8 * k, '#5b3a24')
+    g.restore()
+  }
+  butterfly(...(TALL ? [352, 1020] : [278, 772]), 1.1, '#ffe07a', '#ff9d4d', 0.35)
+  butterfly(...(TALL ? [520, 1122] : [1232, 742]), 1, '#c9e6ff', '#6fa4f5', -0.4)
+  document.title = 'ready'
+</script>
