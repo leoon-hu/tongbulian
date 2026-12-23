@@ -99,6 +99,8 @@ function tapSubject(sub: SubjectMeta): void {
           <p class="intro">{{ ui('home.about') }}</p>
           <p class="about-help">
             <RouterLink to="/help"><UiIcon name="help" />{{ ui('help.title') }}<UiIcon name="next" /></RouterLink>
+            <!-- 活动总页是静态页（P11），普通链接、不走路由；不写有几个，免得把活动表带进首屏 -->
+            <a class="all-play" href="./activities/"><UiIcon name="game" />{{ ui('play.everything') }}<UiIcon name="next" /></a>
           </p>
         </div>
       </div>
@@ -359,6 +361,11 @@ function tapSubject(sub: SubjectMeta): void {
   color: var(--c-text-light);
   line-height: 1.85;
   margin: 10px 0;
+}
+.about-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
 }
 .about-help a {
   display: inline-flex;

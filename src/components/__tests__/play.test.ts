@@ -6,7 +6,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import router from '@/router'
 import App from '@/App.vue'
 import KpActivities from '@/components/play/KpActivities.vue'
-import { kpActivities, PARK_GROUPS, parkActivities } from '@/content/play'
+import { activityCounts, kpActivities, PARK_GROUPS, parkActivities } from '@/content/play'
 import { ROUND_SIZE } from '@/engine/session'
 import { setLang, ui } from '@/engine/i18n'
 // 按需加载的视图先静态引一次，路由跳转时不用等编译
@@ -47,6 +47,16 @@ async function until(ok: () => boolean): Promise<void> {
 const ids = (w: VueWrapper, sel: string): (string | undefined)[] => w.findAll(`${sel} .activity`).map((x) => x.attributes('data-play'))
 
 describe('学习活动（§13）', () => {
+  it('活动总页（静态页 activities/）从首页和乐园页底下都点得进去，乐园页写着一共几个', async () => {
+    const w = await mountAt('/')
+    expect(w.find('.about-help .all-play').attributes('href')).toBe('./activities/')
+    await w.find('.park-link').trigger('click')
+    await until(() => w.find('.park').exists())
+    const link = w.find('.park .all-play')
+    expect(link.attributes('href')).toBe('./activities/')
+    expect(link.text()).toContain(`全部 ${activityCounts().all} 个`)
+  })
+
   it('首页有「活动乐园」入口；乐园里分组列着、一共就是没有挂课本的那些，点了进活动页', async () => {
     const w = await mountAt('/')
     await w.find('.park-link').trigger('click')
